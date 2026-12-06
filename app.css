@@ -1,0 +1,56 @@
+/* إضافات التطبيق الحقيقي فوق الثيم */
+.skip{position:absolute;inset-inline-start:-9999px;top:8px;z-index:100;background:#fff;color:#000;padding:8px 14px;border-radius:999px}
+.skip:focus{inset-inline-start:12px}
+button.contact-btn{border:0;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.mobile-nav{display:none}
+/* شكل تطبيق الجوال (آيفون) */
+@media (max-width:760px){
+  .main-header{height:calc(56px + env(safe-area-inset-top));padding:env(safe-area-inset-top) 16px 0;background:linear-gradient(rgba(0,0,0,.85),rgba(0,0,0,.55));backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+  .main-header .brand{font-size:20px;letter-spacing:1px}
+  .header-actions .contact-btn{padding:8px 14px;font-size:12px}
+  .header-actions .contact-btn.guest-only{display:none}
+  .grid-horizontal-line{top:calc(56px + env(safe-area-inset-top))}
+  .mobile-nav{display:flex;position:fixed;bottom:0;inset-inline:0;z-index:40;justify-content:space-around;align-items:stretch;padding:6px 6px calc(6px + env(safe-area-inset-bottom));background:rgba(12,9,7,.86);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border-top:1px solid rgba(255,246,237,.12)}
+  .mobile-nav a{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;min-height:50px;justify-content:center;color:rgba(255,246,237,.55);text-decoration:none;font-size:11px;font-weight:500;border-radius:14px;transition:color .2s}
+  .mobile-nav a[hidden]{display:none}
+  .mobile-nav a.on{color:#fff6ed}
+  .mobile-nav a.on svg{color:#e8b95c;transform:translateY(-1px)}
+  main.wrap{padding:calc(76px + env(safe-area-inset-top)) 16px calc(96px + env(safe-area-inset-bottom))}
+  .cinematic .slide{bottom:calc(96px + env(safe-area-inset-bottom))!important}
+  .slide-title{font-size:clamp(44px,13vw,64px)}
+  .slide-desc{font-size:15px}
+  .page-title,h1.page-title{font-size:30px}
+  .grid{gap:14px}
+  .card{border-radius:22px}
+  .toast{bottom:calc(84px + env(safe-area-inset-bottom))}
+}
+body.home main.wrap{display:none}
+.page-head{margin-bottom:24px}
+.empty{padding:40px 20px;text-align:center}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:60;background:#fff;color:#000;padding:10px 20px;border-radius:999px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .25s}
+.toast.on{opacity:1}
+.loading{padding:40px;text-align:center;color:var(--muted)}
+.stars{color:#e8b95c;white-space:nowrap}
+.stars .off{color:rgba(255,246,237,.25)}
+.cover{aspect-ratio:16/9;background:radial-gradient(120% 90% at 30% 20%,#5a3a22,#0d0805) center/cover;display:grid;place-items:center;font-size:2.4rem}
+video.player{width:100%;border-radius:var(--r);background:#000;aspect-ratio:16/9}
+.rowflex{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.between{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+.pick-stars{display:flex;gap:4px}
+.pick-stars button{background:none;border:0;font-size:1.8rem;min-width:44px;min-height:44px;cursor:pointer;color:rgba(255,246,237,.3)}
+.pick-stars button.on{color:#e8b95c}
+.lesson-row{border-top:1px solid rgba(255,246,237,.1);padding:12px 0;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1.5fr) auto;gap:12px;align-items:center}
+@media (max-width:760px){.lesson-row{grid-template-columns:minmax(0,1fr)}}
+.small{font-size:.875rem}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+.main-header .brand{display:inline-flex;align-items:center;gap:10px}
+.main-header .brand .logo{filter:drop-shadow(0 0 8px rgba(143,211,255,.35))}
+.ic{vertical-align:-.2em;flex:none}
+.btn .ic{margin-inline-end:2px}
+.outline button .ic{margin-top:3px}
+.admin-gate{border:1px solid rgba(143,211,255,.25)}
+
+[hidden]{display:none!important}
+main#app:focus,main#app:focus-visible{outline:none}
+a.cert-tile{color:inherit;text-decoration:none}a.cert-tile:hover b{text-decoration:underline}
