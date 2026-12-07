@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ورشة من غروك إلى كلود كود</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, practical trainer's workshop
+   IDEA: a film production notebook — storyboard, takes, final cut
+   PICTURE: the real characters and the final clip from the teacher-day film
+   COLOUR and TYPE: beige paper, espresso, gold accent; Readex Pro + Tajawal
+   LAYOUT: hero, 4-step map, scenes, prompts, Claude Code, practice, closing */
+:root{color-scheme:light dark;--bg:light-dark(#F6EFE6,#1E1510);--paper:light-dark(#FBF7F1,#2A1E17);--ink:light-dark(#2E2018,#F3E7D8);--soft:light-dark(#5A4636,#D4C2AD);--brown:light-dark(#6E4A34,#C9A27A);--gold:#D6B078;--line:light-dark(#E3D5C3,#433228);--code:#2E2018}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "Tajawal",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Readex Pro",Tahoma,sans-serif;line-height:1.2;margin:0}
+.band{padding:clamp(28px,5vw,72px) max(5vw,16px)}.wrap{max-width:1180px;margin:0 auto}
+a{color:var(--brown)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.hero{background:#2E2018;color:#F3E7D8}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center}
+.pill{display:inline-block;background:var(--gold);color:#2E2018;font:600 14px "Readex Pro",sans-serif;padding:6px 16px;border-radius:99px}
+.hero h1{font-size:clamp(34px,5vw,52px);margin:16px 0 12px}
+.hero h1 span{color:var(--gold)}
+.hero p{color:#E6D7C4;margin:0 0 20px;font-size:18px}
+.by{display:flex;align-items:center;gap:12px;color:#E6D7C4}
+.by img{width:52px;height:52px;border-radius:50%;border:2px solid var(--gold)}
+.hero-pic{position:relative}.hero-pic img{width:100%;border-radius:24px;display:block;aspect-ratio:16/10;object-fit:cover}
+.hero-pic .tag{position:absolute;bottom:14px;right:14px;background:rgba(46,32,24,.85);color:#F3E7D8;padding:6px 14px;border-radius:12px;font-size:14px}
+nav.scroll{display:flex;gap:8px;position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line);padding:10px max(5vw,16px);overflow-x:auto}
+nav.scroll a{flex:none;text-decoration:none;color:var(--soft);font-size:15px;padding:6px 14px;border-radius:99px;border:1px solid var(--line)}
+nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--gold);color:#2E2018;outline:none}
+.eyebrow{font:600 15px "Readex Pro",sans-serif;color:var(--brown);margin-bottom:6px}
+h2{font-size:clamp(28px,3.6vw,40px);margin-bottom:12px}
+.lead{color:var(--soft);max-width:68ch;margin:0 0 28px}
+</style>
+<header class="band hero">
+<div class="wrap">
+<div>
+<span class="pill">ورشة عملية · مجمع كلود كود</span>
+<h1>من غروك إلى <span>كلود كود</span></h1>
+<p>كيف تصنع مقطع فيديو احترافي بالذكاء الاصطناعي: تكتب السيناريو، تجهّز صور الشخصيات، تولّد اللقطات في غروك، ثم تدمجها وتنتجها بكلود كود.</p>
+<div class="by"><img src="media/helah.jpg" alt="المدربة هيلة فهد"><div><b>المدربة هيلة فهد</b><br><small>مدربة وخبيرة ذكاء اصطناعي</small></div></div>
+</div>
+<div class="hero-pic"><img src="media/together.jpg" alt="نور والروبوت بيبو في مختبر العلوم"><span class="tag">مثال الورشة: قصة «نور وبيبو»</span></div>
+</div>
+</header>
+<nav class="scroll" aria-label="أقسام الورشة"><a href="#map">خريطة العمل</a><a href="#grok">غروك</a><a href="#scenario">السيناريو</a><a href="#characters">الشخصيات</a><a href="#prompt">برومت غروك</a><a href="#claude">كلود كود</a><a href="#result">النتيجة</a><a href="#practice">التمرين</a><a href="#mistakes">الأخطاء</a></nav>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;counter-reset:s}
+.step{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:24px;position:relative}
+.step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:var(--brown);color:#F6EFE6;font:700 20px "Readex Pro",sans-serif;margin-bottom:12px}
+.step h3{font-size:20px;margin-bottom:6px}.step p{margin:0;color:var(--soft);font-size:16px}
+</style>
+<section class="band" id="map"><div class="wrap">
+<p class="eyebrow">خريطة العمل</p><h2>أربع خطوات من الفكرة إلى الفيلم</h2>
+<p class="lead">غروك ممتاز في صنع لقطات قصيرة، وكلود كود هو المخرج والمونتير اللي يجمعها في فيلم واحد بهويتك.</p>
+<div class="steps">
+<div class="step"><h3>السيناريو</h3><p>كلود يكتب القصة ويقسمها مشاهد مع برومت جاهز لكل مشهد.</p></div>
+<div class="step"><h3>صور الشخصيات</h3><p>صورة بداية ثابتة لكل شخصية ومكان تضمن تناسق الشكل.</p></div>
+<div class="step"><h3>اللقطات في غروك</h3><p>نحرّك كل صورة بلقطة قصيرة مع صوت مدمج.</p></div>
+<div class="step"><h3>الدمج بكلود كود</h3><p>نجمع اللقطات ونضيف النصوص العربية والموسيقى والموشن.</p></div>
+</div>
+</div></section>
+
+<style>
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.fact{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:24px}
+.fact b{display:block;font:700 clamp(36px,5vw,52px)/1 "Readex Pro",sans-serif;color:var(--brown);margin-bottom:8px;white-space:nowrap}
+.fact span{color:var(--soft)}
+.howto{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px}
+.howto span{background:var(--paper);border:1px dashed var(--brown);border-radius:12px;padding:8px 14px;font-size:15px}
+.small{font-size:14px;color:var(--soft);margin-top:14px}
+</style>
+<section class="band" id="grok" style="background:var(--paper)"><div class="wrap">
+<p class="eyebrow">المحور الأول</p><h2>وش هو غروك إيماجن؟</h2>
+<p class="lead">أداة من شركة xAI تحوّل النص أو الصورة إلى مقطع فيديو قصير بصوت مدمج. آخر إصدار هو Grok Imagine Video 1.5، ويدعم: نص إلى فيديو، صورة إلى فيديو، وتعديل الفيديو.</p>
+<div class="facts">
+<div class="fact"><b>6–15 ث</b><span>طول اللقطة الواحدة تقريباً، فنبني الفيلم من عدة لقطات</span></div>
+<div class="fact"><b>720p</b><span>جودة مناسبة لليوتيوب والشورتس ووسائل التواصل</span></div>
+<div class="fact"><b>~25 ث</b><span>وقت توليد لقطة 6 ثوانٍ في النسخة السريعة</span></div>
+</div>
+<div class="howto" aria-label="خطوات الدخول"><span>١. افتح grok.com أو تطبيق Grok</span><span>٢. سجّل بحساب X أو البريد</span><span>٣. اضغط تبويب Imagine</span><span>٤. اختر نص أو صورة إلى فيديو</span></div>
+<p class="small">المصدر: إعلانات xAI عن Video 1.5 (2026). بعض المزايا تحتاج اشتراكاً، والأرقام والحدود تتغير مع التحديثات.</p>
+</div></section>
+
+<style>
+.prompt{position:relative;background:var(--code);color:#F3E7D8;border-radius:18px;padding:22px 22px 22px 90px;margin:0 0 16px;white-space:pre-wrap;font-size:16px;line-height:1.75}
+.prompt.en{direction:ltr;text-align:left;font-family:"Courier New",monospace;padding:22px 90px 22px 22px}
+.copy{position:absolute;top:12px;left:12px;min-height:44px;padding:0 16px;border:0;border-radius:12px;background:var(--gold);color:#2E2018;font:600 14px "Readex Pro",sans-serif;cursor:pointer}
+.prompt.en .copy{left:auto;right:12px}
+.copy:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;background:var(--paper);border-radius:18px;overflow:hidden;font-size:16px}
+th,td{padding:12px 14px;text-align:right;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--brown);color:#F6EFE6;font-family:"Readex Pro",sans-serif;font-weight:600}
+td.n{white-space:nowrap;font-weight:700;color:var(--brown)}
+td.en{direction:ltr;text-align:left;font-family:"Courier New",monospace;font-size:14px;min-width:260px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;font-weight:700;color:var(--brown)}.stack td.en{direction:ltr}}
+</style>
+<section class="band" id="scenario"><div class="wrap">
+<p class="eyebrow">الخطوة 1 · السيناريو مع كلود</p><h2>ابدأ من القصة، مو من غروك</h2>
+<p class="lead">انسخ هذا الطلب لكلود وغيّر الموضوع فقط. يرجع لك جدول مشاهد فيه الوصف والبرومت والصوت والنص على الشاشة.</p>
+<div class="prompt"><button class="copy" type="button">نسخ</button>اكتب لي سيناريو فيديو مدته 30 ثانية بعنوان «نور وبيبو»: فتاة فضولية اسمها نور وصديقها الروبوت بيبو في مختبر العلوم. قسّمه إلى 5 مشاهد، كل مشهد 6 ثوانٍ. لكل مشهد اكتب: الوصف بالعربي، وبرومت فيديو لغروك بالإنجليزي يبدأ بحركة الكاميرا ثم الحركة ثم الصوت، والنص العربي على الشاشة. حافظ على شكل الشخصيتين في كل المشاهد: نور بشعر بني طويل وفيونكة ومريلة بنفسجية، وبيبو روبوت أبيض بلمسات بنفسجية ووجهه شاشة تبتسم.</div>
+<h3 style="font-size:22px;margin:30px 0 14px">السيناريو الناتج: قصة «نور وبيبو»</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>المشهد</th><th>الوصف</th><th>برومت غروك</th><th>الصوت</th><th>النص على الشاشة</th></tr></thead>
+<tbody id="scenes"></tbody>
+</table></div>
+</div></section>
+
+<style>
+.chars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.char{background:var(--paper);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.char img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
+.char div{padding:18px 20px}.char h3{font-size:19px;margin-bottom:4px}.char p{margin:0;color:var(--soft);font-size:15px}
+.rule{margin-top:22px;background:var(--brown);color:#F6EFE6;border-radius:18px;padding:18px 22px}
+.rule b{color:var(--gold)}
+</style>
+<section class="band" id="characters" style="background:var(--paper)"><div class="wrap">
+<p class="eyebrow">الخطوة 2 · صور الشخصيات</p><h2>الصورة تثبّت الشكل… والبرومت يحرّكه</h2>
+<p class="lead">في وضع «صورة إلى فيديو» تصير صورتك أول إطار في اللقطة، فتبقى نور وبيبو بنفس الشكل والألوان في كل المشاهد.</p>
+<div class="chars">
+<figure class="char" style="margin:0"><img src="media/girl.jpg" alt="نور: فتاة بشعر بني طويل وفيونكة ومريلة بنفسجية" loading="lazy"><div><h3>نور</h3><p>شعر بني طويل، فيونكة ومريلة بنفسجية، وابتسامة فضولية</p></div></figure>
+<figure class="char" style="margin:0"><img src="media/robot.jpg" alt="بيبو: روبوت أبيض بلمسات بنفسجية ووجه شاشة يبتسم" loading="lazy"><div><h3>بيبو</h3><p>روبوت أبيض بلمسات بنفسجية، وجهه شاشة، وعلى صدره كتاب</p></div></figure>
+<figure class="char" style="margin:0"><img src="media/together.jpg" alt="نور وبيبو في مختبر العلوم" loading="lazy"><div><h3>المكان</h3><p>مختبر العلوم: مجهر، أنابيب ملوّنة، ولوحة المجموعة الشمسية</p></div></figure>
+</div>
+<p class="rule"><b>قاعدة ذهبية:</b> إذا الصورة ضبطت، البرومت يقول بس وش اللي يتغير: حركة الكاميرا، وحركة الشخصية، والصوت.</p>
+</div></section>
+
+<style>
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:0 0 22px;padding:0;list-style:none}
+.tips li{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.tips b{display:block;color:var(--brown);font-family:"Readex Pro",sans-serif}
+</style>
+<section class="band" id="prompt"><div class="wrap">
+<p class="eyebrow">الخطوة 3 · برومت غروك</p><h2>تركيبة البرومت: كاميرا ← حركة ← صوت</h2>
+<ul class="tips">
+<li><b>ابدأ بالكاميرا</b>اقتراب بطيء، لقطة واسعة، دوران حول الشخصية</li>
+<li><b>حركة وحدة واضحة</b>لا تكدّس أحداث كثيرة في لقطة 6 ثوانٍ</li>
+<li><b>اكتب الصوت بالتفصيل</b>تصفيق خفيف، بيانو هادئ، زقزقة عصافير</li>
+<li><b>المطلوب لا الممنوع</b>غروك يتجاهل غالباً عبارات النفي</li>
+<li><b>للأشخاص</b>حركات بطيئة ولقطات أوسع تعطي نتيجة أنظف</li>
+</ul>
+<div class="prompt en"><button class="copy" type="button">Copy</button>Slow push-in on the lab table. The girl gently touches the small silver robot; its antenna lights up and its teal eyes blink open.
+
+Sound: soft power-up hum, a bright chime, warm music.</div>
+</div></section>
+
+<section class="band" id="claude" style="background:var(--paper)"><div class="wrap">
+<p class="eyebrow">الخطوة 4 · الدمج بكلود كود</p><h2>غروك يصنع اللقطات… وكلود كود يصنع الفيلم</h2>
+<p class="lead">نزّل لقطات غروك في مجلد واحد ورقّمها، ثم اكتب لكلود كود بالعربي. هذي ثلاثة أوامر جاهزة:</p>
+<div class="prompt"><button class="copy" type="button">نسخ</button>في مجلد clips عندي 6 لقطات من غروك مرقمة. ادمجها بالترتيب في فيديو واحد 1920×1080 مع انتقال تلاشي نصف ثانية بين كل لقطتين.</div>
+<div class="prompt"><button class="copy" type="button">نسخ</button>أضف مقدمة 3 ثوانٍ فيها شعاري logo.png يظهر بحركة، وخاتمة 4 ثوانٍ مكتوب فيها «اشتركوا في القناة» ورابط صفحتي.</div>
+<div class="prompt"><button class="copy" type="button">نسخ</button>اكتب على كل لقطة النص العربي من جدول المشاهد بخط عريض فوق صندوق بني، وأضف موسيقى هادئة منخفضة، ثم اعمل نسخة طولية 9:16 للشورتس.</div>
+<p class="rule"><b>مهم للمحتوى العربي:</b> لا تطلب من غروك يكتب نصوص داخل الفيديو؛ الحروف العربية تطلع مكسّرة. أضف كل النصوص في مرحلة كلود كود.</p>
+</div></section>
+
+<style>
+.result{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;align-items:start}
+.result video{width:100%;border-radius:22px;background:#000;display:block;aspect-ratio:16/9}
+.result dl{margin:0}.result dt{font:600 16px "Readex Pro",sans-serif;color:var(--brown);margin-top:14px}.result dd{margin:4px 0 0;color:var(--soft)}
+.result dd.en{direction:ltr;text-align:left;font-family:"Courier New",monospace;font-size:14px}
+</style>
+<section class="band" id="result"><div class="wrap">
+<p class="eyebrow">النتيجة</p><h2>«نور وبيبو»: من صورتين إلى مقطع 30 ثانية</h2>
+<div class="result">
+<video controls preload="none" poster="media/clip_still.jpg" aria-label="مقطع نور وبيبو: المختبر ثم نور ثم بيبو ثم الاثنان معاً والخاتمة"><source src="media/clip.mp4" type="video/mp4"></video>
+<dl>
+<dt>من غروك</dt><dd>صورتان فقط: المختبر، ونور وبيبو على خلفية بيضاء.</dd>
+<dt>برومت المشهد الثالث</dt><dd class="en">Slow push-in on the white robot with purple accents. It waves its hand; its screen face smiles and glows soft blue.</dd>
+<dt>وبعدها كلود كود أضاف</dt><dd>5 مشاهد بحركة كاميرا، ونصوص عربية، ونجوم وتوهج، وموسيقى، وخاتمة بزر الاشتراك.</dd>
+</dl>
+</div>
+</div></section>
+
+<style>
+.plan{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.plan div{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:20px}
+.plan .t{display:inline-block;background:var(--gold);color:#2E2018;border-radius:99px;padding:2px 12px;font:600 14px "Readex Pro",sans-serif;white-space:nowrap}
+.plan h3{font-size:19px;margin:10px 0 4px}.plan p{margin:0;color:var(--soft);font-size:15px}
+.check{margin-top:22px;display:grid;gap:10px}
+.check label{display:flex;gap:12px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 16px;min-height:48px;cursor:pointer}
+.check input{width:22px;height:22px;accent-color:#6E4A34;flex:none}
+.prog{margin-top:12px;height:10px;background:var(--line);border-radius:99px;overflow:hidden}.prog i{display:block;height:100%;width:0;background:var(--brown);transition:width .3s}
+</style>
+<section class="band" id="practice" style="background:var(--paper)"><div class="wrap">
+<p class="eyebrow">التطبيق العملي</p><h2>تمرين: مقطعك الأول خلال الورشة</h2>
+<div class="plan">
+<div><span class="t">10 دقائق</span><h3>السيناريو</h3><p>اختر موضوعاً واطلب من كلود 4 مشاهد</p></div>
+<div><span class="t">15 دقيقة</span><h3>اللقطات</h3><p>ولّد 4 لقطات في غروك بصورة شخصية واحدة</p></div>
+<div><span class="t">15 دقيقة</span><h3>الإنتاج</h3><p>ادمجها بكلود كود مع مقدمة ونصوص وموسيقى</p></div>
+<div><span class="t">5 دقائق</span><h3>العرض</h3><p>نعرض المقاطع ونختار الأفضل</p></div>
+</div>
+<div class="check" id="check">
+<label><input type="checkbox">كتبت السيناريو وجدول المشاهد مع كلود</label>
+<label><input type="checkbox">جهّزت صورة الشخصية الرئيسية</label>
+<label><input type="checkbox">ولّدت 4 لقطات في غروك ونزّلتها في مجلد clips</label>
+<label><input type="checkbox">دمجت اللقطات بكلود كود مع المقدمة والخاتمة</label>
+<label><input type="checkbox">أضفت النصوص العربية والموسيقى</label>
+<label><input type="checkbox">طلّعت نسخة عرضية ونسخة طولية</label>
+</div>
+<div class="prog" aria-hidden="true"><i id="bar"></i></div>
+<p class="small" id="done" aria-live="polite">0 من 6 خطوات</p>
+</div></section>
+
+<section class="band" id="mistakes"><div class="wrap">
+<p class="eyebrow">انتبه</p><h2>أخطاء شائعة وحلولها</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>المشكلة</th><th>الحل</th></tr></thead>
+<tbody>
+<tr><td>الشخصية يتغير شكلها بين المشاهد</td><td>استخدم نفس صورة البداية في وضع صورة إلى فيديو</td></tr>
+<tr><td>حركة مشوّهة أو سريعة</td><td>حركة واحدة بطيئة ولقطة أوسع، وبرومت أقصر</td></tr>
+<tr><td>غروك يتجاهل «بدون كذا»</td><td>اكتب المطلوب بصيغة إيجابية بدل النفي</td></tr>
+<tr><td>النص العربي داخل الفيديو مكسّر</td><td>أضف النصوص بكلود كود بدل غروك</td></tr>
+<tr><td>الصوت متفاوت بين اللقطات</td><td>اطلب من كلود كود توحيد مستوى الصوت</td></tr>
+<tr><td>المقطع طويل وممل</td><td>لقطات 4 إلى 6 ثوانٍ، وأقوى لقطة في أول 3 ثوانٍ</td></tr>
+</tbody>
+</table></div>
+</div></section>
+
+<style>
+.end{background:#2E2018;color:#F3E7D8;text-align:center}
+.end h2{color:#F3E7D8}.end p{color:#E6D7C4;max-width:60ch;margin:0 auto 22px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.btns a{min-height:48px;display:inline-flex;align-items:center;padding:0 24px;border-radius:99px;text-decoration:none;font:600 16px "Readex Pro",sans-serif}
+.btns .y{background:#E62117;color:#fff}.btns .s{background:var(--gold);color:#2E2018}
+@media(max-width:820px){.hero .wrap,.result{grid-template-columns:1fr}.steps,.plan{grid-template-columns:repeat(2,minmax(0,1fr))}.chars,.facts{grid-template-columns:1fr}}
+@media(max-width:480px){.steps,.plan{grid-template-columns:1fr}}
+</style>
+<footer class="band end">
+<h2>الحين دورك… اصنع فيلمك الأول</h2>
+<p>تابعوا قناة «مجمع كلود كود» على يوتيوب لشروحات أكثر، والدورات كاملة مسجّلة في المتجر الإلكتروني.</p>
+<div class="btns"><a class="y" href="https://www.youtube.com/channel/UCHIkM4ydgb6QjUnEPduweRw?sub_confirmation=1" target="_blank" rel="noopener">اشترك في القناة</a><a class="s" href="https://hylhfhd96-lang.github.io/helah" target="_blank" rel="noopener">المتجر وكل الروابط</a></div>
+<p class="small" style="margin-top:22px;color:#B8A48E">المدربة هيلة فهد · مجمع كلود كود</p>
+</footer>
+
+<script>
+{
+const scenes=[
+['1','مختبر العلوم بأدواته الملوّنة، ونور وبيبو على الطاولة','Slow push-in across a bright cartoon science lab with a microscope, colorful test tubes and a solar system poster. The girl and the white robot sit at the table. Sound: soft cheerful music.','موسيقى هادئة مرحة','في مختبر العلوم'],
+['2','نور تسند خدها بيدها وتبتسم بفضول','Close-up on the girl with long brown hair and a purple bow. She rests her cheek on her hand, blinks and smiles curiously. Sound: light chime.','رنين خفيف','نور تحب الاكتشاف'],
+['3','بيبو يلوّح وشاشة وجهه تبتسم وتضيء','Slow push-in on the white robot with purple accents. It waves its hand; its screen face smiles and glows soft blue. Sound: playful robot beeps.','بيب روبوت مرح','وصديقها بيبو'],
+['4','الاثنان معاً ونجوم لامعة حولهما','Slow pull-back. The girl and the robot look at each other and smile as small golden sparkles float around them. Sound: music rises.','موسيقى ترتفع','معاً يتعلّمون كل يوم'],
+['5','خاتمة بعنوان القصة وزر الاشتراك','Static wide shot. The girl and the robot wave goodbye together. Sound: musical ending.','نهاية موسيقية','نور وبيبو']];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const H=['المشهد','الوصف','برومت غروك','الصوت','النص على الشاشة'];
+document.getElementById('scenes').innerHTML=scenes.map(r=>'<tr>'+r.map((c,i)=>'<td data-l="'+H[i]+'"'+(i===0?' class="n"':i===2?' class="en"':'')+'>'+esc(i===0?'مشهد '+c+' · 6 ث':c)+'</td>').join('')+'</tr>').join('');
+for(const t of document.querySelectorAll('.stack tbody tr')){const hs=t.closest('table').querySelectorAll('th');[...t.cells].forEach((c,i)=>{if(!c.dataset.l&&hs[i])c.dataset.l=hs[i].textContent;});}
+for(const b of document.querySelectorAll('.copy')){
+  b.addEventListener('click',async()=>{
+    const txt=b.parentElement.textContent.replace(b.textContent,'').trim();
+    const old=b.textContent;
+    try{await navigator.clipboard.writeText(txt);b.textContent=old==='Copy'?'Copied':'تم النسخ';}
+    catch(e){const r=document.createRange();r.selectNodeContents(b.parentElement);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent=old==='Copy'?'Selected':'حدّد ثم انسخ';}
+    setTimeout(()=>{b.textContent=old;},1800);
+  });
+}
+const boxes=[...document.querySelectorAll('#check input')];
+const upd=()=>{const n=boxes.filter(x=>x.checked).length;document.getElementById('bar').style.width=(n/boxes.length*100)+'%';document.getElementById('done').textContent=n+' من '+boxes.length+' خطوات'+(n===boxes.length?' — أحسنت! 🎉':'');try{localStorage.setItem('grok-cc-check',JSON.stringify(boxes.map(x=>x.checked)));}catch(e){}};
+try{const s=JSON.parse(localStorage.getItem('grok-cc-check')||'[]');boxes.forEach((x,i)=>x.checked=!!s[i]);}catch(e){}
+boxes.forEach(x=>x.addEventListener('change',upd));upd();
+}
+</script>
+</body>
+</html>
