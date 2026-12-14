@@ -268,7 +268,15 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
  <span class="tag">فيديو إثرائي | ٤٨ ثانية</span>
  <h2>الخير في <b>حياتنا المعاصرة</b></h2>
  <div class="vid z"><video id="vv" src="video.mp4" playsinline preload="auto"></video><div class="cap" id="cap"></div></div>
- <div class="vbar"><button class="btn" id="vpp">▶ تشغيل الفيديو بالصوت</button><button class="btn g" id="vrs">↺ من البداية</button></div>
+ <div class="vbar"><button class="btn" id="vpp">▶ تشغيل الفيديو</button><button class="btn g" id="vrs">↺ من البداية</button></div>
+</div></section>
+
+<!-- 10ب فيديو إثرائي -->
+<section class="s" id="s10b"><div class="in">
+ <span class="tag">فيديو إثرائي | قصة</span>
+ <h2>قصة: <b>الدالّ على الخير كفاعله</b></h2>
+ <div class="vid z"><iframe id="yt2" src="https://www.youtube-nocookie.com/embed/PHzlJlarnD0?rel=0" title="قصة الدال على الخير كفاعله" style="display:block;width:100%;aspect-ratio:16/9;border:0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+ <p style="text-align:center;margin:12px 0 0"><a class="btn g" style="display:inline-block;text-decoration:none" href="https://www.youtube.com/watch?v=PHzlJlarnD0">إن لم يظهر الفيديو: افتحيه في يوتيوب</a></p>
 </div></section>
 
 <!-- 11 فكر زاوج شارك -->
@@ -520,7 +528,6 @@ nav .nb{width:44px;height:44px;border-radius:12px;border:1.5px solid var(--gold)
  <span id="lt">الحديث الشريف • الصف الثالث المتوسط</span>
  <div id="pg"><div id="pf"></div></div>
  <span id="ct">1 / 19</span>
- <button class="nb" id="nOn" aria-pressed="true" title="صوت الراوية">🗣</button>
  <button class="nb" id="fxOn" aria-pressed="true" title="المؤثرات الصوتية">🎵</button>
  <button class="nb" id="fs" aria-label="ملء الشاشة">⛶</button>
 </nav>
@@ -643,14 +650,14 @@ const vv=$('#vv'),cap=$('#cap');let snd=false,vscene=-1;
 const vscn=()=>{const n=Math.min(5,Math.floor(vv.currentTime/8));if(n!==vscene){vscene=n;cap.textContent=VS[n][1];cap.classList.add('on');if(!vv.paused&&snd)say(VS[n][0]+'. '+VS[n][1])}};
 vv.addEventListener('timeupdate',vscn);
 vv.addEventListener('play',()=>{stopN();vscene=-1;vscn();$('#vpp').textContent='❚❚ إيقاف'});
-vv.addEventListener('pause',()=>{hush();$('#vpp').textContent='▶ تشغيل الفيديو بالصوت'});
+vv.addEventListener('pause',()=>{hush();$('#vpp').textContent='▶ تشغيل الفيديو'});
 vv.addEventListener('ended',()=>{cap.classList.remove('on')});
 $('#vpp').onclick=()=>{if(vv.paused){vv.play().catch(()=>{})}else vv.pause()};
 $('#vrs').onclick=()=>{vv.currentTime=0;vscene=-1;vv.play().catch(()=>{})};
 if($('#vsnd'))$('#vsnd').onclick=e=>{snd=!snd;e.currentTarget.setAttribute('aria-pressed',snd);e.currentTarget.textContent=snd?'🔊 التعليق الصوتي: يعمل':'🔈 التعليق الصوتي: متوقف';if(!snd)hush()};
 
 /* ===== الصوت: الراوية والمؤثرات ===== */
-const NA=['s1','s2','s3','s4','s5','s6','s7','s8','s9','s11','s12','s13','s14','s15','s16','s17','s18','s19'];
+const NA=[];
 let nOn=true,fxOn=true,narr=new Audio();
 try{const v=JSON.parse(localStorage.getItem('khayr-snd')||'{}');if(v.n===false)nOn=false;if(v.f===false)fxOn=false}catch(e){}
 const fx=n=>{if(!fxOn)return;try{const a=new Audio('fx-'+n+'.mp3');a.volume=n=='whoosh'?.35:.6;a.play().catch(()=>{})}catch(e){}};
@@ -660,15 +667,15 @@ const playN=(id,force)=>{stopN();if((!nOn&&!force)||!NA.includes(id))return;narr
 document.addEventListener('click',e=>{const b=e.target.closest('.say');if(b){const id=b.closest('.s').id;if(!narr.paused&&narr.dataset.id===id)stopN();else playN(id,true);return}
  if(e.target.closest('.flip'))fx('flip');else if(e.target.closest('#rv,#og,#solb'))fx('chime');else if(e.target.closest('.st'))fx('pop')});
 document.addEventListener('submit',()=>fx('pop'),true);
-const setSnd=()=>{$('#nOn').setAttribute('aria-pressed',nOn);$('#nOn').style.opacity=nOn?1:.4;$('#fxOn').setAttribute('aria-pressed',fxOn);$('#fxOn').style.opacity=fxOn?1:.4;try{localStorage.setItem('khayr-snd',JSON.stringify({n:nOn,f:fxOn}))}catch(e){}};
-$('#nOn').onclick=()=>{nOn=!nOn;if(!nOn)stopN();setSnd()};$('#fxOn').onclick=()=>{fxOn=!fxOn;setSnd()};setSnd();
+const setSnd=()=>{$('#fxOn').setAttribute('aria-pressed',fxOn);$('#fxOn').style.opacity=fxOn?1:.4;try{localStorage.setItem('khayr-snd',JSON.stringify({n:nOn,f:fxOn}))}catch(e){}};
+nOn=false;$('#fxOn').onclick=()=>{fxOn=!fxOn;setSnd()};setSnd();
 $$('.say').forEach(b=>{if(!NA.includes(b.closest('.s').id))b.remove()});
 /* ===== ملاءمة الشريحة للشاشة ===== */
 const fit=()=>{const st=document.getElementById('stage');for(const c of document.querySelectorAll('.s .in')){c.style.setProperty('--k',1);if(innerWidth<820)continue;const pad=56,h=c.offsetHeight,w=c.offsetWidth,k=Math.min(1,(st.clientHeight-pad)/h,(st.clientWidth-pad)/w);c.style.setProperty('--k',k.toFixed(3))}};
 addEventListener('resize',fit);document.fonts&&document.fonts.ready.then(fit);
 /* ===== التنقل ===== */
 const S=$$('.s');let cur=0;
-let started=false;const go=n=>{const prev=cur;cur=Math.max(0,Math.min(S.length-1,n));if(started&&prev!==cur){fx('whoosh');clearTimeout(window.__nt);window.__nt=setTimeout(()=>playN(S[cur].id),650)}else stopN();started=true;S.forEach((s,k)=>s.dataset.p=k<cur?'prev':k>cur?'next':'cur');$('#ct').textContent=(cur+1)+' / '+S.length;$('#pf').style.width=(cur+1)/S.length*100+'%';if(location.hash!=='#s'+(cur+1))history.replaceState(null,'','#s'+(cur+1));if(!S[cur].contains(vv)&&!vv.paused)vv.pause();const yt=$('#yt');if(yt&&!S[cur].contains(yt)&&yt.dataset.seen){yt.src=yt.src}if(yt&&S[cur].contains(yt))yt.dataset.seen=1;hush()};
+let started=false;const go=n=>{const prev=cur;cur=Math.max(0,Math.min(S.length-1,n));if(started&&prev!==cur){fx('whoosh');clearTimeout(window.__nt);window.__nt=setTimeout(()=>playN(S[cur].id),650)}else stopN();started=true;S.forEach((s,k)=>s.dataset.p=k<cur?'prev':k>cur?'next':'cur');$('#ct').textContent=(cur+1)+' / '+S.length;$('#pf').style.width=(cur+1)/S.length*100+'%';if(location.hash!=='#s'+(cur+1))history.replaceState(null,'','#s'+(cur+1));if(!S[cur].contains(vv)&&!vv.paused)vv.pause();$$('#yt,#yt2').forEach(yt=>{if(!S[cur].contains(yt)&&yt.dataset.seen){yt.src=yt.src}if(S[cur].contains(yt))yt.dataset.seen=1});hush()};
 $('#nx').onclick=()=>go(cur+1);$('#pv').onclick=()=>go(cur-1);
 $$('[data-go]').forEach(b=>b.onclick=()=>go(+b.dataset.go-1));
 document.addEventListener('keydown',e=>{if(e.target.matches('input,textarea'))return;if(e.key=='ArrowLeft'||e.key=='PageDown'||e.key==' '){e.preventDefault();go(cur+1)}if(e.key=='ArrowRight'||e.key=='PageUp'){e.preventDefault();go(cur-1)}});
