@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الدلالة على الخير</title>
+<meta name="claude:search" content="عرض تفاعلي ثلاثي الأبعاد لدرس الحديث الشريف «الدلالة على الخير» للصف الثالث المتوسط. تتنقل الطالبات بين شرائح بانتقالات ثلاثية الأبعاد، يستنتجن عنوان الدرس من قضية، ويملأن جدول التعلم لاستنتاج الأهداف، ويشاهدن فيديو متحركًا. ألوان خضراء داكنة وذهبية مع رسوم توضيحية.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Noto+Kufi+Arabic:wght@500;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0d302d;--bg2:#124440;--card:#154c47;--ink:#f6f1e4;--mute:#bcd0c8;--gold:#d9b76a;--gold2:#f1d796;--rose:#e78a6b;--line:rgba(217,183,106,.35)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(120% 90% at 70% 10%,#1a5a52 0,var(--bg) 55%,#071f1d 100%);color:var(--ink);font:17px/1.6 Tajawal,"Segoe UI",sans-serif;overflow:hidden}
+h1,h2,h3{font-family:"Noto Kufi Arabic",Tajawal,sans-serif;line-height:1.3;margin:0}
+button{font:inherit;cursor:pointer;color:inherit}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#bgc{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+#stage{position:fixed;inset:0 0 64px;perspective:1700px;z-index:1}
+.s{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:clamp(10px,2.5vw,34px);transform-style:preserve-3d;transition:transform 1s cubic-bezier(.2,.75,.2,1),opacity .8s,visibility 0s 1s;visibility:hidden;opacity:0}
+.s[data-p=cur]{visibility:visible;opacity:1;transform:none;transition:transform 1s cubic-bezier(.2,.75,.2,1),opacity .8s,visibility 0s}
+.s[data-p=next]{transform:translateX(-62%) rotateY(-70deg) translateZ(-260px)}
+.s[data-p=prev]{transform:translateX(62%) rotateY(70deg) translateZ(-260px)}
+.in{position:relative;width:min(1180px,100%);background:linear-gradient(155deg,rgba(26,92,84,.92),rgba(13,48,45,.95));border:1.5px solid var(--line);border-radius:28px;padding:clamp(18px,3vw,40px);box-shadow:0 40px 80px -30px #000,inset 0 1px 0 rgba(255,255,255,.08);transform-style:preserve-3d;transform:scale(var(--k,1)) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transform-origin:center;transition:transform .25s ease-out}
+.z{transform:translateZ(46px)}.z2{transform:translateZ(80px)}
+.tag{display:inline-block;color:var(--bg);background:var(--gold);border-radius:99px;padding:3px 14px;font-size:14px;font-weight:700}
+.s h2{font-size:clamp(26px,3.6vw,44px);margin:10px 0 18px;color:var(--ink)}
+.s h2 b{color:#b07d22}
+.cols{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);align-items:center}
+.list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.list li{background:rgba(7,31,29,.45);border:1px solid var(--line);border-radius:16px;padding:12px 16px;font-size:clamp(16px,1.6vw,20px)}
+.list li b{color:#b07d22}
+.fig svg{width:100%;height:auto;display:block;filter:drop-shadow(0 24px 24px rgba(0,0,0,.4))}
+.btn{background:var(--gold);color:#0d302d;border:0;border-radius:14px;padding:11px 20px;min-height:44px;font-weight:700;box-shadow:0 6px 0 #9c7d38;transition:transform .15s,box-shadow .15s}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #9c7d38}
+.btn.g{background:transparent;color:#b07d22;border:1.5px solid var(--gold);box-shadow:none}
+.note{color:var(--mute);font-size:15px}
+.flip{perspective:900px;cursor:pointer;min-height:130px}
+.fi{position:relative;height:100%;min-height:inherit;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.3,1.4,.5,1)}
+.flip.on .fi{transform:rotateY(180deg)}
+.ff,.fb{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:18px;display:grid;place-items:center;text-align:center;padding:14px}
+.ff{background:linear-gradient(160deg,#1f6b62,#0f3a36);border:1.5px solid var(--gold)}
+.fb{background:linear-gradient(160deg,#f3e2b5,#d9b76a);color:#123a36;transform:rotateY(180deg);font-weight:700}
+.ff span{font-size:13px;color:#b07d22;display:block}
+@media (max-width:820px){
+ .s{align-items:flex-start;overflow-y:auto}
+ .in{transform:none!important;border-radius:20px}
+ .z,.z2{transform:none}
+ .cols{grid-template-columns:minmax(0,1fr)}
+ .fig{max-width:420px;margin-inline:auto;width:100%}
+}
+</style>
+<canvas id="bgc" aria-hidden="true"></canvas>
+<main id="stage">
+
+<!-- 1 الغلاف -->
+<style>
+.cover{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:30px;align-items:center}
+.cover h1{font-size:clamp(34px,5vw,62px);color:#b07d22;margin:16px 0 8px}
+.cover p{font-size:clamp(18px,2vw,24px);color:var(--mute);margin:0 0 6px}
+.star3{width:min(340px,70vw);aspect-ratio:1;margin:auto;position:relative;transform-style:preserve-3d;animation:spin 14s linear infinite}
+.star3 i{position:absolute;inset:14%;border:3px solid var(--gold);border-radius:10px;background:rgba(217,183,106,.07)}
+.star3 i:nth-child(2n){transform:rotate(45deg) translateZ(var(--d))}
+.star3 i:nth-child(2n+1){transform:translateZ(var(--d))}
+.star3 em{position:absolute;inset:0;display:grid;place-items:center;font:800 clamp(70px,10vw,120px)/1 "Noto Kufi Arabic";color:#b07d22;font-style:normal;text-shadow:0 0 30px rgba(241,215,150,.6);transform:translateZ(60px)}
+@keyframes spin{from{transform:rotateX(14deg) rotateY(0)}to{transform:rotateX(14deg) rotateY(360deg)}}
+@media (max-width:820px){.cover{grid-template-columns:minmax(0,1fr);text-align:center}}
+</style>
+<section class="s" id="s1"><div class="in"><div class="cover">
+ <div class="z">
+  <span class="tag">الدرس الثالث عشر | الحديث الشريف</span>
+  <h1>عنوان درسنا… <br>ستكتشفنه بأنفسكن</h1>
+  <p>أثرٌ يبدأ بكلمة… ويمتد إلى الآخرين</p>
+  <p class="note">الصف الثالث المتوسط • عرض تفاعلي: تعلّم وتفكير وتطبيق</p>
+  <p style="margin-top:22px"><button class="btn" data-go="2">لنبدأ ←</button></p>
+ </div>
+ <div class="star3" aria-hidden="true"><i style="--d:-40px"></i><i style="--d:-40px"></i><i style="--d:0px"></i><i style="--d:0px"></i><i style="--d:40px"></i><i style="--d:40px"></i><em>؟</em></div>
+</div></div></section>
+
+<!-- 2 التهيئة -->
+<section class="s" id="s2"><div class="in">
+ <span class="tag">تهيئة | دقيقتان</span>
+ <h2>لو لم تستطيعي <b>المساعدة بنفسك</b>؟</h2>
+ <div class="cols">
+  <ul class="list z">
+   <li>زميلة تحتاج إلى شرح درس، وأنتِ لا تتقنينه.</li>
+   <li>تعرفين طالبة تستطيع مساعدتها. <b>ماذا تفعلين؟</b></li>
+   <li>هل يمكن أن تصنعي خيرًا دون أن تفعليه مباشرة؟</li>
+  </ul>
+  <div class="fig z2" data-svg="warm"></div>
+ </div>
+ <p class="note">للمعلمة: استمعي إلى الإجابات دون كشف عنوان الفكرة مباشرة.</p>
+</div></section>
+
+<!-- 3 القضية → استنتاج العنوان -->
+<style>
+.guess{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.guess input{flex:1 1 220px;font-size:16px;padding:10px 14px;border-radius:12px;border:1.5px solid var(--line);background:rgba(7,31,29,.6);color:var(--ink);min-height:44px}
+.gl{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.gl span{background:rgba(241,215,150,.14);border:1px dashed var(--gold);border-radius:99px;padding:4px 12px;font-size:15px}
+.cube{width:min(100%,460px);height:100px;margin:12px auto 0;perspective:900px}
+.cube div{position:relative;height:100%;transform-style:preserve-3d;transition:transform 1.2s cubic-bezier(.3,1.3,.5,1);transform:translateZ(-50px)}
+.cube.on div{transform:translateZ(-50px) rotateX(-90deg)}
+.cube p{position:absolute;inset:0;margin:0;display:grid;place-items:center;border-radius:18px;font:800 clamp(24px,3.4vw,40px) "Noto Kufi Arabic";backface-visibility:hidden}
+.cube p:first-child{background:#0f3a36;border:2px dashed var(--gold);color:var(--mute);font-size:clamp(16px,1.8vw,20px);transform:translateZ(50px)}
+.cube p:last-child{background:linear-gradient(160deg,#f6e6bb,#d9b76a);color:#0d302d;transform:rotateX(90deg) translateZ(50px);box-shadow:0 0 50px rgba(241,215,150,.5)}
+</style>
+<section class="s" id="s3"><div class="in">
+ <span class="tag">قضية للتفكير | نستنتج منها عنوان الدرس</span>
+ <h2>مبادرة <b>لم تصل</b> إلى الجميع</h2>
+ <div class="cols">
+  <div class="z">
+   <ul class="list">
+    <li>أعلنت المدرسة عن برنامج دعم دراسي مجاني.</li>
+    <li>بعض الطالبات المحتاجات للدعم لم يعرفن بالبرنامج.</li>
+    <li>تداولت طالبات معلومات غير دقيقة عن موعده.</li>
+   </ul>
+   <p style="margin:14px 0 0;font-size:clamp(17px,1.8vw,21px)"><b style="color:#b07d22">فكّري:</b> الخير موجود… فما الذي ينقص ليصل إلى من يحتاجه؟ اقترحي عنوانًا لدرسنا.</p>
+   <form class="guess" id="gf"><input id="gi" placeholder="اكتبي العنوان الذي تتوقعينه" maxlength="60" aria-label="توقع العنوان"><button class="btn g">أضيفي توقعي</button></form>
+   <div class="gl" id="gl"></div>
+  </div>
+  <div class="z2"><div class="fig" data-svg="case"></div>
+   <div class="cube" id="cube"><div><p>العنوان مخفي… كم توقعًا اقترب منه؟</p><p>الدلالة على الخير</p></div></div>
+   <p style="text-align:center;margin:12px 0 0"><button class="btn" id="rv">اكشفي عنوان الدرس</button></p></div>
+ </div>
+</div></section>
+
+<!-- 4 جدول التعلم لاستنتاج الأهداف -->
+<style>
+.kwl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.kc{background:rgba(7,31,29,.5);border:1.5px solid var(--line);border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:8px;min-height:200px}
+.kc h3{font-size:clamp(16px,1.6vw,19px);color:#b07d22;display:flex;align-items:center;gap:8px}
+.kc h3 i{font-style:normal;background:var(--gold);color:#0d302d;border-radius:8px;width:30px;height:30px;display:grid;place-items:center;flex:none}
+.kc.lock{opacity:.55}
+.items{display:flex;flex-direction:column;gap:6px;flex:1}
+.it{background:#f4ebd2;color:#163d39;border-radius:10px;padding:6px 10px;font-size:15px;display:flex;gap:6px;align-items:start;transform:rotate(var(--r,0deg));box-shadow:0 4px 8px rgba(0,0,0,.25)}
+.it span{flex:1;overflow-wrap:anywhere}
+.it button{background:none;border:0;color:#8a4a32;font-size:18px;line-height:1;padding:0 4px;min-height:auto}
+.add{display:flex;gap:6px}
+.add input{flex:1;font-size:16px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:#0b2a27;color:var(--ink);min-height:44px}
+.add button{background:var(--gold);color:#0d302d;border:0;border-radius:10px;width:44px;font-size:22px;font-weight:700}
+.objs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:14px}
+.objs .flip{min-height:132px}
+.objs .ff{font-size:16px}
+.objs .fb{font-size:15px}
+.hide{display:none!important}
+@media (max-width:820px){.kwl,.objs{grid-template-columns:minmax(0,1fr)}.objs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="s" id="s4"><div class="in">
+ <span class="tag">جدول التعلم | نستنتج أهدافنا</span>
+ <h2>ماذا نعرف؟ وماذا <b>نريد أن نعرف</b>؟</h2>
+ <div class="kwl z">
+  <div class="kc"><h3><i>أ</i>ماذا أعرف عن الدلالة على الخير؟</h3><div class="items" id="k-K"></div><form class="add" data-c="K"><input placeholder="أعرف أن…" maxlength="90" aria-label="ماذا أعرف"><button aria-label="أضيفي">+</button></form></div>
+  <div class="kc"><h3><i>ب</i>ماذا أريد أن أعرف؟</h3><div class="items" id="k-W"></div><form class="add" data-c="W"><input placeholder="أريد أن أعرف…" maxlength="90" aria-label="ماذا أريد أن أعرف"><button aria-label="أضيفي">+</button></form></div>
+  <div class="kc lock"><h3><i>ج</i>ماذا تعلمت؟</h3><p class="note" style="margin:0">نكمله في نهاية الدرس 🔒</p></div>
+ </div>
+ <p style="text-align:center;margin:14px 0 0"><button class="btn" id="og">حوّلي أسئلتنا إلى أهداف</button></p>
+ <div class="objs hide" id="objs"></div>
+ <p class="note hide" id="on" style="text-align:center;margin:8px 0 0">انقري كل بطاقة لتكشفي الهدف الذي يجيب عن سؤالكن.</p>
+</div></section>
+
+<!-- 5 الحديث -->
+<style>
+.hd{font-family:Tajawal,sans-serif;font-weight:500;font-size:clamp(19px,2vw,24px);line-height:1.9;background:rgba(7,31,29,.5);border-radius:18px;padding:16px 20px;border:1px solid var(--line);margin:0}
+.pbuh{font-family:Amiri,serif;font-weight:700}
+.hq{font:700 clamp(28px,3.6vw,44px)/1.5 Amiri,serif;color:#b07d22;text-align:center;margin:16px 0 4px;text-shadow:0 0 24px rgba(241,215,150,.35)}
+</style>
+<section class="s" id="s5"><div class="in">
+ <span class="tag">قراءة وتأمل</span>
+ <h2>الحديث <b>النبوي</b></h2>
+ <div class="cols">
+  <div class="z">
+   <p class="hd">عن أبي مسعود الأنصاري رضي الله عنه قال: جاء رجل إلى النبي <span class="pbuh">ﷺ</span> فقال: إني أُبدِع بي فاحملني، فقال: «ما عندي»، فقال رجل: يا رسول الله، أنا أدلّه على من يحمله، فقال رسول الله <span class="pbuh">ﷺ</span>:</p>
+   <p class="hq">«مَن دلَّ على خيرٍ فله مثلُ أجرِ فاعلِه»</p>
+   <p class="note" style="text-align:center;margin:0">رواه مسلم (١٨٩٣)</p>
+  </div>
+  <div class="fig z2" data-svg="camel"></div>
+ </div>
+</div></section>
+
+<!-- 6 الراوي -->
+<style>
+.rv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center}
+.medal{width:clamp(120px,16vw,190px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f8e9bf,#d9b76a 45%,#8f6f2c);display:grid;place-items:center;text-align:center;color:#0d302d;font:800 clamp(16px,1.8vw,22px)/1.4 "Noto Kufi Arabic";box-shadow:0 20px 40px rgba(0,0,0,.45),inset 0 -8px 0 rgba(0,0,0,.15);animation:bob 5s ease-in-out infinite}
+@keyframes bob{50%{transform:translateZ(70px) rotateY(18deg)}}
+@media (max-width:820px){.rv{grid-template-columns:minmax(0,1fr);justify-items:center}}
+</style>
+<section class="s" id="s6"><div class="in">
+ <span class="tag">التعريف بالراوي</span>
+ <h2>من راوي <b>الحديث</b>؟</h2>
+ <div class="rv">
+  <div class="medal z2">أبو مسعود<br>الأنصاري</div>
+  <ul class="list z">
+   <li><b>اسمه:</b> عقبة بن عمرو بن ثعلبة الأنصاري رضي الله عنه.</li>
+   <li>شهد <b>بيعة العقبة الثانية</b>، وكان من أصغر المشاركين سنًّا.</li>
+   <li>من علماء الصحابة، وكان حريصًا على <b>وحدة المسلمين</b>.</li>
+  </ul>
+ </div>
+</div></section>
+
+<!-- 7 المفردات -->
+<style>
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.voc .flip{min-height:170px}
+.voc .ff b{font:800 clamp(22px,2.4vw,30px) "Noto Kufi Arabic";color:#b07d22}
+.voc .fb{font-size:clamp(15px,1.5vw,18px);line-height:1.6}
+@media (max-width:820px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="s" id="s7"><div class="in">
+ <span class="tag">معاني المفردات</span>
+ <h2>مفاتيح <b>فهم الحديث</b></h2>
+ <p class="note" style="margin-top:-8px">خمّني المعنى أولًا، ثم انقري البطاقة لتتحققي.</p>
+ <div class="g4 voc z" id="voc"></div>
+</div></section>
+
+<!-- 8 تحليل الحديث -->
+<style>
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:end;margin-top:8px}
+.st{background:linear-gradient(170deg,#1f6b62,#0f3a36);border:1.5px solid var(--line);border-radius:18px;padding:14px;text-align:center;cursor:pointer;transform-style:preserve-3d;transition:transform .6s,background .4s}
+.st:nth-child(1){min-height:170px}.st:nth-child(2){min-height:200px}.st:nth-child(3){min-height:230px}.st:nth-child(4){min-height:260px}
+.st h3{color:#b07d22;font-size:clamp(17px,1.8vw,22px)}
+.st p{margin:8px 0 0;color:#fff;opacity:0;transition:opacity .5s}
+.st.on{transform:translateZ(50px);background:linear-gradient(170deg,#2a7d72,#124440)}
+.st.on p{opacity:1}
+.st i{display:block;font-style:normal;font:800 34px "Noto Kufi Arabic";color:var(--gold)}
+@media (max-width:820px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.st{min-height:150px!important}}
+</style>
+<section class="s" id="s8"><div class="in">
+ <span class="tag">تحليل الحديث</span>
+ <h2>كيف نفهم <b>الموقف</b>؟</h2>
+ <div class="cols">
+  <div class="steps z" id="steps"></div>
+  <div class="fig z2" data-svg="path"></div>
+ </div>
+ <p class="note">انقري الدرجات بالترتيب، صعودًا نحو الفائدة.</p>
+</div></section>
+
+<!-- 9 رسائل الحديث -->
+<section class="s" id="s9"><div class="in">
+ <span class="tag">استنتاج</span>
+ <h2>رسائل <b>الحديث</b></h2>
+ <div class="g4 voc z" id="msg"></div>
+ <p class="note">ناقشي: أي رسالة تحتاجينها أكثر في حياتك؟ ثم اكشفي الرسالة.</p>
+</div></section>
+
+<!-- 10 الفيديو -->
+<style>
+.vid{position:relative;width:min(100%,800px);margin:0 auto;border-radius:18px;overflow:hidden;background:#0b2a27;border:3px solid #127066;box-shadow:0 30px 60px -24px rgba(0,0,0,.6)}
+.vid video{display:block;width:100%;aspect-ratio:16/9;background:#113d3a}
+.cap{position:absolute;inset:auto 6% 7%;text-align:center;background:rgba(7,31,29,.82);color:#fff;border-radius:12px;padding:8px 14px;font-size:clamp(14px,1.6vw,19px);opacity:0;transition:opacity .4s;pointer-events:none}
+.cap.on{opacity:1}
+.vbar{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:14px auto 0}
+</style>
+<section class="s" id="s10"><div class="in">
+ <span class="tag">فيديو إثرائي | ٤٨ ثانية</span>
+ <h2>الخير في <b>حياتنا المعاصرة</b></h2>
+ <div class="vid z"><video id="vv" src="video.mp4" playsinline preload="auto"></video><div class="cap" id="cap"></div></div>
+ <div class="vbar"><button class="btn" id="vpp">▶ تشغيل الفيديو</button><button class="btn g" id="vrs">↺ من البداية</button></div>
+</div></section>
+
+<!-- 11 فكر زاوج شارك -->
+<style>
+.tps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.tp{background:rgba(7,31,29,.5);border:1.5px solid var(--line);border-radius:20px;padding:16px;text-align:center}
+.tp h3{color:#b07d22;font-size:clamp(20px,2.2vw,28px)}
+.tp p{margin:8px 0 12px}
+.tm{font:800 clamp(28px,3vw,40px) "Noto Kufi Arabic";color:var(--ink);display:block;margin:6px 0}
+.tm.end{color:var(--rose)}
+@media (max-width:820px){.tps{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="s" id="s11"><div class="in">
+ <span class="tag">فكّر – زاوج – شارك</span>
+ <h2>ماذا أضاف لنا <b>الفيديو</b>؟</h2>
+ <div class="tps z">
+  <div class="tp"><h3>فكّري</h3><p>ما الفرق بين نشر معلومة نافعة ونشر معلومة غير موثوقة؟</p><span class="tm" data-s="60">1:00</span><button class="btn g tb">ابدئي</button></div>
+  <div class="tp"><h3>زاوجي</h3><p>ناقشي مع زميلتك مثالًا للدلالة على الخير رقميًّا.</p><span class="tm" data-s="60">1:00</span><button class="btn g tb">ابدئي</button></div>
+  <div class="tp"><h3>شاركي</h3><p>قدّمي مثالًا مع توضيح أثره في الآخرين.</p><span class="tm" data-s="120">2:00</span><button class="btn g tb">ابدئي</button></div>
+ </div>
+</div></section>
+
+<!-- 12 مختبر الحلول -->
+<section class="s" id="s12"><div class="in">
+ <span class="tag">استراتيجية حل المشكلات | عمل مجموعات</span>
+ <h2>نعود إلى قضيتنا: <b>مختبر الحلول</b></h2>
+ <div class="cols">
+  <ul class="list z">
+   <li><b>١</b> حدّدن المشكلة وأسبابها والجهات المعنية.</li>
+   <li><b>٢</b> اقترحن ثلاثة حلول مختلفة وقارِنّ بينها.</li>
+   <li><b>٣</b> اخترن الحل الأكثر نفعًا واحترامًا للخصوصية.</li>
+   <li><b>٤</b> ضعن خطة تنفيذ ومؤشرًا لقياس نجاحها.</li>
+  </ul>
+  <div class="tp z2"><h3>وقت المجموعات</h3><p>كيف نصل إلى المحتاجات دون إحراجهن أو نشر معلومات خاطئة؟</p><span class="tm" data-s="300">5:00</span><button class="btn tb">ابدئي المؤقت</button></div>
+ </div>
+</div></section>
+
+<!-- 13 حل مقترح -->
+<style>
+.sol li{transition:opacity .6s,transform .6s}
+.sol.hid li{opacity:0;transform:translateZ(-80px) rotateX(40deg)}
+</style>
+<section class="s" id="s13"><div class="in">
+ <span class="tag">بعد عرض حلول الطالبات</span>
+ <h2>حلّ مقترح <b>للمناقشة</b></h2>
+ <ul class="list sol hid z" id="sol">
+  <li>التحقق من موعد البرنامج لدى المعلمة المسؤولة.</li>
+  <li>نشر إعلان عام موثوق دون ذكر أسماء المحتاجات.</li>
+  <li>إرشاد الراغبات إلى التسجيل بطريقة تحفظ الخصوصية.</li>
+  <li>قياس النجاح بعدد المستفيدات دون نشر بياناتهن.</li>
+ </ul>
+ <p style="text-align:center;margin:16px 0 0"><button class="btn" id="solb">اعرضي الحل المقترح</button></p>
+ <p class="note" style="text-align:center">لا تعرضيه قبل انتهاء المجموعات.</p>
+</div></section>
+
+<!-- 14 تحدي التفكير -->
+<section class="s" id="s14"><div class="in">
+ <span class="tag">مهارات التفكير العليا</span>
+ <h2>تحدي <b>التفكير العميق</b></h2>
+ <div class="g4 voc z" id="hot"></div>
+ <p class="note">إجابات مفتوحة؛ اطلبي تعليلًا ومثالًا واقعيًّا.</p>
+</div></section>
+
+<!-- 15 خريطة أثر الخير -->
+<style>
+.map{position:relative;aspect-ratio:1;width:min(100%,380px);margin:auto;transform:rotateX(50deg);transform-style:preserve-3d}
+.map div{position:absolute;border-radius:50%;border:2px solid var(--gold);display:grid;place-items:start center;padding-top:4%;animation:glow 3s ease-in-out infinite}
+.map div:nth-child(1){inset:0;background:rgba(217,183,106,.06)}
+.map div:nth-child(2){inset:17%;background:rgba(217,183,106,.12);animation-delay:.5s}
+.map div:nth-child(3){inset:34%;background:rgba(217,183,106,.3);animation-delay:1s;place-items:center;padding:0}
+.map span{font:800 clamp(18px,2.2vw,24px) "Noto Kufi Arabic";color:#b07d22;transform:rotateX(-55deg) translateY(-10px);text-shadow:0 2px 8px #000}
+@keyframes glow{50%{box-shadow:0 0 30px rgba(241,215,150,.5)}}
+</style>
+<section class="s" id="s15"><div class="in">
+ <span class="tag">نشاط جماعي</span>
+ <h2>خريطة <b>أثر الخير</b></h2>
+ <div class="cols">
+  <ul class="list z">
+   <li>اختاري معرفة نافعة أو مبادرة موثوقة.</li>
+   <li>حدّدي من يحتاج إليها، وكيف تصل إليه برفق.</li>
+   <li>توقعي أثرها على الفرد والأسرة والمجتمع.</li>
+   <li>اعرضي فكرتك في <b>دقيقة واحدة</b>.</li>
+  </ul>
+  <div class="map z2"><div><span>المجتمع</span></div><div><span>الأسرة</span></div><div><span>الفرد</span></div></div>
+ </div>
+</div></section>
+
+<!-- 16 تقويم ختامي -->
+<style>
+.qa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.qa .flip{min-height:120px}
+.qa .ff{font-size:clamp(16px,1.6vw,19px)}
+@media (max-width:820px){.qa{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="s" id="s16"><div class="in">
+ <span class="tag">تقويم ختامي</span>
+ <h2>هل <b>تحقق التعلم</b>؟</h2>
+ <div class="qa z" id="qa"></div>
+ <p class="note">أجيبي أولًا، ثم انقري البطاقة لتري الإجابة النموذجية.</p>
+</div></section>
+
+<!-- 17 إكمال جدول التعلم -->
+<style>
+.chk{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.chk label{display:flex;gap:10px;align-items:center;background:rgba(7,31,29,.5);border:1px solid var(--line);border-radius:12px;padding:8px 12px;cursor:pointer;min-height:44px}
+.chk input{width:22px;height:22px;accent-color:var(--gold)}
+</style>
+<section class="s" id="s17"><div class="in">
+ <span class="tag">نعود إلى جدول التعلم</span>
+ <h2>ماذا <b>تعلّمت</b>؟</h2>
+ <div class="cols" style="align-items:start">
+  <div class="kc z" style="min-height:240px"><h3><i>ج</i>ماذا تعلّمت اليوم؟</h3><div class="items" id="k-L"></div><form class="add" data-c="L"><input placeholder="تعلمت أن…" maxlength="90" aria-label="ماذا تعلمت"><button aria-label="أضيفي">+</button></form></div>
+  <div class="z2"><h3 style="color:#b07d22;margin-bottom:8px;font-size:20px">هل حققنا أهدافنا؟</h3><ul class="chk" id="chk"></ul><p class="note" id="wq"></p></div>
+ </div>
+</div></section>
+
+<!-- 18 بطاقة خروج -->
+<style>
+.exit{display:grid;gap:12px;background:#f4ebd2;color:#163d39;border-radius:20px;padding:20px;transform:rotate(-1deg)}
+.exit label{font-weight:700;display:grid;gap:4px}
+.exit input{font-size:16px;border:0;border-bottom:2px dashed #9c7d38;background:transparent;padding:8px 4px;color:#163d39;min-height:44px}
+</style>
+<section class="s" id="s18"><div class="in">
+ <span class="tag">تطبيق سلوكي</span>
+ <h2>بطاقة خروج: <b>سأكون دليلًا للخير</b></h2>
+ <div class="cols">
+  <form class="exit z" onsubmit="return false">
+   <label>تعلّمت اليوم أن… <input id="e1" maxlength="120"></label>
+   <label>سأدلّ شخصًا على… <input id="e2" maxlength="120"></label>
+   <label>سأتحقق من صحة ما أنشره عن طريق… <input id="e3" maxlength="120"></label>
+  </form>
+  <div class="fig z2" data-svg="lamp"></div>
+ </div>
+</div></section>
+
+<!-- 19 المصادر -->
+<section class="s" id="s19"><div class="in">
+ <span class="tag">التوثيق</span>
+ <h2>مصادر <b>الدرس</b></h2>
+ <ul class="list z">
+  <li>كتاب الطالبة: درس الدلالة على الخير.</li>
+  <li>صحيح مسلم، حديث رقم ١٨٩٣.</li>
+  <li>موسوعة الأحاديث النبوية: <a href="https://hadeethenc.com/ar/browse/hadith/5354" style="color:#b07d22">الاطلاع على شرح الحديث</a></li>
+ </ul>
+ <p class="note">الأمثلة المعاصرة والقضية والفيديو والرسوم من إعداد العرض، وليست نصوصًا من الكتاب.</p>
+ <p style="margin-top:18px"><span class="tag">إعداد: المدربة هيله فهد</span></p>
+</div></section>
+
+</main>
+<style>
+/* ===== الهوية الاحترافية ===== */
+.in{background:#fbf8f1;color:#17322f;border:0;border-radius:22px;padding:0;box-shadow:0 50px 90px -30px #000,0 0 0 1px rgba(201,162,79,.35)}
+.hdr{display:flex;align-items:center;justify-content:space-between;gap:14px;background:linear-gradient(90deg,#0a4b47,#11716a);color:#fff;padding:10px clamp(16px,2.4vw,30px);border-radius:22px 22px 0 0;border-bottom:3px solid #c9a24f}
+.hb{display:flex;align-items:center;gap:12px}
+.hb b{display:block;font:700 16px "Noto Kufi Arabic";line-height:1.3}.hb small,.hm small{display:block;font-size:12px;opacity:.8}
+.hm{text-align:center;font-weight:700;font-size:15px}
+.logo{width:58px;height:58px;border-radius:12px;border:1.5px dashed rgba(255,255,255,.6);background:rgba(255,255,255,.08);color:#fff;font-size:11px;line-height:1.3;padding:4px;flex:none;display:grid;place-items:center}
+.logo.has{border:0;background:#fff;padding:5px}.logo img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+.say{background:#fff;color:#0a4b47;border:0;border-radius:99px;padding:8px 16px;min-height:44px;font-weight:700;white-space:nowrap}
+.say.on{background:#c9a24f;color:#fff}
+.bd{padding:clamp(16px,2.6vw,34px) clamp(18px,3vw,40px)}
+.ft{display:flex;justify-content:space-between;gap:10px;border-top:1px solid #e6dfcd;padding:8px clamp(16px,2.4vw,30px);font-size:13px;color:#6a7c78}
+.ft .pn{background:#0a4b47;color:#fff;border-radius:99px;padding:0 12px;font-weight:700}
+.s h2{color:#0e4f4a}.s h2 b{color:#b07d22}
+.tag{background:#e6f0ee;color:#0e5e58;border:1px solid #bcd8d3}
+.list li{background:#fff;color:#17322f;border:1px solid #ebe4d2;border-inline-start:5px solid #11716a;box-shadow:0 8px 18px -12px rgba(0,0,0,.3)}
+.list li b{color:#b07d22}
+.note{color:#5b6f6b}
+.btn{background:#11716a;color:#fff;box-shadow:0 5px 0 #0a4b47}.btn:active{box-shadow:0 1px 0 #0a4b47}
+.btn.g{background:#fff;color:#11716a;border:1.5px solid #11716a;box-shadow:none}
+.kc,.tp,.chk label,.hd{background:#fff;color:#17322f;border:1px solid #ebe4d2;box-shadow:0 8px 18px -12px rgba(0,0,0,.25)}
+.kc h3,.tp h3{color:#0e4f4a}.kc h3 i{background:#11716a;color:#fff}
+.add input,.guess input{background:#f5f2ea;color:#17322f;border:1px solid #d9d1bc}
+.it{background:#fff3cf}
+.gl span{background:#fff3cf;color:#17322f;border-color:#c9a24f}
+.hq{color:#0e4f4a;text-shadow:none}
+.tm{color:#17322f}
+.cube p:first-child{background:#f5f2ea;color:#5b6f6b;border-color:#c9a24f}
+.map div{border-color:#11716a;background:rgba(17,113,106,.07)}.map span{color:#0e4f4a;text-shadow:none}
+.cover h1{color:#0e4f4a}.cover p{color:#3d5551}
+.star3 i{border-color:#11716a;background:rgba(17,113,106,.05)}.star3 em{color:#b07d22;text-shadow:none}
+.exit{border:1px solid #e3d6b0}
+#toast{position:fixed;inset:auto 50% 80px auto;transform:translateX(50%);z-index:9;background:#0a4b47;color:#fff;border:1px solid #c9a24f;border-radius:14px;padding:10px 16px;max-width:90vw;font-size:15px;opacity:0;transition:opacity .4s;pointer-events:none}
+#toast.on{opacity:1}
+@media (max-width:820px){.hdr{flex-wrap:wrap;border-radius:20px 20px 0 0}.hm{order:3;width:100%;text-align:start}.logo{width:48px;height:48px}.ft{flex-wrap:wrap}}
+</style>
+<div id="toast" role="status"></div>
+<input type="file" id="lf" accept="image/*" hidden>
+
+<style>
+nav{position:fixed;inset:auto 0 0;height:64px;z-index:5;display:flex;align-items:center;gap:10px;padding:0 14px;background:rgba(7,31,29,.85);backdrop-filter:blur(8px);border-top:1px solid var(--line)}
+nav .nb{width:44px;height:44px;border-radius:12px;border:1.5px solid var(--gold);background:transparent;color:#b07d22;font-size:20px}
+#pg{flex:1;height:6px;background:rgba(255,255,255,.1);border-radius:9px;overflow:hidden}
+#pf{height:100%;background:linear-gradient(90deg,var(--gold2),var(--gold));width:0;transition:width .6s}
+#ct{font-weight:700;color:#b07d22;white-space:nowrap}
+#lt{color:var(--mute);font-size:14px;white-space:nowrap}
+@media (max-width:600px){#lt{display:none}}
+</style>
+<nav>
+ <button class="nb" id="pv" aria-label="السابق">→</button>
+ <button class="nb" id="nx" aria-label="التالي">←</button>
+ <span id="lt">الحديث الشريف • الصف الثالث المتوسط</span>
+ <div id="pg"><div id="pf"></div></div>
+ <span id="ct">1 / 19</span>
+ <button class="nb" id="fs" aria-label="ملء الشاشة">⛶</button>
+</nav>
+
+<script>
+{
+const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)];
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let store={};try{store=JSON.parse(localStorage.getItem('khayr-lesson')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('khayr-lesson',JSON.stringify(store))}catch(e){}};
+
+/* ===== الإطار الرسمي ===== */
+let logo=null;try{logo=localStorage.getItem('khayr-logo')}catch(e){}
+const drawLogo=()=>$$('.logo').forEach(b=>{b.classList.toggle('has',!!logo);b.innerHTML=logo?'<img alt="شعار وزارة التعليم">':'أضيفي<br>الشعار';if(logo)b.firstChild.src=logo});
+const ALL=$$('.s .in');
+ALL.forEach((c,k)=>{const bd=document.createElement('div');bd.className='bd';while(c.firstChild)bd.appendChild(c.firstChild);
+ c.insertAdjacentHTML('afterbegin','<div class="hdr"><div class="hb"><button class="logo" aria-label="شعار وزارة التعليم"></button><div><b>وزارة التعليم</b><small>المملكة العربية السعودية</small></div></div><div class="hm">الدراسات الإسلامية • الحديث الشريف<small>الصف الثالث المتوسط</small></div></div>');
+ c.appendChild(bd);c.insertAdjacentHTML('beforeend',`<div class="ft"><span>${k<3?'الدرس الثالث عشر':'الدرس الثالث عشر: الدلالة على الخير'}</span><span>إعداد: المدربة هيله فهد</span><span class="pn">${k+1} / ${ALL.length}</span></div>`)});
+drawLogo();
+document.addEventListener('click',e=>{if(e.target.closest('.logo'))$('#lf').click()});
+$('#lf').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{logo=r.result;try{localStorage.setItem('khayr-logo',logo)}catch(x){}drawLogo()};r.readAsDataURL(f)});
+/* ===== الصوت ===== */
+let VO=null;const pickV=()=>{try{const v=speechSynthesis.getVoices().filter(x=>/^ar/i.test(x.lang));VO=v.find(x=>/natural|online|zariyah|hoda|laila|salma|mariam|female/i.test(x.name))||v[0]||null}catch(e){}};
+try{pickV();speechSynthesis.onvoiceschanged=pickV}catch(e){}
+let tt;const toast=t=>{const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('on'),5000)};
+const hush=()=>{try{speechSynthesis.cancel()}catch(e){}$$('.say.on').forEach(b=>{b.classList.remove('on');b.textContent='🔊 استمعي'})};
+const say=(t,btn)=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ar-SA';if(VO)u.voice=VO;u.rate=.92;
+ if(btn){u.onend=()=>{btn.classList.remove('on');btn.textContent='🔊 استمعي'}}speechSynthesis.speak(u);
+ if(!VO)toast('إن لم يظهر صوت: جهازك بلا صوت عربي. افتحي العرض من الجوال أو من متصفح Edge.')}catch(e){toast('هذا المتصفح لا يدعم القراءة الصوتية.')}};
+document.addEventListener('click',e=>{const b=e.target.closest('.say');if(!b)return;if(b.classList.contains('on')){hush();return}
+ const c=b.closest('.in').querySelector('.bd').cloneNode(true);c.querySelectorAll('button,form,.fb,.hide,.cube,svg,.vid,style,.items').forEach(x=>x.remove());
+ const t=c.textContent.replace(/\s+/g,' ').trim();hush();b.classList.add('on');b.textContent='■ إيقاف';say(t,b)});
+/* ===== الرسوم ===== */
+const G='#d9b76a',G2='#f1d796',C='#f4ebd2',T='#1f6b62',R='#e78a6b';
+const per=(x,y,s,c,h)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-14 0 Q-16 -40 0 -44 Q16 -40 14 0Z" fill="${c}"/><circle cy="-54" r="11" fill="#e9c9a3"/><path d="M-12 -52 Q0 -72 12 -52 L13 -40 Q0 -46 -13 -40Z" fill="${h||C}"/></g>`;
+const svg={
+warm:`<svg viewBox="0 0 400 300"><ellipse cx="200" cy="262" rx="170" ry="16" fill="#071f1d"/>${per(90,250,1.6,T,'#fff')}${per(200,250,1.6,'#2a7d72',C)}${per(315,250,1.6,'#3f8c80',G2)}
+<g fill="${C}" stroke="${G}" stroke-width="2"><rect x="50" y="70" width="80" height="44" rx="12"/><rect x="262" y="70" width="96" height="44" rx="12"/></g>
+<text x="90" y="99" text-anchor="middle" font-size="20" fill="#163d39" font-family="Tajawal">لا أفهم!</text><text x="310" y="99" text-anchor="middle" font-size="20" fill="#163d39" font-family="Tajawal">أنا أشرح لها</text>
+<path d="M120 170 Q200 120 280 170" stroke="${G2}" stroke-width="4" fill="none" stroke-dasharray="8 8"/><path d="M272 160 L284 172 L268 176Z" fill="${G2}"/>
+<circle cx="200" cy="40" r="22" fill="${G}"/><text x="200" y="49" text-anchor="middle" font-size="26" font-weight="800" fill="#0d302d">؟</text></svg>`,
+case:`<svg viewBox="0 0 400 300"><rect x="70" y="20" width="260" height="150" rx="14" fill="#8a5a3a"/><rect x="82" y="32" width="236" height="126" rx="8" fill="#c99b6b"/>
+<rect x="110" y="44" width="180" height="100" rx="6" fill="${C}" transform="rotate(-3 200 94)"/><text x="200" y="82" text-anchor="middle" font-size="20" font-weight="700" fill="#163d39" font-family="Noto Kufi Arabic">دعم دراسي مجاني</text><text x="200" y="112" text-anchor="middle" font-size="16" fill="#8a4a32" font-family="Tajawal">الموعد: ؟؟؟</text>
+<circle cx="110" cy="48" r="7" fill="${R}"/><circle cx="290" cy="44" r="7" fill="${R}"/>
+${per(70,285,1.4,T,'#fff')}${per(200,285,1.4,'#2a7d72',C)}${per(330,285,1.4,'#3f8c80',G2)}
+<g font-family="Tajawal" font-size="17"><rect x="12" y="170" width="98" height="36" rx="12" fill="#0f3a36" stroke="${G}"/><text x="61" y="194" text-anchor="middle" fill="${C}">لم أعرف!</text>
+<rect x="292" y="170" width="104" height="36" rx="12" fill="#0f3a36" stroke="${R}"/><text x="344" y="194" text-anchor="middle" fill="${R}">سمعتُ غدًا!</text></g></svg>`,
+camel:`<svg viewBox="0 0 400 300"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a5a52"/><stop offset="1" stop-color="#f0c987"/></linearGradient></defs>
+<rect width="400" height="300" rx="20" fill="url(#sk)"/><circle cx="310" cy="90" r="34" fill="${G2}"/><path d="M0 210 Q100 170 200 205 T400 195 V300 H0Z" fill="#d9a85f"/><path d="M0 245 Q140 215 260 245 T400 235 V300 H0Z" fill="#c38d47"/>
+<g fill="#8a5a3a"><ellipse cx="110" cy="228" rx="52" ry="20"/><path d="M80 214 Q100 180 122 214Z"/><path d="M150 222 Q170 190 168 160 L184 158 Q186 196 160 232Z"/><ellipse cx="184" cy="158" rx="14" ry="8"/><rect x="70" y="240" width="90" height="8" rx="4"/></g>
+<path d="M110 200 l-6 -10 M118 200 l8 -8" stroke="#5b3a24" stroke-width="3"/>
+${per(230,262,1.25,'#efe6d1','#fff')}${per(300,262,1.25,T,'#fff')}
+<path d="M318 200 L352 184" stroke="#e9c9a3" stroke-width="6" stroke-linecap="round"/><path d="M350 176 L366 182 L352 194Z" fill="${G2}"/>
+<g font-family="Tajawal" font-size="15" font-weight="700"><rect x="190" y="272" width="80" height="24" rx="8" fill="#0d302d"/><text x="230" y="289" text-anchor="middle" fill="${C}">المحتاج</text>
+<rect x="262" y="140" width="76" height="24" rx="8" fill="#0d302d"/><text x="300" y="157" text-anchor="middle" fill="${G2}">الدالّ</text>
+<rect x="72" y="140" width="96" height="24" rx="8" fill="#0d302d"/><text x="120" y="157" text-anchor="middle" fill="${C}">أُبدِع به</text></g></svg>`,
+path:`<svg viewBox="0 0 400 300"><path d="M40 270 L120 210 L200 160 L280 100 L360 40" stroke="${G}" stroke-width="5" fill="none" stroke-dasharray="10 8"/>
+${[[40,270,'الحاجة'],[120,210,'العائق'],[200,160,'المبادرة'],[280,100,'الدلالة'],[360,40,'الأجر']].map(([x,y,t],k)=>`<circle cx="${x}" cy="${y}" r="${16+k*2}" fill="${k==4?G2:'#0f3a36'}" stroke="${G}" stroke-width="3"/><text x="${x}" y="${y+(k==4?6:-28-k*2)}" text-anchor="middle" font-family="Tajawal" font-weight="700" font-size="${k==4?16:17}" fill="${k==4?'#0d302d':'#17322f'}">${t}</text>`).join('')}</svg>`,
+lamp:`<svg viewBox="0 0 400 300"><circle cx="200" cy="140" r="120" fill="${G}" opacity=".12"/><circle cx="200" cy="140" r="80" fill="${G}" opacity=".18"/>
+<path d="M200 30 v24" stroke="${G}" stroke-width="4"/><path d="M176 54 h48 l14 30 h-76Z" fill="${G}"/><path d="M162 84 h76 l-8 100 h-60Z" fill="${G2}" opacity=".9"/><path d="M170 92 h60 l-6 84 h-48Z" fill="#fff6d8"/>
+<path d="M200 110 q14 22 0 40 q-14 -18 0 -40Z" fill="${R}"/><path d="M166 184 h68 l10 22 h-88Z" fill="${G}"/>
+<text x="200" y="262" text-anchor="middle" font-family="Noto Kufi Arabic" font-weight="800" font-size="24" fill="#0e4f4a">كوني نورًا يدلّ</text></svg>`
+};
+$$('[data-svg]').forEach(f=>f.innerHTML=svg[f.dataset.svg]);
+
+/* ===== البطاقات المقلوبة ===== */
+const flips=(el,arr,cls)=>{$(el).innerHTML=arr.map(([a,b,s])=>`<div class="flip"><div class="fi"><div class="ff"><div>${s?`<span>${s}</span>`:''}<b>${a}</b></div></div><div class="fb">${b}</div></div></div>`).join('')};
+flips('#voc',[['أُبدِع بي','تعطّلت راحلتي ولم تعد صالحة للركوب.'],['فاحملني','أعطني وسيلة أركبها.'],['على من يحمله','على شخص يوفّر له مركوبًا.'],['خير','ما ينفع الإنسان في دنياه وآخرته.']]);
+flips('#msg',[['١','تعليم العلم والإرشاد إلى النافع من أبواب الخير.','رسالة'],['٢','الأهل والأقارب وأصحاب الحقوق أولى بالعناية.','رسالة'],['٣','الحكمة والرحمة والرفق صفات الداعي إلى الخير.','رسالة'],['٤','الدلالة على الخير تعزّز المحبة والتعاون.','رسالة']]);
+flips('#hot',[['تحليل','لماذا قد تكون الدلالة أنفع من المساعدة المباشرة أحيانًا؟','مهارة'],['استنتاج','كيف يسهم الرفق في قبول النصيحة؟','مهارة'],['تقويم','هل مشاركة إعلان مجهول المصدر دلالة على الخير؟ علّلي.','مهارة'],['إبداع','ابتكري مبادرة مدرسية تنشر علمًا نافعًا.','مهارة']]);
+flips('#qa',[['ما فضل من دلّ على خير؟','له مثل أجر فاعله، دون أن ينقص من أجر الفاعل شيء.'],['اذكري صفتين من صفات الداعي إلى الخير.','الحكمة، والرحمة، والرفق.'],['كيف تتصرفين إذا عجزتِ عن مساعدة شخص بنفسك؟','أدلّه على من يستطيع مساعدته، كما فعل الرجل في الحديث.'],['استنبطي فائدة جديدة من الحديث وعلّليها.','إجابة مفتوحة: مثل «المسلم يحرص على نفع غيره ولو بكلمة»، مع تعليل.']]);
+$$('#voc .ff b,#qa .ff b').forEach(b=>b.style.fontSize='');
+$$('#qa .ff b').forEach(b=>{b.style.font='700 clamp(16px,1.7vw,20px) Tajawal';b.style.color='#f6f1e4'});
+document.addEventListener('click',e=>{const f=e.target.closest('.flip');if(f)f.classList.toggle('on')});
+
+/* ===== درجات التحليل ===== */
+$('#steps').innerHTML=[['الحاجة','رجل لا يجد ما يركبه.'],['العائق','عدم توفّر المركوب عند من سأله.'],['المبادرة','إرشاده إلى شخص يمكنه مساعدته.'],['النتيجة','الدالّ على الخير له مثل أجر فاعله.']].map(([a,b],k)=>`<div class="st" tabindex="0"><i>${k+1}</i><h3>${a}</h3><p>${b}</p></div>`).join('');
+$('#steps').addEventListener('click',e=>{const s=e.target.closest('.st');if(s)s.classList.add('on')});
+
+/* ===== استنتاج العنوان ===== */
+store.g=store.g||[];
+const drawG=()=>{$('#gl').innerHTML=store.g.map(t=>`<span>${esc(t)}</span>`).join('')};drawG();
+$('#gf').addEventListener('submit',e=>{e.preventDefault();const v=$('#gi').value.trim();if(!v)return;store.g.push(v);$('#gi').value='';save();drawG()});
+$('#rv').addEventListener('click',()=>{$('#cube').classList.toggle('on');$('#lt').textContent='الدلالة على الخير • الحديث الشريف'});
+
+/* ===== جدول التعلم ===== */
+const K={K:store.K||[],W:store.W||[],L:store.L||[]};
+const drawK=c=>{const el=$('#k-'+c);if(!el)return;el.innerHTML=K[c].map((t,k)=>`<div class="it" style="--r:${(k%3-1)*1.2}deg"><span>${esc(t)}</span><button data-c="${c}" data-k="${k}" aria-label="حذف">×</button></div>`).join('');if(c=='W')drawW()};
+const drawW=()=>{$('#wq').textContent=K.W.length?'أسئلتكن في بداية الدرس: '+K.W.join(' • '):''};
+$$('form.add').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();const i=f.querySelector('input'),v=i.value.trim();if(!v)return;const c=f.dataset.c;K[c].push(v);store[c]=K[c];i.value='';save();drawK(c)}));
+document.addEventListener('click',e=>{const b=e.target.closest('.it button');if(!b)return;const c=b.dataset.c;K[c].splice(+b.dataset.k,1);store[c]=K[c];save();drawK(c)});
+['K','W','L'].forEach(drawK);
+const OB=[['ما معنى الحديث؟ ومن رواه؟','أفسّر معنى الحديث وأتعرف على راويه.'],['ماذا يكسب من يدلّ على الخير؟','أستنتج فضل الدلالة على الخير وصفات الداعي إليه.'],['كيف أتصرف في موقف مشابه؟','أحلّل موقفًا حياتيًّا وأقترح حلولًا مناسبة.'],['كيف أطبّق ذلك في حياتي؟','أختار عملًا نافعًا أدلّ الآخرين عليه.']];
+flips('#objs',OB.map(([q,o],k)=>[q,'🎯 '+o,'سؤال '+(k+1)]));
+$$('#objs .ff b').forEach(b=>{b.style.font='700 17px Tajawal';b.style.color='#f6f1e4'});
+$('#og').addEventListener('click',()=>{$('#objs').classList.remove('hide');$('#on').classList.remove('hide');fit()});
+$('#chk').innerHTML=OB.map(([q,o],k)=>`<li><label><input type="checkbox" data-k="${k}">${o}</label></li>`).join('');
+store.c=store.c||[];$$('#chk input').forEach(c=>{c.checked=!!store.c[c.dataset.k];c.addEventListener('change',()=>{store.c[c.dataset.k]=c.checked;save()})});
+
+/* ===== بطاقة الخروج ===== */
+['e1','e2','e3'].forEach(id=>{const i=$('#'+id);i.value=store[id]||'';i.addEventListener('input',()=>{store[id]=i.value;save()})});
+
+/* ===== الحل المقترح ===== */
+$('#solb').addEventListener('click',()=>{const s=$('#sol');s.classList.remove('hid');[...s.children].forEach((li,k)=>li.style.transitionDelay=k*.35+'s')});
+
+/* ===== المؤقتات ===== */
+const fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+$$('.tb').forEach(b=>{const t=b.parentElement.querySelector('.tm');let left=+t.dataset.s,id=null;
+ b.addEventListener('click',()=>{if(id){clearInterval(id);id=null;b.textContent='تابعي';return}
+  if(left<=0){left=+t.dataset.s;t.classList.remove('end')}
+  b.textContent='إيقاف';id=setInterval(()=>{left--;t.textContent=fmt(left);if(left<=0){clearInterval(id);id=null;t.classList.add('end');t.textContent='انتهى الوقت';b.textContent='إعادة'}},1000)})});
+
+/* ===== الفيديو ===== */
+const VS=[
+ ['الخير يبدأ بإشارة','قد لا تملكين الحل، لكنك تستطيعين إرشاد غيرك إليه.',`<svg viewBox="0 0 200 140"><rect x="96" y="30" width="8" height="104" fill="${G}"/><path d="M18 34 h96 l14 14 l-14 14 h-96Z" fill="${G2}"/><path d="M184 72 h-96 l-14 14 l14 14 h96Z" fill="${C}"/><text x="68" y="54" text-anchor="middle" font-size="14" font-family="Tajawal" font-weight="700" fill="#0d302d">من هنا الخير</text><text x="134" y="92" text-anchor="middle" font-size="14" font-family="Tajawal" font-weight="700" fill="#0d302d">اسألي المعلمة</text></svg>`],
+ ['في المدرسة','دلّي زميلتك على مصدر تعليمي موثوق يساعدها على الفهم.',`<svg viewBox="0 0 200 140"><path d="M30 40 Q65 26 100 40 V120 Q65 106 30 120Z" fill="${C}"/><path d="M170 40 Q135 26 100 40 V120 Q135 106 170 120Z" fill="#fff6d8"/><path d="M100 40 V120" stroke="${G}" stroke-width="3"/><g stroke="#9c7d38" stroke-width="3"><path d="M44 58 h40 M44 74 h40 M44 90 h30 M116 58 h40 M116 74 h40 M116 90 h30"/></g><circle cx="160" cy="28" r="14" fill="${G}"/><path d="M153 28 l5 5 l9 -10" stroke="#0d302d" stroke-width="3" fill="none"/></svg>`],
+ ['في العالم الرقمي','تحققي من صحة المعلومة قبل مشاركتها، واحترمي خصوصية الآخرين.',`<svg viewBox="0 0 200 140"><rect x="66" y="8" width="68" height="124" rx="12" fill="#0b2a27" stroke="${G}" stroke-width="3"/><rect x="74" y="22" width="52" height="88" rx="4" fill="${C}"/><path d="M100 36 l20 8 v16 q0 18 -20 26 q-20 -8 -20 -26 v-16Z" fill="${T}"/><path d="M90 60 l7 7 l13 -14" stroke="${G2}" stroke-width="4" fill="none"/><rect x="80" y="94" width="40" height="8" rx="4" fill="${G}"/></svg>`],
+ ['في المجتمع','عرّفي أسرتك بمبادرة تطوعية موثوقة، وشجعيهم على المشاركة.',`<svg viewBox="0 0 200 140"><g fill="${C}"><path d="M20 120 V76 l26 -22 l26 22 V120Z"/><path d="M128 120 V76 l26 -22 l26 22 V120Z"/></g><path d="M74 120 V64 l26 -26 l26 26 V120Z" fill="${G2}"/><g fill="${T}"><rect x="38" y="94" width="16" height="26"/><rect x="92" y="88" width="16" height="32"/><rect x="146" y="94" width="16" height="26"/></g><path d="M100 30 c-8 -14 -26 -4 -14 10 l14 12 l14 -12 c12 -14 -6 -24 -14 -10Z" fill="${R}"/></svg>`],
+ ['أثرٌ يمتد','حين ينتقل العلم النافع من شخص إلى آخر، تتسع دائرة النفع.',`<svg viewBox="0 0 200 140" class="ripple"><g fill="none" stroke="${G}" stroke-width="3"><circle cx="100" cy="70" r="40"/><circle cx="100" cy="70" r="40"/><circle cx="100" cy="70" r="40"/></g><circle cx="100" cy="70" r="12" fill="${G2}"/></svg>`],
+ ['والآن دورك','ما الخير الذي تستطيعين الدلالة عليه اليوم؟',`<svg viewBox="0 0 200 140"><path d="M40 20 h120 a14 14 0 0 1 14 14 v50 a14 14 0 0 1 -14 14 h-70 l-24 22 v-22 h-26 a14 14 0 0 1 -14 -14 v-50 a14 14 0 0 1 14 -14Z" fill="${C}"/><text x="100" y="72" text-anchor="middle" font-size="40" font-weight="800" font-family="Noto Kufi Arabic" fill="${T}">دورك</text></svg>`]];
+const vv=$('#vv'),cap=$('#cap');let snd=false,vscene=-1;
+const vscn=()=>{const n=Math.min(5,Math.floor(vv.currentTime/8));if(n!==vscene){vscene=n;cap.textContent=VS[n][1];cap.classList.add('on');if(!vv.paused&&snd)say(VS[n][0]+'. '+VS[n][1])}};
+vv.addEventListener('timeupdate',vscn);
+vv.addEventListener('play',()=>{vscene=-1;vscn();$('#vpp').textContent='❚❚ إيقاف'});
+vv.addEventListener('pause',()=>{hush();$('#vpp').textContent='▶ تشغيل الفيديو'});
+vv.addEventListener('ended',()=>{cap.classList.remove('on')});
+$('#vpp').onclick=()=>{if(vv.paused){vv.play().catch(()=>{})}else vv.pause()};
+$('#vrs').onclick=()=>{vv.currentTime=0;vscene=-1;vv.play().catch(()=>{})};
+if($('#vsnd'))$('#vsnd').onclick=e=>{snd=!snd;e.currentTarget.setAttribute('aria-pressed',snd);e.currentTarget.textContent=snd?'🔊 التعليق الصوتي: يعمل':'🔈 التعليق الصوتي: متوقف';if(!snd)hush()};
+
+/* ===== ملاءمة الشريحة للشاشة ===== */
+const fit=()=>{const st=document.getElementById('stage');for(const c of document.querySelectorAll('.s .in')){c.style.setProperty('--k',1);if(innerWidth<820)continue;const pad=56,h=c.offsetHeight,w=c.offsetWidth,k=Math.min(1,(st.clientHeight-pad)/h,(st.clientWidth-pad)/w);c.style.setProperty('--k',k.toFixed(3))}};
+addEventListener('resize',fit);document.fonts&&document.fonts.ready.then(fit);
+/* ===== التنقل ===== */
+const S=$$('.s');let cur=0;
+const go=n=>{cur=Math.max(0,Math.min(S.length-1,n));S.forEach((s,k)=>s.dataset.p=k<cur?'prev':k>cur?'next':'cur');$('#ct').textContent=(cur+1)+' / '+S.length;$('#pf').style.width=(cur+1)/S.length*100+'%';if(location.hash!=='#s'+(cur+1))history.replaceState(null,'','#s'+(cur+1));if(cur!==9&&!vv.paused)vv.pause();hush()};
+$('#nx').onclick=()=>go(cur+1);$('#pv').onclick=()=>go(cur-1);
+$$('[data-go]').forEach(b=>b.onclick=()=>go(+b.dataset.go-1));
+document.addEventListener('keydown',e=>{if(e.target.matches('input,textarea'))return;if(e.key=='ArrowLeft'||e.key=='PageDown'||e.key==' '){e.preventDefault();go(cur+1)}if(e.key=='ArrowRight'||e.key=='PageUp'){e.preventDefault();go(cur-1)}});
+let tx=null;document.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+document.addEventListener('touchend',e=>{if(tx==null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>60)go(cur+(d>0?1:-1));tx=null});
+$('#fs').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}};
+window.addEventListener('hashchange',()=>{const m=location.hash.match(/^#s(\d+)$/);if(m)go(+m[1]-1)});
+const m0=location.hash.match(/^#s(\d+)$/);go(m0?+m0[1]-1:0);fit();
+
+/* ===== الإمالة ثلاثية الأبعاد ===== */
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let mx=0,my=0;
+document.addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;if(calm||innerWidth<820)return;const c=S[cur].querySelector('.in');c.style.setProperty('--ry',(-mx*10)+'deg');c.style.setProperty('--rx',(my*8)+'deg')});
+
+/* ===== خلفية النجوم الثمانية ثلاثية الأبعاد ===== */
+const cv=$('#bgc'),cx=cv.getContext('2d');let W,H;
+const rs=()=>{W=cv.width=innerWidth*devicePixelRatio;H=cv.height=innerHeight*devicePixelRatio};rs();addEventListener('resize',rs);
+const P=Array.from({length:46},()=>({x:Math.random()*2-1,y:Math.random()*2-1,z:Math.random()*2+.3,a:Math.random()*6,v:(Math.random()-.5)*.01}));
+const star=(x,y,r,a)=>{cx.beginPath();for(let k=0;k<16;k++){const t=a+k*Math.PI/8,q=k%2?r*.62:r;cx.lineTo(x+Math.cos(t)*q,y+Math.sin(t)*q)}cx.closePath()};
+const draw=()=>{cx.clearRect(0,0,W,H);for(const p of P){if(!calm){p.z-=.0025;p.a+=p.v;if(p.z<.25){p.z=2.3;p.x=Math.random()*2-1;p.y=Math.random()*2-1}}
+ const s=1/p.z,x=W/2+(p.x+mx*.15*s)*W*.6*s,y=H/2+(p.y+my*.15*s)*H*.6*s,r=9*s*devicePixelRatio;
+ cx.globalAlpha=Math.min(.5,.6-p.z*.22);star(x,y,r,p.a);cx.strokeStyle='#d9b76a';cx.lineWidth=1.3*devicePixelRatio;cx.stroke()}
+ cx.globalAlpha=1;if(!calm)requestAnimationFrame(draw)};draw();
+}
+</script>
+</body>
+</html>
