@@ -268,7 +268,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
  <span class="tag">فيديو إثرائي | ٤٨ ثانية</span>
  <h2>الخير في <b>حياتنا المعاصرة</b></h2>
  <div class="vid z"><video id="vv" src="video.mp4" playsinline preload="auto"></video><div class="cap" id="cap"></div></div>
- <div class="vbar"><button class="btn" id="vpp">▶ تشغيل الفيديو</button><button class="btn g" id="vrs">↺ من البداية</button></div>
+ <div class="vbar"><button class="btn" id="vpp">▶ تشغيل الفيديو بالصوت</button><button class="btn g" id="vrs">↺ من البداية</button></div>
 </div></section>
 
 <!-- 11 فكر زاوج شارك -->
@@ -596,7 +596,7 @@ const vv=$('#vv'),cap=$('#cap');let snd=false,vscene=-1;
 const vscn=()=>{const n=Math.min(5,Math.floor(vv.currentTime/8));if(n!==vscene){vscene=n;cap.textContent=VS[n][1];cap.classList.add('on');if(!vv.paused&&snd)say(VS[n][0]+'. '+VS[n][1])}};
 vv.addEventListener('timeupdate',vscn);
 vv.addEventListener('play',()=>{vscene=-1;vscn();$('#vpp').textContent='❚❚ إيقاف'});
-vv.addEventListener('pause',()=>{hush();$('#vpp').textContent='▶ تشغيل الفيديو'});
+vv.addEventListener('pause',()=>{hush();$('#vpp').textContent='▶ تشغيل الفيديو بالصوت'});
 vv.addEventListener('ended',()=>{cap.classList.remove('on')});
 $('#vpp').onclick=()=>{if(vv.paused){vv.play().catch(()=>{})}else vv.pause()};
 $('#vrs').onclick=()=>{vv.currentTime=0;vscene=-1;vv.play().catch(()=>{})};
