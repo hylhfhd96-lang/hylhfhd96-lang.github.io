@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مختبري التفاعلي</title>
+<meta name="claude:search" content="منصة تجارب علوم تفاعلية للصفين الرابع والخامس الابتدائي تغطي دروس الفصل الدراسي الأول. تختار الطالبة صفها ثم الدرس، فتجري تجربة أو لعبة تفاعلية بمجسمات ثلاثية الأبعاد مثل البركان والمجهر وانتشار الجراثيم ودورة الماء، ثم تحل أسئلة مراجعة علاجية بتغذية راجعة. تصميم مرح بألوان زاهية يشبه ألعاب المختبر الافتراضي.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffdf7,#10142a);--card:light-dark(#ffffff,#1a2042);--ink:light-dark(#1b1d3a,#f3f1ff);--soft:light-dark(#5b5f86,#b9bce0);--line:light-dark(#e6e3f3,#2c3366);--blue:#2a4bff;--blue2:light-dark(#e8ecff,#232c66);--sun:#ffc531;--coral:#ff5d5d;--leaf:#1fa968;--ok:light-dark(#e3f8ee,#123a2a);--bad:light-dark(#ffe7e7,#4a1d24)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Baloo Bhaijaan 2",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.15;margin:0}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;min-height:44px;padding:8px 16px;background:var(--blue2);color:var(--ink);font-weight:700}
+button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+button.pri{background:var(--blue);color:#fff}
+input[type=range]{width:100%;accent-color:var(--blue);height:32px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--blue);color:#fff;padding:14px 0}
+.top .wrap{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}
+.brand{font-weight:800;font-size:22px}
+.brand small{display:block;font-weight:500;font-size:14px;opacity:.85}
+.top button{background:rgba(255,255,255,.16);color:#fff}
+</style>
+<header class="top"><div class="wrap">
+  <div class="brand">مختبري التفاعلي<small>تجارب ومراجعة علاجية — العلوم، الفصل الدراسي الأول</small></div>
+  <button id="homeBtn" class="hide">الصفحة الرئيسية</button>
+</div></header>
+
+<style>
+.hero{background:var(--blue);color:#fff;padding:8px 0 40px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:center}
+.hero h1{font-size:clamp(34px,6vw,52px);line-height:1.05}
+.hero p{font-size:18px;opacity:.92;max-width:34em}
+.grades{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px}
+.grades button{background:var(--sun);color:#1b1d3a;font-size:24px;min-height:96px;border-radius:22px;box-shadow:0 6px 0 #c98f00}
+.grades button span{display:block;font-size:15px;font-weight:500}
+.grades button:active{transform:translateY(4px);box-shadow:0 2px 0 #c98f00}
+.hero svg{width:100%;height:auto;max-height:340px}
+@media(max-width:720px){.hero .wrap{grid-template-columns:1fr}.hero svg{max-height:220px;order:-1}}
+</style>
+<section id="home" class="hero"><div class="wrap">
+  <div>
+    <h1>جرّبي بيدك… وافهمي الدرس</h1>
+    <p>تجربة تفاعلية لكل درس من دروس هذا الفصل، تليها أسئلة مراجعة تشرح الخطأ وتعطي فرصة ثانية. اختاري صفك للبدء.</p>
+    <div class="grades">
+      <button data-g="4">الصف الرابع<span>10 تجارب</span></button>
+      <button data-g="5">الصف الخامس<span>11 تجربة</span></button>
+    </div>
+  </div>
+  <svg viewBox="0 0 400 300" aria-hidden="true">
+    <ellipse cx="200" cy="282" rx="180" ry="12" fill="rgba(0,0,0,.18)"/>
+    <path d="M60 280 L170 120 L230 120 L340 280Z" fill="#8b5a3c"/>
+    <path d="M170 120 L230 120 L250 150 L150 150Z" fill="#6d432b"/>
+    <path d="M178 122 C170 80 150 70 140 40 M200 120 C205 70 225 60 230 20 M220 122 C240 90 270 85 280 55" stroke="#ff5d5d" stroke-width="16" fill="none" stroke-linecap="round"/>
+    <circle cx="140" cy="38" r="16" fill="#ff8a3d"/><circle cx="232" cy="18" r="18" fill="#ffc531"/><circle cx="282" cy="52" r="14" fill="#ff8a3d"/>
+    <path d="M150 150 C140 200 175 210 165 280 M245 150 C260 200 230 230 250 280" stroke="#ff5d5d" stroke-width="12" fill="none" stroke-linecap="round"/>
+    <rect x="24" y="190" width="44" height="80" rx="8" fill="#fff" opacity=".9"/><rect x="24" y="230" width="44" height="40" rx="8" fill="#ffc531"/>
+    <rect x="330" y="200" width="40" height="70" rx="20" fill="#fff" opacity=".9"/><rect x="330" y="240" width="40" height="30" rx="14" fill="#1fa968"/>
+  </svg>
+</div></section>
+
+<style>
+.map{padding:24px 0 48px}
+.map h2{font-size:clamp(28px,5vw,40px)}
+.sum{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0 4px}
+.pill{background:var(--blue2);border-radius:99px;padding:4px 14px;font-weight:700}
+.unit{margin-top:26px}
+.unit h3{font-size:22px;margin-bottom:10px;color:var(--blue)}
+:root[data-theme=dark] .unit h3{color:#9fb0ff}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.lc{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:14px;text-align:start;display:flex;flex-direction:column;gap:4px;min-height:120px;font-weight:500}
+.lc b{font-size:19px}
+.lc .k{color:var(--soft);font-size:14px}
+.lc .st{color:#e0a100;font-size:20px;letter-spacing:2px;margin-top:auto}
+.lc.need{border-color:var(--coral)}
+.lc.need .k::after{content:" — تحتاج مراجعة";color:var(--coral);font-weight:700}
+</style>
+<section id="map" class="map hide"><div class="wrap">
+  <h2 id="mapTitle"></h2>
+  <div class="sum" id="mapSum"></div>
+  <div id="units"></div>
+</div></section>
+
+<style>
+.lesson{padding:20px 0 56px}
+.lhead{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:end}
+.lhead h2{font-size:clamp(28px,5vw,42px)}
+.crumb{color:var(--soft);font-weight:700}
+.panel{background:var(--card);border:2px solid var(--line);border-radius:24px;padding:18px;margin-top:16px}
+.panel h3{font-size:22px;margin-bottom:6px}
+.task{color:var(--soft);margin:0 0 12px}
+.msg{border-radius:14px;padding:10px 14px;margin-top:12px;font-weight:700;background:var(--blue2)}
+.msg.ok{background:var(--ok)}.msg.bad{background:var(--bad)}
+.badge{display:inline-block;background:var(--sun);color:#1b1d3a;border-radius:99px;padding:2px 12px;font-weight:800}
+.lab{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:760px){.lab{grid-template-columns:1fr}}
+.stage{background:light-dark(#eef4ff,#0d1230);border-radius:18px;overflow:hidden;position:relative}
+.stage canvas,.stage svg{display:block;width:100%;height:auto}
+.ctrl{display:flex;flex-direction:column;gap:10px}
+.ctrl label{font-weight:700}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.meter{height:16px;background:var(--line);border-radius:99px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--leaf);transition:width .4s}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:6px 14px;font-weight:700}
+.chip.sel{border-color:var(--blue);background:var(--blue2);transform:translateY(-2px)}
+.chip.done{background:var(--ok);border-color:var(--leaf)}
+.shake{animation:sh .4s}
+@keyframes sh{25%{transform:translateX(6px)}75%{transform:translateX(-6px)}}
+.bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:14px}
+.bin{border:2px dashed var(--blue);border-radius:18px;padding:10px;min-height:110px;text-align:start;display:flex;flex-direction:column;gap:6px;align-items:stretch;justify-content:flex-start;background:transparent}
+.bin>b{font-size:18px;color:var(--blue)}
+:root[data-theme=dark] .bin>b{color:#9fb0ff}
+.bin .chips .chip{font-size:14px;padding:2px 10px;min-height:0}
+.track{display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-height:56px;border:2px dashed var(--line);border-radius:16px;padding:8px;margin-bottom:12px}
+.track .chip::after{content:" ←";color:var(--soft)}
+.track .chip:last-child::after{content:""}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.cols .chips{flex-direction:column}
+.cols .chip{text-align:start}
+.q{border-top:2px solid var(--line);padding-top:14px;margin-top:14px}
+.q:first-of-type{border-top:0;margin-top:0;padding-top:0}
+.q p{font-weight:700;margin:0 0 8px}
+.opts{display:grid;gap:8px}
+.opts button{text-align:start;background:var(--bg);border:2px solid var(--line)}
+.opts button.right{background:var(--ok);border-color:var(--leaf)}
+.opts button.wrong{background:var(--bad);border-color:var(--coral)}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:18px;flex-wrap:wrap}
+.bars .br{display:grid;grid-template-columns:6.5em minmax(0,1fr) 3em;gap:8px;align-items:center;margin:6px 0;font-weight:700}
+.bars .br div{height:22px;background:var(--line);border-radius:8px;overflow:hidden}
+.bars .br i{display:block;height:100%;transition:width .4s}
+.steps{display:flex;gap:6px;flex-wrap:wrap}
+.steps span{padding:4px 12px;border-radius:99px;background:var(--line);font-weight:700;font-size:15px}
+.steps span.on{background:var(--sun);color:#1b1d3a}
+.plate{display:flex;flex-wrap:wrap;gap:6px;min-height:80px;border-radius:50%/40%;border:3px solid var(--line);padding:18px;align-content:center;justify-content:center;background:var(--bg)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-inline-end:6px}
+.note{color:var(--soft);font-size:14px;margin-top:10px}
+.stage .hint{position:absolute;bottom:8px;left:0;right:0;text-align:center;font-size:13px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6);pointer-events:none;z-index:2}
+.stage canvas{display:block}
+.scope{background:#11152e}.scope canvas{-webkit-mask:radial-gradient(circle closest-side,#000 94%,transparent 100%);mask:radial-gradient(circle closest-side,#000 94%,transparent 100%)}
+.chip{box-shadow:0 4px 0 var(--line),0 8px 14px rgba(20,20,60,.08);background:linear-gradient(var(--card),light-dark(#f3f4ff,#20285a))}
+.chip:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+.bin{box-shadow:inset 0 -8px 18px rgba(42,75,255,.08)}
+</style>
+<section id="lesson" class="lesson hide"><div class="wrap">
+  <div class="lhead"><div><div class="crumb" id="crumb"></div><h2 id="lTitle"></h2></div><button id="backMap">كل الدروس</button></div>
+  <div class="panel"><h3 id="actTitle"></h3><p class="task" id="actTask"></p><div id="act"></div><div id="actMsg"></div></div>
+  <div class="panel"><h3>مراجعة علاجية</h3><p class="task">أجيبي عن الأسئلة. إذا أخطأتِ يظهر لك الشرح وتقدرين تحاولين مرة ثانية.</p><div id="quiz"></div></div>
+  <div class="nav"><button id="prevL">الدرس السابق</button><button id="nextL" class="pri">الدرس التالي</button></div>
+</div></section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const G={
+4:{name:'الصف الرابع',units:[
+{t:'الوحدة الأولى: المخلوقات الحية',ls:[
+{t:'الخلايا',ch:'ممالك المخلوقات الحية',a:{type:'micro'},
+ q:[['ما أصغر وحدة تبني جسم المخلوق الحي؟',['الخلية','العضو','الجهاز'],0,'الخلية هي وحدة البناء الأساسية، ومن الخلايا تتكون الأنسجة ثم الأعضاء ثم الأجهزة.'],
+ ['أي جزء نجده في الخلية النباتية ولا نجده في الخلية الحيوانية؟',['النواة','الجدار الخلوي','الغشاء البلازمي'],1,'الجدار الخلوي والبلاستيدات الخضراء خاصة بالخلية النباتية، أما النواة والغشاء ففي الخليتين.'],
+ ['ما وظيفة النواة؟',['تصنع الغذاء','تتحكم في أنشطة الخلية','تعطي الخلية شكلًا صلبًا'],1,'النواة مركز التحكم في الخلية. صنع الغذاء وظيفة البلاستيدات الخضراء.']]},
+{t:'تصنيف المخلوقات الحية',ch:'ممالك المخلوقات الحية',a:{type:'sort',task:'اضغطي على المخلوق ثم على المملكة التي ينتمي إليها.',bins:['النباتات','الحيوانات','الفطريات','المخلوقات الدقيقة'],items:[['نخلة',0,'النخلة تصنع غذاءها بنفسها.'],['سرخس',0,'السرخس نبات أخضر.'],['قطة',1,'القطة تتحرك وتتغذى على غيرها.'],['صقر',1,'الصقر حيوان.'],['عيش الغراب',2,'عيش الغراب فطر يمتص غذاءه.'],['عفن الخبز',2,'العفن من الفطريات.'],['بكتيريا اللبن',3,'البكتيريا لا تُرى إلا بالمجهر.'],['خميرة',2,'الخميرة فطر وحيد الخلية.']]},
+ q:[['ماذا نسمي تقسيم المخلوقات إلى مجموعات حسب صفاتها المشتركة؟',['التصنيف','التكاثر','التكيف'],0,'التصنيف يجمع المخلوقات المتشابهة معًا ليسهل دراستها.'],
+ ['كيف تحصل الفطريات على غذائها؟',['تصنعه من ضوء الشمس','تمتصه من مخلوقات أخرى أو بقاياها','لا تحتاج غذاء'],1,'الفطريات لا تحتوي على بلاستيدات خضراء، لذلك تمتص غذاءها.'],
+ ['المخلوقات التي لا تُرى إلا بالمجهر تسمى:',['مخلوقات دقيقة','فقاريات','نباتات'],0,'البكتيريا مثال على المخلوقات الدقيقة.']]},
+]},
+{t:'الوحدة الأولى: المملكة الحيوانية',ls:[
+{t:'الحيوانات اللافقارية',ch:'المملكة الحيوانية',a:{type:'sort',task:'صنّفي اللافقاريات في مجموعاتها.',bins:['حشرات (6 أرجل)','عنكبوتيات (8 أرجل)','رخويات','ديدان'],items:[['نملة',0,'النملة لها 6 أرجل.'],['نحلة',0,'النحلة حشرة بستة أرجل.'],['فراشة',0,'الفراشة حشرة.'],['عنكبوت',1,'العنكبوت له 8 أرجل.'],['عقرب',1,'العقرب من العنكبوتيات بثماني أرجل.'],['حلزون',2,'الحلزون جسمه رخو وله صدفة.'],['أخطبوط',2,'الأخطبوط من الرخويات.'],['دودة الأرض',3,'دودة الأرض جسمها طويل مقسم لحلقات.']]},
+ q:[['اللافقاريات حيوانات:',['ليس لها عمود فقري','لها عمود فقري','تعيش في الماء فقط'],0,'كلمة لافقاري تعني بلا فقرات، أي بلا عمود فقري.'],
+ ['كم عدد أرجل الحشرة؟',['4','6','8'],1,'الحشرة لها 6 أرجل، والعنكبوت له 8.'],
+ ['الحلزون والأخطبوط من:',['الرخويات','الحشرات','الديدان'],0,'الرخويات أجسامها طرية، وبعضها له صدفة.']]},
+{t:'الحيوانات الفقارية',ch:'المملكة الحيوانية',a:{type:'sort',task:'صنّفي الفقاريات في مجموعاتها الخمس.',bins:['ثدييات','طيور','زواحف','برمائيات','أسماك'],items:[['جمل',0,'الجمل يرضع صغاره.'],['دلفين',0,'الدلفين ثديي يتنفس بالرئتين.'],['نسر',1,'النسر مغطى بالريش.'],['بطريق',1,'البطريق طائر لا يطير لكن له ريش.'],['ضب',2,'الضب جلده حرشفي جاف.'],['سلحفاة',2,'السلحفاة من الزواحف.'],['ضفدع',3,'الضفدع يعيش في الماء واليابسة وجلده رطب.'],['قرش',4,'القرش يتنفس بالخياشيم.']]},
+ q:[['أي هذه الحيوانات ثديي يعيش في الماء؟',['القرش','الدلفين','الضفدع'],1,'الدلفين يتنفس الهواء بالرئتين ويرضع صغاره، لذلك هو ثديي.'],
+ ['جلد البرمائيات:',['رطب','مغطى بالريش','مغطى بحراشف جافة'],0,'البرمائيات جلدها رطب، والزواحف جلدها جاف بحراشف.'],
+ ['بماذا يتغطى جسم الطيور؟',['الفرو','الريش','الحراشف'],1,'الريش يميز الطيور ويحفظ حرارة جسمها.']]},
+{t:'أجهزة أجسام الحيوانات',ch:'المملكة الحيوانية',a:{type:'match',task:'اضغطي على الجهاز ثم على وظيفته.',pairs:[['الجهاز التنفسي','يأخذ الأكسجين من الهواء أو الماء'],['الجهاز الدوراني','ينقل الدم والغذاء لكل الجسم'],['الجهاز الهضمي','يحلل الطعام إلى مواد بسيطة'],['الجهاز العصبي','يستقبل الإحساس ويتحكم في الجسم'],['الجهاز الهيكلي','يدعم الجسم ويحمي أعضاءه'],['الجهاز العضلي','يحرك أجزاء الجسم']]},
+ q:[['تتنفس الأسماك بواسطة:',['الرئتين','الخياشيم','الجلد فقط'],1,'الخياشيم تأخذ الأكسجين الذائب في الماء.'],
+ ['القلب جزء من الجهاز:',['الدوراني','الهضمي','العصبي'],0,'القلب يضخ الدم في الجهاز الدوراني.'],
+ ['الدماغ جزء من الجهاز:',['الهيكلي','العصبي','التنفسي'],1,'الدماغ والأعصاب يكوّنان الجهاز العصبي.']]},
+]},
+{t:'الوحدة الثانية: الأنظمة البيئية',ls:[
+{t:'مقدمة في الأنظمة البيئية',ch:'استكشاف الأنظمة البيئية',a:{type:'sort',task:'افرزي مكونات النظام البيئي: حية أو غير حية.',bins:['عوامل حيوية (حية)','عوامل لاحيوية (غير حية)'],items:[['شجرة',0,'الشجرة تنمو وتتكاثر.'],['أرنب',0,'الأرنب مخلوق حي.'],['عشب',0,'العشب نبات حي.'],['فطر',0,'الفطر مخلوق حي.'],['ماء',1,'الماء ضروري للحياة لكنه ليس حيًا.'],['ضوء الشمس',1,'ضوء الشمس عامل غير حي.'],['صخرة',1,'الصخرة لا تنمو ولا تتغذى.'],['تربة',1,'التربة عامل غير حي.'],['هواء',1,'الهواء عامل غير حي.']]},
+ q:[['يتكون النظام البيئي من:',['مخلوقات حية فقط','مخلوقات حية وأشياء غير حية تتفاعل معًا','صخور وتربة فقط'],1,'النظام البيئي يجمع العوامل الحيوية واللاحيوية وتفاعلها.'],
+ ['المكان الذي يعيش فيه المخلوق الحي يسمى:',['الموطن','الغذاء','المناخ'],0,'الموطن يوفر للمخلوق الغذاء والماء والمأوى.'],
+ ['ضوء الشمس يعد عاملًا:',['حيويًا','لاحيويًا','مفترسًا'],1,'ضوء الشمس غير حي، لكنه ضروري للنباتات.']]},
+{t:'العلاقات في الأنظمة البيئية',ch:'استكشاف الأنظمة البيئية',a:{type:'order',task:'ابني السلسلة الغذائية: اضغطي على العناصر بالترتيب من مصدر الطاقة إلى المستهلك الأخير.',items:['الشمس','العشب','الجرادة','الضفدع','الأفعى','الصقر']},
+ q:[['المخلوق الذي يصنع غذاءه بنفسه يسمى:',['منتجًا','مستهلكًا','محللًا'],0,'النباتات منتجات لأنها تصنع غذاءها بضوء الشمس.'],
+ ['من المحللات:',['الأسد','الفطريات والبكتيريا','الأعشاب'],1,'المحللات تفكك بقايا المخلوقات وتعيد المواد للتربة.'],
+ ['مجموعة السلاسل الغذائية المتداخلة تسمى:',['شبكة غذائية','موطنًا','دورة ماء'],0,'الشبكة الغذائية تظهر أن الحيوان قد يأكل أكثر من نوع.']]},
+{t:'التغيرات في الأنظمة البيئية',ch:'استكشاف الأنظمة البيئية',a:{type:'eco'},
+ q:[['ماذا يحدث عند الجفاف؟',['تزيد النباتات','تقل النباتات ثم تقل الحيوانات آكلة الأعشاب','لا يتغير شيء'],1,'نقص الماء يقلل النباتات، فيقل غذاء آكلات الأعشاب.'],
+ ['إذا زاد عدد المفترسات كثيرًا فإن عدد الفرائس:',['يقل','يزيد','يبقى ثابتًا'],0,'المفترسات تأكل الفرائس، فكلما زادت قلّت الفرائس.'],
+ ['أي هذه التغيرات يسببه الإنسان؟',['البركان','قطع الأشجار','الفيضان'],1,'قطع الغابات يغير الموطن ويهدد المخلوقات.']]},
+]},
+{t:'الوحدة الثالثة: صحة الإنسان',ls:[
+{t:'الأمراض والعدوى',ch:'الأمراض والعدوى',a:{type:'germ'},
+ q:[['المخلوقات الدقيقة التي تسبب الأمراض تسمى:',['مسببات الأمراض (الجراثيم)','المنتجات','الفقاريات'],0,'بعض البكتيريا والفيروسات تسبب المرض وتنتقل من شخص لآخر.'],
+ ['أفضل طريقة لتقليل انتقال العدوى:',['غسل اليدين بالماء والصابون','مشاركة الأكواب','لمس الوجه كثيرًا'],0,'الصابون يزيل الجراثيم عن اليدين فيقل انتقالها.'],
+ ['اللقاح يساعد الجسم على:',['مقاومة المرض','الهضم','النمو السريع'],0,'اللقاح يدرّب جهاز المناعة على التعرف على مسبب المرض.']]},
+{t:'التغذية والصحة',ch:'التغذية والصحة',a:{type:'plate'},
+ q:[['أي مجموعة غذائية تمدنا بالطاقة بشكل رئيس؟',['الحبوب (الكربوهيدرات)','الماء','الأملاح'],0,'الخبز والأرز من الحبوب الغنية بالكربوهيدرات التي تعطي الطاقة.'],
+ ['البروتين مهم من أجل:',['بناء العضلات والنمو','تلوين الطعام','تبريد الجسم'],0,'اللحوم والبيض والبقوليات غنية بالبروتين للنمو.'],
+ ['الإكثار من الحلويات والسكريات:',['يضر الأسنان والصحة','يقوي العظام','ضروري كل وجبة'],0,'السكريات تؤكل بقلة لأنها تضر الأسنان وتزيد الوزن.']]},
+]}]},
+5:{name:'الصف الخامس',units:[
+{t:'الوحدة الأولى: تنوع الحياة',ls:[
+{t:'تصنيف المخلوقات الحية',ch:'ممالك المخلوقات الحية',a:{type:'order',task:'رتّبي مستويات التصنيف من الأكبر (الأكثر عددًا) إلى الأصغر.',items:['المملكة','الشعبة','الطائفة','الرتبة','الفصيلة','الجنس','النوع']},
+ q:[['أكبر مستوى في التصنيف هو:',['النوع','المملكة','الجنس'],1,'المملكة تضم أكبر عدد من المخلوقات المختلفة.'],
+ ['المخلوقات الأكثر تشابهًا تكون في نفس:',['المملكة','النوع','الشعبة'],1,'أفراد النوع الواحد متشابهة جدًا وتتكاثر معًا.'],
+ ['يتكون الاسم العلمي من:',['اسم الجنس واسم النوع','اسم المملكة فقط','لون المخلوق'],0,'الاسم العلمي من كلمتين: الجنس ثم النوع.']]},
+{t:'النباتات',ch:'ممالك المخلوقات الحية',a:{type:'plant'},
+ q:[['يحتاج النبات في عملية البناء الضوئي إلى:',['ضوء وماء وثاني أكسيد الكربون','أكسجين فقط','ظلام وتربة جافة'],0,'النبات يستخدم الضوء والماء وثاني أكسيد الكربون ليصنع غذاءه.'],
+ ['ينتج عن البناء الضوئي:',['سكر وأكسجين','ملح وماء','دخان'],0,'السكر غذاء للنبات، والأكسجين يخرج إلى الهواء.'],
+ ['النباتات التي ليس لها أوعية ناقلة مثل:',['الحزازيات','النخيل','الصنوبر'],0,'الحزازيات لاوعائية لذلك تكون صغيرة وتعيش في أماكن رطبة.']]},
+{t:'التكاثر',ch:'الآباء والأبناء',a:{type:'sort',task:'حددي نوع التكاثر في كل مثال.',bins:['تكاثر جنسي','تكاثر لاجنسي'],items:[['البذور الناتجة من الأزهار',0,'البذرة تنتج من اتحاد خليتين من الأبوين.'],['البيض المخصب للطيور',0,'الإخصاب يحتاج أبوين.'],['ولادة صغار الثدييات',0,'الثدييات تتكاثر جنسيًا.'],['انشطار البكتيريا',1,'الخلية تنقسم إلى خليتين مطابقتين.'],['تبرعم الخميرة',1,'برعم ينمو من أب واحد.'],['نمو نبتة من درنة البطاطس',1,'جزء من النبات ينمو بلا بذور.'],['الأبواغ في السرخس',1,'البوغ ينمو مباشرة إلى نبات جديد.']]},
+ q:[['التكاثر اللاجنسي ينتج أبناء:',['مطابقة للأب','مختلفة تمامًا','بلا خلايا'],0,'في التكاثر اللاجنسي أب واحد، فالأبناء نسخ منه.'],
+ ['الخلايا الجنسية تسمى:',['الأمشاج','الأبواغ','الجذور'],0,'الأمشاج تتحد في الإخصاب لتكون مخلوقًا جديدًا.'],
+ ['انتقال حبوب اللقاح من المتك إلى الميسم يسمى:',['التلقيح','الانشطار','التبرعم'],0,'التلقيح خطوة تسبق الإخصاب في الأزهار.']]},
+{t:'دورات الحياة',ch:'الآباء والأبناء',a:{type:'order',task:'رتّبي مراحل التحول الكامل في دورة حياة الفراشة.',items:['البيضة','اليرقة','العذراء','الفراشة البالغة']},
+ q:[['كم مرحلة في التحول الكامل؟',['3','4','5'],1,'بيضة، يرقة، عذراء، حشرة بالغة.'],
+ ['مراحل التحول الناقص في الجرادة:',['بيضة، حورية، حشرة بالغة','بيضة، يرقة، عذراء','بذرة، بادرة، نبات'],0,'الحورية تشبه الحشرة البالغة لكنها أصغر وبلا أجنحة.'],
+ ['صغير الضفدع الذي يعيش في الماء يسمى:',['أبو ذنيبة','اليرقة','الحورية'],0,'أبو ذنيبة يتنفس بالخياشيم ثم يتحول إلى ضفدع.']]},
+]},
+{t:'الوحدة الثانية: الأنظمة البيئية',ls:[
+{t:'العلاقات في الأنظمة البيئية',ch:'التفاعلات في الأنظمة البيئية',a:{type:'sort',task:'حددي دور كل مخلوق في النظام البيئي.',bins:['منتج','مستهلك','محلل'],items:[['نخلة',0,'تصنع غذاءها بالبناء الضوئي.'],['عشب',0,'العشب منتج.'],['طحالب',0,'الطحالب تصنع غذاءها.'],['أسد',1,'الأسد يأكل غيره.'],['جمل',1,'الجمل يأكل النباتات.'],['صقر',1,'الصقر مستهلك.'],['فطر',2,'الفطر يحلل البقايا.'],['بكتيريا التربة',2,'تحلل المواد الميتة.']]},
+ q:[['في هرم الطاقة، كلما صعدنا إلى أعلى فإن الطاقة:',['تقل','تزيد','لا تتغير'],0,'جزء كبير من الطاقة يُستهلك في كل مستوى، فيصل القليل للأعلى.'],
+ ['النحلة والزهرة مثال على علاقة:',['تقايض (منفعة متبادلة)','تطفل','افتراس'],0,'النحلة تأخذ الرحيق والزهرة يتم تلقيحها، فالاثنان يستفيدان.'],
+ ['المتطفل:',['يستفيد ويضر العائل','يفيد العائل','يصنع غذاءه'],0,'مثل القراد على جسم الحيوان.']]},
+{t:'التكيف والبقاء',ch:'التفاعلات في الأنظمة البيئية',a:{type:'match',task:'اربطي كل مخلوق بالتكيف الذي يساعده على البقاء.',pairs:[['الجمل','سنام يخزن الدهون ويتحمل العطش'],['الدب القطبي','فرو كثيف وطبقة دهون للدفء'],['الحرباء','تغير لونها لتتموه'],['البطة','أقدام كفّية للسباحة'],['الصبار','أوراق شوكية تقلل فقد الماء'],['البومة','عيون كبيرة للرؤية ليلًا']]},
+ q:[['التكيف هو:',['صفة تساعد المخلوق على البقاء في بيئته','مرض يصيب الحيوان','نوع من الغذاء'],0,'التكيف قد يكون في الشكل أو السلوك.'],
+ ['اختفاء المخلوق بلون يشبه البيئة حوله يسمى:',['التمويه','السبات','الهجرة'],0,'التمويه يحميه من المفترسات.'],
+ ['انتقال الطيور إلى مكان دافئ في الشتاء سلوك يسمى:',['الهجرة','التمويه','التطفل'],0,'الهجرة تكيف سلوكي.']]},
+{t:'الدورات في الأنظمة البيئية',ch:'الدورات والتغيرات في الأنظمة البيئية',a:{type:'water'},
+ q:[['تحول الماء من سائل إلى بخار يسمى:',['التبخر','التكاثف','الهطول'],0,'حرارة الشمس تبخر ماء البحار.'],
+ ['تتكون الغيوم بعملية:',['التكاثف','التبخر','الترشيح'],0,'بخار الماء يبرد في الأعلى فيتكاثف إلى قطرات صغيرة.'],
+ ['خروج بخار الماء من أوراق النباتات يسمى:',['النتح','الهطول','الجريان'],0,'النتح يضيف بخار الماء إلى الهواء.']]},
+{t:'التغيرات في الأنظمة البيئية',ch:'الدورات والتغيرات في الأنظمة البيئية',a:{type:'eco'},
+ q:[['اختفاء نوع من المخلوقات من الأرض نهائيًا يسمى:',['الانقراض','الهجرة','التكيف'],0,'من أسبابه تدمير الموطن والصيد الجائر.'],
+ ['الحريق يغير النظام البيئي لأنه:',['يدمر النباتات فيقل غذاء الحيوانات','يزيد النباتات فورًا','لا يؤثر'],0,'بعد الحريق تنمو النباتات من جديد تدريجيًا.'],
+ ['إذا اختفت المفترسات فإن الفرائس:',['تزيد ثم قد تقل لنقص الغذاء','تختفي','لا تتغير'],0,'تزيد الفرائس كثيرًا فتأكل النباتات حتى يقل غذاؤها.']]},
+]},
+{t:'الوحدة الثالثة: الأرض ومواردها',ls:[
+{t:'البراكين والزلازل',ch:'أرضنا المتغيرة',a:{type:'volcano'},
+ q:[['الصهارة عندما تخرج إلى سطح الأرض تسمى:',['اللابة (الحمم)','الرماد فقط','الماء الجوفي'],0,'الصهارة داخل الأرض، واللابة هي الصهارة على السطح.'],
+ ['الزلزال هو:',['اهتزاز سطح الأرض بسبب حركة الصخور في باطنها','هطول مطر غزير','رياح قوية'],0,'تتحرك الصخور فجأة فتنطلق طاقة تهز السطح.'],
+ ['من التغيرات السريعة التي تكوّن جبالًا وجزرًا جديدة:',['البراكين','التجوية','الترسيب البطيء'],0,'تتراكم اللابة وتبرد فتكوّن الجبال البركانية.']]},
+{t:'التجوية والتعرية',ch:'أرضنا المتغيرة',a:{type:'sort',task:'صنّفي كل مشهد: تجوية (تفتيت) أم تعرية (نقل) أم ترسيب (تراكم).',bins:['تجوية','تعرية','ترسيب'],items:[['تجمد الماء في شقوق الصخر فيكسره',0,'تفتيت الصخر في مكانه تجوية.'],['جذور شجرة تشق صخرة',0,'الجذور تفتت الصخر.'],['المطر الحمضي يذيب الصخور',0,'تجوية كيميائية.'],['الرياح تنقل الرمال',1,'النقل تعرية.'],['النهر يحمل الحصى',1,'الماء الجاري ينقل الفتات.'],['تكون دلتا عند مصب النهر',2,'الفتات يتراكم عند المصب.'],['تراكم الكثبان الرملية',2,'الرمال تترسب فتتكون الكثبان.']]},
+ q:[['تفتيت الصخور إلى قطع أصغر يسمى:',['التجوية','التعرية','الترسيب'],0,'التجوية تفتت، والتعرية تنقل.'],
+ ['من عوامل التعرية:',['الماء الجاري والرياح','الشمس فقط','الصخور الصلبة'],0,'الماء والرياح والجليد تنقل الفتات.'],
+ ['التجوية والتعرية من التغيرات:',['البطيئة','السريعة جدًا','التي لا تحدث'],0,'تحتاج سنوات طويلة، بعكس الزلازل.']]},
+{t:'حماية موارد الأرض',ch:'حماية موارد الأرض',a:{type:'sort',task:'صنّفي الموارد: متجددة أم غير متجددة.',bins:['موارد متجددة','موارد غير متجددة'],items:[['طاقة الشمس',0,'الشمس لا تنفد.'],['الرياح',0,'الرياح تتجدد باستمرار.'],['الأشجار',0,'يمكن زراعتها من جديد.'],['الماء',0,'يتجدد بدورة الماء، مع وجوب ترشيده.'],['النفط',1,'يحتاج ملايين السنين ليتكون.'],['الفحم',1,'وقود أحفوري ينفد.'],['الغاز الطبيعي',1,'وقود أحفوري.']]},
+ q:[['المورد الذي يمكن أن ينفد يسمى:',['غير متجدد','متجددًا','دائمًا'],0,'مثل النفط والفحم.'],
+ ['تحويل العلب المستعملة إلى منتجات جديدة يسمى:',['إعادة التدوير','التلوث','التجوية'],0,'التدوير يقلل النفايات ويوفر الموارد.'],
+ ['من طرق المحافظة على الماء:',['إغلاق الصنبور أثناء تفريش الأسنان','ترك الصنبور مفتوحًا','رمي النفايات في البحر'],0,'الترشيد يحافظ على الماء للأجيال القادمة.']]},
+]}]}
+};
+
+const K='mukhtabari_v1';let P={};try{P=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(P))}catch(e){}};
+const $=s=>document.querySelector(s);
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+let grade=null,flat=[],cur=0,stopSim=null;
+const id=(g,i)=>g+'-'+i;
+function flatten(g){flat=[];G[g].units.forEach(u=>u.ls.forEach(l=>flat.push({...l,unit:u.t})))}
+function show(v){['home','map','lesson'].forEach(x=>$('#'+x).classList.toggle('hide',x!==v));$('#homeBtn').classList.toggle('hide',v==='home');window.scrollTo(0,0)}
+function stars(g,i){const p=P[id(g,i)]||{};return (p.act?1:0)+(p.q||0)}
+
+function openGrade(g){grade=g;flatten(g);if(stopSim){stopSim();stopSim=null}
+ $('#mapTitle').textContent=G[g].name+' — اختاري درسًا';
+ let tot=0,dn=0,need=0;flat.forEach((l,i)=>{const s=stars(g,i);tot+=s;const p=P[id(g,i)];if(p&&p.act)dn++;if(p&&p.qd&&p.q<2)need++});
+ $('#mapSum').innerHTML=`<span class="pill">تجارب منجزة: ${dn} من ${flat.length}</span><span class="pill">النجوم: ${tot} من ${flat.length*4}</span>`+(need?`<span class="pill" style="background:var(--bad)">دروس تحتاج مراجعة: ${need}</span>`:'');
+ let i=0;$('#units').innerHTML=G[g].units.map(u=>`<div class="unit"><h3>${u.t}</h3><div class="cards">${u.ls.map(l=>{const n=i++,p=P[id(g,n)]||{},s=stars(g,n);return `<button class="lc${p.qd&&p.q<2?' need':''}" data-i="${n}"><span class="k">${l.ch}</span><b>${l.t}</b><span class="st">${'★'.repeat(s)}${'☆'.repeat(4-s)}</span></button>`}).join('')}</div></div>`).join('');
+ show('map')}
+
+function openLesson(i){cur=i;if(stopSim){stopSim();stopSim=null}const l=flat[i];
+ $('#crumb').textContent=G[grade].name+' · '+l.unit;$('#lTitle').textContent=l.t;
+ $('#prevL').disabled=i===0;$('#nextL').textContent=i===flat.length-1?'العودة للدروس':'الدرس التالي';
+ $('#actMsg').innerHTML='';const A=ACT[l.a.type];$('#actTitle').textContent=A.title;$('#actTask').textContent=l.a.task||A.task;
+ $('#act').innerHTML='';stopSim=A.run($('#act'),l.a,done)||null;renderQuiz(l);show('lesson')}
+
+function done(txt){const k=id(grade,cur);P[k]=P[k]||{};const first=!P[k].act;P[k].act=1;save();
+ $('#actMsg').innerHTML=`<div class="msg ok"><span class="badge">أحسنتِ!</span> ${txt||'أنهيتِ التجربة.'}${first?' حصلتِ على نجمة التجربة ★':''}</div>`}
+function say(t,c){$('#actMsg').innerHTML=`<div class="msg ${c||''}">${t}</div>`}
+
+function renderQuiz(l){const box=$('#quiz');const res=l.q.map(()=>null);
+ box.innerHTML=l.q.map((q,n)=>{const o=shuf(q[1].map((t,j)=>[t,j]));return `<div class="q" data-n="${n}"><p>${n+1}. ${q[0]}</p><div class="opts">${o.map(([t,j])=>`<button data-j="${j}">${t}</button>`).join('')}</div><div class="fb"></div></div>`}).join('')+'<div id="qRes"></div>';
+ box.querySelectorAll('.q').forEach(el=>{const n=+el.dataset.n,q=l.q[n];el.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{if(res[n]==='ok'||res[n]==='late')return;const j=+b.dataset.j;
+  if(j===q[2]){b.classList.add('right');res[n]=res[n]===null?'ok':'late';el.querySelector('.fb').innerHTML=`<div class="msg ok">صحيح! ${q[3]}</div>`;el.querySelectorAll('.opts button').forEach(x=>x.disabled=x!==b);fin()}
+  else{b.classList.add('wrong');b.disabled=true;res[n]='miss';el.querySelector('.fb').innerHTML=`<div class="msg bad">ليست الإجابة الصحيحة. تذكّري: ${q[3]} حاولي مرة أخرى.</div>`}})});
+ function fin(){if(res.some(r=>r!=='ok'&&r!=='late'))return;const sc=res.filter(r=>r==='ok').length,k=id(grade,cur);P[k]=P[k]||{};P[k].q=Math.max(P[k].q||0,sc);P[k].qd=1;save();
+  $('#qRes').innerHTML=`<div class="msg ${sc>=2?'ok':'bad'}">نتيجتك من المحاولة الأولى: ${sc} من 3. ${sc===3?'ممتاز، أتقنتِ الدرس!':sc===2?'جيد جدًا، راجعي السؤال الذي أخطأتِ فيه.':'هذا الدرس يحتاج مراجعة: أعيدي التجربة ثم الأسئلة.'}</div>`}}
+
+/* ---------- activities ---------- */
+const ACT={};
+ACT.sort={title:'لعبة التصنيف',task:'',run(el,c,ok){const items=shuf(c.items);let sel=null,err=0,left=items.length;
+ el.innerHTML=`<div class="chips" id="pool">${items.map((it,i)=>`<button class="chip" data-i="${i}">${it[0]}</button>`).join('')}</div><div class="bins">${c.bins.map((b,i)=>`<button class="bin" data-b="${i}"><b>${b}</b><div class="chips"></div></button>`).join('')}</div>`;
+ el.querySelectorAll('#pool .chip').forEach(ch=>ch.onclick=()=>{el.querySelectorAll('#pool .chip').forEach(x=>x.classList.remove('sel'));ch.classList.add('sel');sel=ch});
+ el.querySelectorAll('.bin').forEach(bn=>bn.onclick=()=>{if(!sel)return say('اختاري عنصرًا أولًا ثم المجموعة.');const it=items[+sel.dataset.i];
+  if(+bn.dataset.b===it[1]){const c2=document.createElement('span');c2.className='chip done';c2.textContent=it[0];bn.querySelector('.chips').appendChild(c2);sel.remove();sel=null;left--;say('صح! '+it[2],'ok');if(!left)ok(err?`صنّفتِ كل العناصر مع ${err} محاولة خاطئة.`:'صنّفتِ كل العناصر بدون أي خطأ!')}
+  else{err++;sel.classList.add('shake');setTimeout(()=>sel&&sel.classList.remove('shake'),400);say('فكري مرة ثانية: '+it[2],'bad')}})}};
+
+ACT.order={title:'لعبة الترتيب',task:'',run(el,c,ok){let n=0,err=0;
+ el.innerHTML=`<div class="track" id="tr"></div><div class="chips">${shuf(c.items).map(t=>`<button class="chip">${t}</button>`).join('')}</div>`;
+ el.querySelectorAll('.chips .chip').forEach(b=>b.onclick=()=>{if(b.textContent===c.items[n]){n++;b.remove();const s=document.createElement('span');s.className='chip done';s.textContent=c.items[n-1];$('#tr').appendChild(s);say('صح! التالي…','ok');if(n===c.items.length)ok('الترتيب الصحيح: '+c.items.join(' ← '))}
+  else{err++;b.classList.add('shake');setTimeout(()=>b.classList.remove('shake'),400);say('ليس هذا دوره الآن. ما الذي يأتي بعد '+(n?c.items[n-1]:'البداية')+'؟','bad')}})}};
+
+ACT.match={title:'لعبة التوصيل',task:'',run(el,c,ok){let L=null,left=c.pairs.length;
+ el.innerHTML=`<div class="cols"><div class="chips" id="cl">${shuf(c.pairs.map((p,i)=>[p[0],i])).map(([t,i])=>`<button class="chip" data-i="${i}">${t}</button>`).join('')}</div><div class="chips" id="cr">${shuf(c.pairs.map((p,i)=>[p[1],i])).map(([t,i])=>`<button class="chip" data-i="${i}">${t}</button>`).join('')}</div></div>`;
+ el.querySelectorAll('#cl .chip').forEach(b=>b.onclick=()=>{if(b.disabled)return;el.querySelectorAll('#cl .chip').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');L=b});
+ el.querySelectorAll('#cr .chip').forEach(b=>b.onclick=()=>{if(!L)return say('اختاري من العمود الأول أولًا.');if(b.dataset.i===L.dataset.i){[L,b].forEach(x=>{x.classList.remove('sel');x.classList.add('done');x.disabled=true});L=null;left--;say('توصيل صحيح!','ok');if(!left)ok('وصلتِ كل الأزواج بشكل صحيح.')}
+  else{b.classList.add('shake');setTimeout(()=>b.classList.remove('shake'),400);say('غير مناسب، جربي وظيفة أخرى.','bad')}})}};
+
+/* ---------- 3D engine ---------- */
+const T=()=>window.THREE;
+function need3D(el){if(window.THREE&&THREE.OrbitControls)return true;el.innerHTML='<div class="msg bad">تعذّر تحميل محرك المجسمات ثلاثية الأبعاد. تأكدي من الاتصال بالإنترنت ثم أعيدي فتح الدرس.</div>';return false}
+function S3(el,o){o=o||{};const THREE=T();
+ const r=new THREE.WebGLRenderer({antialias:true});r.setPixelRatio(Math.min(window.devicePixelRatio||1,2));r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;
+ r.domElement.style.touchAction='none';el.appendChild(r.domElement);
+ const sc=new THREE.Scene();const bg=new THREE.Color(o.bg||'#bfe3ff');sc.background=bg;if(o.fog!==false)sc.fog=new THREE.Fog(bg,o.fogN||28,o.fogF||75);
+ const ca=new THREE.PerspectiveCamera(o.fov||42,1,.05,300);ca.position.set(...(o.cam||[0,5,10]));
+ const ct=new THREE.OrbitControls(ca,r.domElement);ct.target.set(...(o.tgt||[0,1,0]));ct.enableDamping=true;ct.enablePan=false;ct.maxPolarAngle=o.maxP||Math.PI*.47;ct.minDistance=o.minD||2;ct.maxDistance=o.maxD||30;
+ const hemi=new THREE.HemisphereLight(0xeaf4ff,0x5b4a36,.75);sc.add(hemi);
+ const sun=new THREE.DirectionalLight(0xfff2dc,.95);sun.position.set(...(o.sun||[6,10,5]));sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.bias=-.0006;const s=sun.shadow.camera;s.left=s.bottom=-12;s.right=s.top=12;s.far=60;sc.add(sun);
+ const ratio=o.h||.66;
+ const size=()=>{const w=el.clientWidth||600,h=Math.round(Math.min(w*ratio,540));r.setSize(w,h);ca.aspect=w/h;ca.updateProjectionMatrix()};size();const ro=new ResizeObserver(size);ro.observe(el);
+ const fns=[];let raf=0,last=performance.now();
+ const tick=t=>{const dt=Math.min((t-last)/1000,.05);last=t;for(const f of fns)f(dt,t/1000);ct.update();r.render(sc,ca);raf=requestAnimationFrame(tick)};raf=requestAnimationFrame(tick);
+ return{THREE,sc,ca,r,ct,sun,hemi,on:f=>fns.push(f),stop(){cancelAnimationFrame(raf);ro.disconnect();sc.traverse(x=>{if(x.geometry)x.geometry.dispose()});r.dispose();if(r.forceContextLoss)r.forceContextLoss()}}}
+const std=(c,o)=>new (T().MeshStandardMaterial)(Object.assign({color:c,roughness:.75,metalness:0},o||{}));
+function mesh(g,m,sh){const x=new (T().Mesh)(g,m);if(sh!==false){x.castShadow=true;x.receiveShadow=true}return x}
+const noise=(x,z)=>Math.sin(x*1.7+z*.4)*.5+Math.sin(x*.7-z*1.3)*.5+Math.sin((x+z)*3.1)*.22+Math.sin(x*5.3-z*4.1)*.1;
+const ss=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t)};
+const hint='<div class="hint">اسحبي لتدوير المجسم · قرّبي بإصبعين</div>';
+function vcolTerrain(g,hf,cf){const THREE=T(),p=g.attributes.position,col=new Float32Array(p.count*3),C=new THREE.Color();
+ for(let i=0;i<p.count;i++){const x=p.getX(i),z=p.getZ(i),y=hf(x,z);p.setY(i,y);cf(C,x,y,z);col[i*3]=C.r;col[i*3+1]=C.g;col[i*3+2]=C.b}
+ g.setAttribute('color',new THREE.BufferAttribute(col,3));g.computeVertexNormals();return g}
+function trees(V,list){const THREE=V.THREE;list.forEach(([x,y,z,s])=>{const t=new THREE.Group();const tr=mesh(new THREE.CylinderGeometry(.06*s,.09*s,.5*s,8),std('#6b4a2f'));tr.position.y=.25*s;t.add(tr);
+ [[.55,.9,.55],[.42,.75,.95],[.28,.55,1.3]].forEach(([r,h,yy])=>{const c=mesh(new THREE.ConeGeometry(r*s,h*s,9),std('#2f6f35',{roughness:.9}));c.position.y=yy*s;t.add(c)});t.position.set(x,y,z);V.sc.add(t)})}
+
+/* volcano */
+ACT.volcano={title:'تجربة ثلاثية الأبعاد: البركان',task:'أضيفي بيكربونات الصوديوم والخل في فوهة البركان، ثم ابدئي التفاعل. جربي أيضًا زر الزلزال.',run(el,c,ok){if(!need3D(el))return;let soda=0,vin=0,on=0,emitT=0,acc=0,erupted=0,col='#ff5a1f',qt=0;
+ el.innerHTML=`<div class="lab"><div class="stage" id="st3">${hint}</div><div class="ctrl"><div class="row"><button id="bs">+ ملعقة بيكربونات</button><button id="bvn">+ كوب خل</button></div><div>بيكربونات: <b id="ns">0</b> · خل: <b id="nv">0</b></div><div class="row"><button data-c="#ff5a1f">لابة برتقالية</button><button data-c="#e0201b">لابة حمراء</button></div><div class="row"><button id="go" class="pri">ابدئي التفاعل</button><button id="eq">زلزال!</button><button id="rs">إعادة</button></div><div class="note">في البركان الحقيقي تدفع الغازات والضغط الصهارة إلى السطح فتخرج لابة. في هذا النموذج يُنتج التفاعل غاز ثاني أكسيد الكربون فيدفع الخليط للأعلى.</div></div></div>`;
+ const V=S3($('#st3'),{cam:[10,7,12],tgt:[0,1.8,0],bg:'#a9d4f5',fogN:30,fogF:85,maxD:28}),THREE=V.THREE,world=new THREE.Group();V.sc.add(world);
+ const H=r=>r<.95?2.55:r<1.15?2.55+(r-.95)/.2*.75:r<6?3.3*Math.pow(1-(r-1.15)/4.85,1.35):0;
+ const Hn=(x,z)=>{const r=Math.hypot(x,z),a=Math.atan2(z,x);let y=H(r);if(r>1.15&&r<6.3){const k=Math.min(1,(r-1.15)*2)*Math.min(1,(6.3-r));y+=noise(x*.9,z*.9)*.14*k-.1*Math.max(0,Math.sin(a*13+noise(x,z)))*k}else if(r>=6.3)y+=noise(x*.5,z*.5)*.05;return y};
+ const rock1=new THREE.Color('#4a3123'),rock2=new THREE.Color('#8a6a52'),gr1=new THREE.Color('#5c8a35'),gr2=new THREE.Color('#87a85a'),ash=new THREE.Color('#2a1a12');
+ const tg=vcolTerrain(new THREE.PlaneGeometry(44,44,240,240).rotateX(-Math.PI/2),Hn,(C,x,y,z)=>{const r=Math.hypot(x,z),n=(noise(x*2,z*2)+1)/2;if(r<1.15)C.copy(ash);else if(r<6.1)C.copy(rock1).lerp(rock2,Math.min(1,n*.6+y/5));else C.copy(gr1).lerp(gr2,n).lerp(rock1,ss(7,6,r)*.6)});
+ const land=mesh(tg,std('#fff',{vertexColors:true,roughness:.95}));world.add(land);
+ const pool=mesh(new THREE.CylinderGeometry(.93,.93,.05,32),std('#f3efe0',{roughness:.4}),false);pool.position.y=2.53;world.add(pool);
+ const houses=[];for(let i=0;i<5;i++){const a=i*1.15+.4,h=new THREE.Group();const b=mesh(new THREE.BoxGeometry(.9,.65,.75),std('#f1e2c6'));b.position.y=.33;const rf=mesh(new THREE.ConeGeometry(.72,.55,4),std('#b5452f'));rf.position.y=.92;rf.rotation.y=Math.PI/4;h.add(b,rf);h.position.set(Math.cos(a)*9,0,Math.sin(a)*9);h.rotation.y=-a;world.add(h);houses.push(h)}
+ trees({THREE,sc:world},[[-8,0,4,1],[-9,0,-3,1.2],[7,0,7,1],[11,0,-2,1.3],[-4,0,9,1.1],[3,0,-10,1.2],[-11,0,1,1],[9,0,4,.9]]);
+ const lite=new THREE.PointLight('#ff7a2a',0,14,2);lite.position.set(0,3.4,0);world.add(lite);
+ const N=900,lav=new THREE.InstancedMesh(new THREE.IcosahedronGeometry(.13,1),new THREE.MeshBasicMaterial({color:'#ffffff'}),N);lav.instanceMatrix.setUsage(THREE.DynamicDrawUsage);world.add(lav);
+ const P=new Float32Array(N*3),Vv=new Float32Array(N*3),L=new Float32Array(N),St=new Uint8Array(N),Cl=new Float32Array(N),d=new THREE.Object3D(),cc=new THREE.Color(),hot=new THREE.Color(),cold=new THREE.Color('#2b1209');
+ for(let i=0;i<N;i++){d.scale.set(0,0,0);d.updateMatrix();lav.setMatrixAt(i,d.matrix);lav.setColorAt(i,cc.set('#000'))}
+ const smoke=[];for(let i=0;i<36;i++){const m=mesh(new THREE.SphereGeometry(.5,12,10),std('#6f6a66',{transparent:true,opacity:0,depthWrite:false}),false);m.visible=false;m.userData={l:0};world.add(m);smoke.push(m)}
+ let si=0,ni=0;
+ function spawn(k){const i=ni;ni=(ni+1)%N;const a=Math.random()*6.28,rr=Math.random()*.5;P[i*3]=Math.cos(a)*rr;P[i*3+1]=2.65;P[i*3+2]=Math.sin(a)*rr;const sp=1.2+Math.random()*1.4+k*.35;Vv[i*3]=Math.cos(a)*sp;Vv[i*3+1]=4.5+k*1.3+Math.random()*2;Vv[i*3+2]=Math.sin(a)*sp;L[i]=14;St[i]=0;Cl[i]=0}
+ V.on((dt,t)=>{const k=Math.min(soda,vin);hot.set(col);
+  if(on){emitT-=dt;acc+=dt*(20+k*28);while(acc>1){acc--;spawn(k)}if(Math.random()<dt*8){const m=smoke[si];si=(si+1)%smoke.length;m.visible=true;m.userData.l=1;m.position.set((Math.random()-.5)*.6,3.2,(Math.random()-.5)*.6);m.scale.setScalar(.6)}if(emitT<=0)on=0}
+  lite.intensity+=((on?4+k:0)-lite.intensity)*dt*3;pool.material.emissive.set(soda&&vin?col:'#000');pool.material.emissiveIntensity=lite.intensity/6;
+  let alive=0;for(let i=0;i<N;i++){if(L[i]<=0)continue;alive++;L[i]-=dt;let x=P[i*3],y=P[i*3+1],z=P[i*3+2],r=Math.hypot(x,z);
+   if(!St[i]){Vv[i*3+1]-=6.5*dt;x+=Vv[i*3]*dt;y+=Vv[i*3+1]*dt;z+=Vv[i*3+2]*dt;r=Math.hypot(x,z);if(r<1.1&&y<2.55){L[i]=0}else if(r>=1.1&&y<Hn(x,z)+.08){St[i]=1;if(r<1.2){x*=1.2/r;z*=1.2/r;r=1.2}}}
+   if(St[i]){const sp=.45*Math.max(.05,1-Cl[i]/7);x+=x/r*sp*dt;z+=z/r*sp*dt;y=Hn(x,z)+.07;Cl[i]+=dt;if(r>6.6||Cl[i]>11)L[i]=0}
+   P[i*3]=x;P[i*3+1]=y;P[i*3+2]=z;d.position.set(x,y,z);d.scale.setScalar(L[i]>0?(St[i]?1.25:1):0);d.updateMatrix();lav.setMatrixAt(i,d.matrix);
+   cc.copy(St[i]?hot:hot.clone().lerp(new THREE.Color('#ffe08a'),.5));if(St[i])cc.lerp(cold,Math.min(1,Cl[i]/6));lav.setColorAt(i,cc)}
+  lav.instanceMatrix.needsUpdate=true;lav.instanceColor.needsUpdate=true;
+  smoke.forEach(m=>{if(!m.visible)return;const u=m.userData;u.l-=dt*.22;m.position.y+=dt*1.6;m.position.x+=dt*.5;m.scale.multiplyScalar(1+dt*.45);m.material.opacity=Math.max(0,u.l*.55);if(u.l<=0)m.visible=false});
+  if(qt>0){qt-=dt;const a=Math.min(1,qt);world.position.set((Math.random()-.5)*.3*a,0,(Math.random()-.5)*.3*a);houses.forEach((h,j)=>{h.rotation.z=Math.sin(t*38+j)*.12*a;h.rotation.x=Math.cos(t*31+j)*.08*a});if(qt<=0){world.position.set(0,0,0);houses.forEach(h=>{h.rotation.z=0;h.rotation.x=0});say('الزلزال اهتزاز مفاجئ لسطح الأرض بسبب حركة الصخور في باطنها. لاحظي اهتزاز البيوت.','ok')}}
+  if(erupted===1&&!on&&!alive){erupted=2;ok(`ثار البركان! كمية المواد (${k}) حددت قوة الثوران: غاز أكثر يعني دفعًا أقوى. لاحظي كيف تبرد اللابة ويتغير لونها وهي تنساب.`)}});
+ const upd=()=>{$('#ns').textContent=soda;$('#nv').textContent=vin;pool.position.y=2.53+Math.min(soda+vin,8)*.035;pool.material.color.set(soda&&vin?col:soda?'#f7f5ee':vin?'#e8dcae':'#3a2418')};upd();
+ $('#bs').onclick=()=>{if(soda<4)soda++;upd()};$('#bvn').onclick=()=>{if(vin<4)vin++;upd()};
+ el.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{col=b.dataset.c;upd()});
+ $('#go').onclick=()=>{if(!soda&&!vin)return say('الفوهة فارغة! أضيفي المواد أولًا.','bad');if(!soda||!vin)return say('لا يحدث تفاعل! نحتاج المادتين معًا: البيكربونات والخل.','bad');if(on)return;on=1;emitT=2.5+Math.min(soda,vin)*.5;if(!erupted)erupted=1;else erupted=1;say('لاحظي… التفاعل يُنتج غازًا يدفع اللابة إلى الأعلى!')};
+ $('#eq').onclick=()=>{qt=2.4;say('الأرض تهتز…')};
+ $('#rs').onclick=()=>{soda=vin=0;on=0;L.fill(0);upd();say('أُعيد النموذج. جربي كميات مختلفة.')};
+ return V.stop}};
+
+/* microscope */
+ACT.micro={title:'تجربة ثلاثية الأبعاد: تحت المجهر',task:'اضبطي التكبير والتركيز، دوّري الخلية، ثم اضغطي على الجزء المطلوب.',run(el,c,ok){if(!need3D(el))return;let type='plant',hits=0,target='';const names={plant:['الجدار الخلوي','الغشاء البلازمي','النواة','البلاستيدات الخضراء','الفجوة'],animal:['الغشاء البلازمي','النواة','السيتوبلازم']};
+ el.innerHTML=`<div class="lab"><div class="stage scope" id="st3">${hint}</div><div class="ctrl"><div class="row"><button id="tp" class="pri">خلية نباتية</button><button id="ta">خلية حيوانية</button></div><label>التكبير <input type="range" id="zm" min="1" max="3.5" step="0.05" value="1.3"></label><label>التركيز <input type="range" id="fc" min="0" max="100" value="15"></label><div class="msg">المطلوب: <b id="tg"></b></div><div class="note">حرّكي التركيز حتى تتضح الصورة. الخلية شفافة، فتقدرين ترين أجزاءها الداخلية وتضغطين عليها.</div></div></div>`;
+ const V=S3($('#st3'),{bg:'#f2ecd0',fog:false,cam:[2,2,9],tgt:[0,0,0],maxP:Math.PI,minD:2.5,maxD:14,h:.85}),THREE=V.THREE;V.sun.position.set(3,6,8);V.sun.castShadow=false;V.hemi.intensity=.9;
+ V.ct.autoRotate=true;V.ct.autoRotateSpeed=.8;V.ct.addEventListener('start',()=>V.ct.autoRotate=false);
+ let grp=null;const parts=[];
+ const mk=(geo,col,name,o)=>{const m=mesh(geo,std(col,Object.assign({roughness:.35},o||{})),false);m.name=name;parts.push(m);grp.add(m);return m};
+ function build(){if(grp){V.sc.remove(grp);grp.traverse(x=>x.geometry&&x.geometry.dispose())}grp=new THREE.Group();parts.length=0;V.sc.add(grp);
+  if(type==='plant'){const w=mk(new THREE.BoxGeometry(4.4,3.2,3.2,6,6,6),'#6fbf4a','الجدار الخلوي',{transparent:true,opacity:.3,depthWrite:false,side:THREE.DoubleSide});w.add(new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(4.4,3.2,3.2)),new THREE.LineBasicMaterial({color:'#2f7a22'})));
+   mk(new THREE.BoxGeometry(4.05,2.85,2.85),'#d4f5bd','الغشاء البلازمي',{transparent:true,opacity:.22,depthWrite:false,side:THREE.DoubleSide});
+   const v=mk(new THREE.SphereGeometry(1,40,28),'#6fbde9','الفجوة',{transparent:true,opacity:.5,depthWrite:false,roughness:.1});v.scale.set(1.3,1.05,1.05);v.position.set(.55,0,0);
+   const nu=mk(new THREE.SphereGeometry(.5,40,28),'#7b4fd0','النواة',{roughness:.25});nu.position.set(-1.35,.55,.35);const nl=mesh(new THREE.SphereGeometry(.18,20,14),std('#3d2380'),false);nl.position.set(.15,.1,.32);nu.add(nl);
+   for(let i=0;i<16;i++){const ch=mk(new THREE.SphereGeometry(1,20,14),'#1f8f3f','البلاستيدات الخضراء',{roughness:.3});ch.scale.set(.27,.13,.16);let x,y,z;do{x=(Math.random()-.5)*3.6;y=(Math.random()-.5)*2.4;z=(Math.random()-.5)*2.4}while(((x-.55)/1.5)**2+(y/1.2)**2+(z/1.2)**2<1||Math.hypot(x+1.35,y-.55,z-.35)<.75);ch.position.set(x,y,z);ch.rotation.set(Math.random()*3,Math.random()*3,0)}}
+  else{const g=new THREE.SphereGeometry(2,72,54),p=g.attributes.position,v=new THREE.Vector3();for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i);v.multiplyScalar(1+.06*noise(v.x*1.3+v.y,v.z*1.3-v.y));p.setXYZ(i,v.x,v.y,v.z)}g.computeVertexNormals();
+   const m=mk(g,'#f2a58c','الغشاء البلازمي',{transparent:true,opacity:.34,depthWrite:false,side:THREE.DoubleSide});m.scale.set(1.15,.95,1);
+   const cy=mk(new THREE.SphereGeometry(1.8,48,32),'#ffd9c9','السيتوبلازم',{transparent:true,opacity:.2,depthWrite:false});cy.scale.set(1.15,.95,1);
+   const nu=mk(new THREE.SphereGeometry(.62,40,28),'#7b4fd0','النواة',{roughness:.25});nu.position.set(.2,.1,0);const nl=mesh(new THREE.SphereGeometry(.2,20,14),std('#3d2380'),false);nl.position.set(.2,.15,.35);nu.add(nl);
+   for(let i=0;i<10;i++){const g2=mesh(new THREE.SphereGeometry(.06,10,8),std('#c06a4a'),false);g2.position.set((Math.random()-.5)*2.8,(Math.random()-.5)*2,(Math.random()-.5)*2.4);if(g2.position.length()>1.1)grp.add(g2)}}
+  parts.forEach(m=>{m.geometry.computeBoundingSphere();m.userData.v=m.geometry.boundingSphere.radius*Math.max(m.scale.x,m.scale.y,m.scale.z)})}
+ function zoom(){const d=V.ca.position.clone().sub(V.ct.target).setLength(11/+$('#zm').value);V.ca.position.copy(V.ct.target).add(d)}
+ const blur=()=>Math.abs(+$('#fc').value-70);
+ function focus(){V.r.domElement.style.filter=`blur(${(blur()/10).toFixed(1)}px)`}
+ function next(){const a=names[type].filter(p=>p!==target);target=a[Math.random()*a.length|0];$('#tg').textContent=target}
+ const rc=new THREE.Raycaster(),nd=new THREE.Vector2();let dn=null;const cv=V.r.domElement;
+ cv.addEventListener('pointerdown',e=>dn=[e.clientX,e.clientY]);
+ cv.addEventListener('pointerup',e=>{if(!dn||Math.hypot(e.clientX-dn[0],e.clientY-dn[1])>6)return;const b=cv.getBoundingClientRect();nd.set((e.clientX-b.left)/b.width*2-1,-(e.clientY-b.top)/b.height*2+1);rc.setFromCamera(nd,V.ca);const h=rc.intersectObjects(parts,false);if(!h.length)return;
+  const m=h.map(x=>x.object).sort((a,b)=>a.userData.v-b.userData.v)[0];
+  if(blur()>18)return say('الصورة غير واضحة، حرّكي شريط التركيز حتى تتضح.','bad');
+  if(m.name===target){hits++;m.material.emissive.set('#ffcc33');m.material.emissiveIntensity=.8;setTimeout(()=>m.material.emissive.set('#000'),700);say('صحيح! هذا هو '+m.name+'. ('+hits+' من 4)','ok');if(hits>=4)ok('تعرفتِ على أجزاء الخلية. الجدار الخلوي والبلاستيدات الخضراء والفجوة الكبيرة في الخلية النباتية.');else next()}
+  else say('هذا هو '+m.name+'، وليس '+target+'. دوّري الخلية وابحثي مرة أخرى.','bad')});
+ const setT=t=>{type=t;$('#tp').className=t==='plant'?'pri':'';$('#ta').className=t==='animal'?'pri':'';build();next()};
+ $('#tp').onclick=()=>setT('plant');$('#ta').onclick=()=>setT('animal');$('#zm').oninput=zoom;$('#fc').oninput=focus;setT('plant');zoom();focus();
+ return V.stop}};
+
+/* germs */
+ACT.germ={title:'تجربة ثلاثية الأبعاد: كيف تنتشر العدوى؟',task:'شغّلي المحاكاة بدون وقاية، ثم فعّلي وسائل الوقاية وقارني عدد المصابين.',run(el,c,ok){if(!need3D(el))return;let run=0,t=0,prot=0,p=.6,slow=0;const hist=[];
+ el.innerHTML=`<div class="lab"><div class="stage" id="st3">${hint}</div><div class="ctrl"><label><input type="checkbox" id="w"> غسل اليدين بالماء والصابون</label><label><input type="checkbox" id="m"> تغطية الفم عند العطاس</label><label><input type="checkbox" id="d"> البقاء في البيت عند المرض</label><button id="go" class="pri">ابدئي المحاكاة</button><div class="bars" id="res"></div><div class="note">الطالبة بالقميص الأحمر مريضة وحولها جراثيم خضراء. كل اقتراب قد ينقل العدوى.</div></div></div>`;
+ const V=S3($('#st3'),{cam:[0,8.5,9.5],tgt:[0,0,0],bg:'#dfe7f2',fog:false,h:.66,maxD:20}),THREE=V.THREE;
+ const fl=mesh(new THREE.PlaneGeometry(13,9),std('#e8ecf2',{roughness:.85}));fl.rotation.x=-Math.PI/2;V.sc.add(fl);const gh=new THREE.GridHelper(13,26,'#c6cedb','#c6cedb');gh.scale.z=9/13;gh.position.y=.005;V.sc.add(gh);
+ [[0,-4.6,13.4,.2],[0,4.6,13.4,.2],[-6.6,0,.2,9],[6.6,0,.2,9]].forEach(([x,z,w,dd])=>{const b=mesh(new THREE.BoxGeometry(w,.5,dd),std('#b9c5d8'));b.position.set(x,.25,z);V.sc.add(b)});
+ const shirts=['#3b6fd8','#2aa198','#8a5bd6','#3d9ad1','#e0a100','#5b7ab8'],A=[];
+ for(let i=0;i<36;i++){const g=new THREE.Group(),bm=std(shirts[i%6]);const b=mesh(new THREE.CylinderGeometry(.14,.2,.6,16),bm);b.position.y=.42;const h=mesh(new THREE.SphereGeometry(.15,16,12),std('#f0c8a4'));h.position.y=.86;const hr=mesh(new THREE.SphereGeometry(.155,16,12,0,6.3,0,1.4),std('#2b1d16'));hr.position.y=.9;
+  const l1=mesh(new THREE.CylinderGeometry(.05,.05,.14),std('#333'));l1.position.set(.07,.07,0);const l2=l1.clone();l2.position.x=-.07;g.add(b,h,hr,l1,l2);V.sc.add(g);A.push({g,bm,base:shirts[i%6],x:0,z:0,vx:0,vz:0,s:0})}
+ const GM=new THREE.InstancedMesh(new THREE.IcosahedronGeometry(.045,0),std('#3cc34a',{emissive:'#1a7a22',roughness:.4}),A.length*4);V.sc.add(GM);const d=new THREE.Object3D();
+ function reset(){A.forEach((a,i)=>{a.x=(Math.random()-.5)*11.5;a.z=(Math.random()-.5)*7.5;const an=Math.random()*6.28;a.vx=Math.cos(an);a.vz=Math.sin(an);a.s=i===0?1:0;paint(a)})}
+ function paint(a){a.bm.color.set(a.s?'#e03b3b':a.base);a.bm.emissive.set(a.s?'#4a0000':'#000')}
+ reset();
+ V.on((dt,tt)=>{if(run){t+=dt;if(t>13){run=0;end()}}
+  A.forEach(a=>{const sp=(run?1:.25)*(slow&&a.s?.12:1)*.9;if(Math.random()<dt*.6){const an=Math.atan2(a.vz,a.vx)+(Math.random()-.5)*1.5;a.vx=Math.cos(an);a.vz=Math.sin(an)}a.x+=a.vx*sp*dt;a.z+=a.vz*sp*dt;if(Math.abs(a.x)>6.1){a.vx*=-1;a.x=Math.sign(a.x)*6.1}if(Math.abs(a.z)>4.1){a.vz*=-1;a.z=Math.sign(a.z)*4.1}
+   a.g.position.set(a.x,Math.abs(Math.sin(tt*8+a.x))*.04*(sp>0.1?1:0),a.z);a.g.rotation.y=Math.atan2(a.vx,a.vz)});
+  if(run)for(const a of A)if(a.s)for(const b of A)if(!b.s&&Math.hypot(a.x-b.x,a.z-b.z)<.55&&Math.random()<p*5*dt){b.s=1;paint(b)}
+  A.forEach((a,i)=>{for(let k=0;k<4;k++){if(a.s){const an=tt*2+k*1.57+i;d.position.set(a.x+Math.cos(an)*.32,.95+Math.sin(tt*3+k)*.12,a.z+Math.sin(an)*.32);d.scale.setScalar(1)}else d.scale.setScalar(0);d.updateMatrix();GM.setMatrixAt(i*4+k,d.matrix)}});GM.instanceMatrix.needsUpdate=true});
+ function end(){const n=A.filter(a=>a.s).length;hist.push([prot?'مع وقاية':'بدون وقاية',n]);
+  $('#res').innerHTML=hist.slice(-4).map(([l,v])=>`<div class="br"><span>${l}</span><div><i style="width:${v/A.length*100}%;background:${l==='مع وقاية'?'#1fa968':'#ff5d5d'}"></i></div><span>${v}</span></div>`).join('');
+  const hP=hist.some(h=>h[0]==='مع وقاية'),hN=hist.some(h=>h[0]==='بدون وقاية');
+  if(hP&&hN)ok('قارني الأعمدة: وسائل الوقاية تقلل عدد المصابين بوضوح.');else say(`أُصيب ${n} من ${A.length}. الآن ${hP?'أعيدي بدون وقاية':'فعّلي وسائل الوقاية'} وقارني.`)}
+ $('#go').onclick=()=>{if(run)return;p=.6;if($('#w').checked)p*=.3;if($('#m').checked)p*=.5;slow=$('#d').checked;prot=$('#w').checked||$('#m').checked||slow;reset();t=0;run=1;say('المحاكاة تعمل… راقبي اللون الأحمر.')};
+ return V.stop}};
+
+/* eco */
+ACT.eco={title:'تجربة ثلاثية الأبعاد: توازن النظام البيئي',task:'مرّري الأسابيع ولاحظي الأعداد، ثم أحدثي تغيرًا (جفاف، حريق، صيد) ولاحظي أثره على السلسلة الغذائية.',run(el,c,ok){if(!need3D(el))return;let g=120,r=30,f=6,dry=0,wk=0,ev=0,evWk=0,fire=0;
+ el.innerHTML=`<div class="lab"><div class="stage" id="st3">${hint}</div><div class="ctrl"><div class="bars" id="eb"></div><div class="msg" id="lg">الأسبوع 0: النظام متوازن.</div><div class="row"><button id="st" class="pri">مرّ أسبوع</button><button id="s5">مرّت 5 أسابيع</button></div><div class="row"><button data-e="dry">جفاف</button><button data-e="fire">حريق</button><button data-e="hunt">صيد الثعالب</button></div><button id="rs">إعادة</button><div class="note">العشب غذاء الأرانب، والأرانب غذاء الثعالب.</div></div></div>`;
+ const V=S3($('#st3'),{cam:[0,8,11],tgt:[0,0,0],bg:'#bfe3ff',h:.62,maxD:22}),THREE=V.THREE;
+ const gm=std('#5f9b3c',{roughness:.95,vertexColors:true}),gnd=mesh(vcolTerrain(new THREE.PlaneGeometry(18,18,60,60).rotateX(-Math.PI/2),(x,z)=>noise(x*.3,z*.3)*.12,(C,x,y,z)=>C.setScalar(.85+((noise(x*2,z*2)+1)*.08))),gm);V.sc.add(gnd);
+ trees(V,[[-8,0,-6,1.3],[7,0,-7,1.2],[-7,0,6,1],[8,0,5,1.1],[0,0,-8.5,1.4]]);
+ const GN=400,gi=new THREE.InstancedMesh(new THREE.ConeGeometry(.05,.42,5),std('#3f8f2f',{roughness:.8}),GN),d=new THREE.Object3D();gi.castShadow=true;
+ for(let i=0;i<GN;i++){d.position.set((Math.random()-.5)*15,.2,(Math.random()-.5)*15);d.rotation.set((Math.random()-.5)*.4,0,(Math.random()-.5)*.4);d.scale.setScalar(.7+Math.random()*.8);d.updateMatrix();gi.setMatrixAt(i,d.matrix)}V.sc.add(gi);
+ function herd(n,col,big){const body=new THREE.InstancedMesh(new THREE.SphereGeometry(.22,14,10),std(col,{roughness:.9}),n),head=new THREE.InstancedMesh(new THREE.SphereGeometry(.13,12,10),std(col,{roughness:.9}),n),ear=new THREE.InstancedMesh(new THREE.ConeGeometry(.045,big?.16:.26,6),std(col),n*2);[body,head,ear].forEach(m=>{m.castShadow=true;V.sc.add(m)});
+  const a=[];for(let i=0;i<n;i++)a.push({x:(Math.random()-.5)*13,z:(Math.random()-.5)*13,h:Math.random()*6.28,ph:Math.random()*6});return{body,head,ear,a,big}}
+ const R=herd(80,'#d8cab6',0),F=herd(20,'#d2602a',1);
+ function place(H,n,dt,tt){H.body.count=n;H.head.count=n;H.ear.count=n*2;const sp=H.big?1.1:.7,s=H.big?1.35:1;
+  for(let i=0;i<n;i++){const a=H.a[i];if(Math.random()<dt*.8)a.h+=(Math.random()-.5)*2;a.x+=Math.cos(a.h)*sp*dt;a.z+=Math.sin(a.h)*sp*dt;if(Math.abs(a.x)>7.2||Math.abs(a.z)>7.2){a.h+=Math.PI;a.x=Math.max(-7.2,Math.min(7.2,a.x));a.z=Math.max(-7.2,Math.min(7.2,a.z))}
+   const hop=H.big?0:Math.abs(Math.sin(tt*6+a.ph))*.15,ry=-a.h+Math.PI/2;
+   d.rotation.set(0,ry,0);d.position.set(a.x,.2*s+hop,a.z);d.scale.set(.85*s,.75*s,(H.big?1.7:1.2)*s);d.updateMatrix();H.body.setMatrixAt(i,d.matrix);
+   const fx=Math.cos(a.h),fz=Math.sin(a.h),hd=(H.big?.42:.26)*s;d.scale.setScalar(s);d.position.set(a.x+fx*hd,.34*s+hop,a.z+fz*hd);d.updateMatrix();H.head.setMatrixAt(i,d.matrix);
+   for(let k=0;k<2;k++){const sx=-fz*(k?.06:-.06)*s;d.position.set(a.x+fx*hd*.9+sx,.5*s+hop,a.z+fz*hd*.9+fx*(k?.06:-.06)*s);d.rotation.set(0,ry,0);d.updateMatrix();H.ear.setMatrixAt(i*2+k,d.matrix)}}
+  [H.body,H.head,H.ear].forEach(m=>m.instanceMatrix.needsUpdate=true)}
+ const fl=new THREE.PointLight('#ff7a1a',0,16,2);fl.position.set(0,1.5,0);V.sc.add(fl);
+ const green=new THREE.Color('#5f9b3c'),tan=new THREE.Color('#b49a5c'),burnt=new THREE.Color('#3a2e22'),gc=new THREE.Color('#3f8f2f'),gdry=new THREE.Color('#9d8f4a');
+ V.on((dt,tt)=>{gi.count=Math.round(Math.min(200,g)*2);place(R,Math.min(80,Math.round(r)),dt,tt);place(F,Math.min(20,Math.round(f)),dt,tt);
+  const c2=green.clone().lerp(tan,dry>0?.75:0);if(fire>0)c2.lerp(burnt,Math.min(1,fire));gm.color.copy(c2);gi.material.color.copy(gc.clone().lerp(gdry,dry>0?.7:0));
+  if(fire>0){fire-=dt*.15;fl.intensity=3+Math.sin(tt*20)*1.5}else fl.intensity=0});
+ function draw(){const X=[['العشب',g,200,'#1fa968'],['الأرانب',r,80,'#c58b55'],['الثعالب',f,20,'#ff7a2e']];$('#eb').innerHTML=X.map(([n,v,m,cl])=>`<div class="br"><span>${n}</span><div><i style="width:${Math.min(100,v/m*100)}%;background:${cl}"></i></div><span>${Math.round(v)}</span></div>`).join('')}
+ function step(){wk++;const rain=dry>0?.15:1;if(dry>0)dry--;
+  g=Math.max(0,Math.min(200,g+28*rain-r*.55));r=Math.max(0,r+r*(g>r*2?.22:-.25)-f*.5);f=Math.max(0,f+f*(r>f*3?.12:-.2));if(r<1)r=0;if(f<.5)f=0;
+  $('#lg').textContent=`الأسبوع ${wk}: `+(g<40?'العشب قليل، فالأرانب تجوع وتقل.':r>50?'الأرانب كثيرة جدًا وتأكل العشب بسرعة.':f<2&&ev==='hunt'?'قلّت الثعالب فزادت الأرانب.':'النظام يتغير تدريجيًا.');draw();if(ev&&wk-evWk>=5)ok('لاحظتِ كيف ينتقل أثر التغير عبر السلسلة الغذائية من مخلوق لآخر.')}
+ $('#st').onclick=step;$('#s5').onclick=()=>{for(let i=0;i<5;i++)step()};
+ el.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>{ev=b.dataset.e;evWk=wk;if(ev==='dry'){dry=4;$('#lg').textContent='حدث جفاف! المطر قليل لأربعة أسابيع.'}if(ev==='fire'){g*=.25;fire=1.2;$('#lg').textContent='اندلع حريق! احترق معظم العشب.'}if(ev==='hunt'){f*=.25;$('#lg').textContent='صيد جائر للثعالب! بقي عدد قليل منها.'}draw();say('الآن مرّري 5 أسابيع على الأقل ولاحظي.')});
+ $('#rs').onclick=()=>{g=120;r=30;f=6;dry=wk=evWk=0;ev=0;fire=0;$('#lg').textContent='الأسبوع 0: النظام متوازن.';draw()};draw();
+ return V.stop}};
+
+/* plant */
+ACT.plant={title:'تجربة ثلاثية الأبعاد: ماذا يحتاج النبات؟',task:'اضبطي الضوء والماء وثاني أكسيد الكربون، ثم مرّري أسبوعًا. ساعدي النبتة تصل إلى طول 60.',run(el,c,ok){if(!need3D(el))return;let h=10,hc=10,built=-1,sug=0,ox=0,fin=0;
+ el.innerHTML=`<div class="lab"><div class="stage" id="st3">${hint}</div><div class="ctrl"><label>ضوء الشمس <input type="range" id="li" min="0" max="100" value="20"></label><label>الماء <input type="range" id="wa" min="0" max="100" value="90"></label><label>ثاني أكسيد الكربون <input type="range" id="co" min="0" max="100" value="60"></label><button id="go" class="pri">مرّ أسبوع</button><div>الطول: <b id="ht"></b> · سكر: <b id="sg"></b> · أكسجين: <b id="ox"></b></div><div class="meter"><i id="hm"></i></div><div class="note">الفقاعات الزرقاء = أكسجين يخرج من الأوراق. النقاط الرمادية في الهواء = ثاني أكسيد الكربون.</div></div></div>`;
+ const V=S3($('#st3'),{cam:[3.6,3.3,5.6],tgt:[0,1.6,0],bg:'#cfe8ff',h:.85,minD:3,maxD:12,sun:[-4,7,3],fog:false}),THREE=V.THREE,v=k=>+$('#'+k).value;
+ const tb=mesh(new THREE.BoxGeometry(12,.3,8),std('#9c6b43',{roughness:.55}));tb.position.y=-.15;V.sc.add(tb);
+ const pot=mesh(new THREE.LatheGeometry([[0,0],[.62,0],[.66,.05],[.86,1.05],[.98,1.08],[1,1.25],[.9,1.25],[.88,1.12],[0,1.12]].map(([a,b])=>new THREE.Vector2(a,b)),48),std('#c8643a',{roughness:.85}));V.sc.add(pot);
+ const soil=mesh(new THREE.CylinderGeometry(.86,.86,.06,40),std('#6b4a2f',{roughness:1}));soil.position.y=1.1;V.sc.add(soil);
+ const pud=mesh(new THREE.CylinderGeometry(.82,.82,.02,40),std('#4f9be0',{roughness:.05,transparent:true,opacity:.7}),false);pud.position.y=1.14;V.sc.add(pud);
+ const sunM=new THREE.Mesh(new THREE.SphereGeometry(.45,24,16),new THREE.MeshBasicMaterial({color:'#ffd54a'}));sunM.position.set(-4,6,-2.5);V.sc.add(sunM);
+ const can=new THREE.Group(),cb=mesh(new THREE.CylinderGeometry(.3,.35,.55,24),std('#2a8fd0',{metalness:.3,roughness:.35}));cb.position.y=.28;const sp=mesh(new THREE.CylinderGeometry(.04,.06,.7,10),std('#2a8fd0'));sp.rotation.z=1;sp.position.set(.45,.55,0);can.add(cb,sp);can.position.set(2.2,0,.6);V.sc.add(can);
+ const cN=220,cg=new THREE.BufferGeometry(),cp=new Float32Array(cN*3);for(let i=0;i<cN;i++){cp[i*3]=(Math.random()-.5)*5;cp[i*3+1]=1.2+Math.random()*3.5;cp[i*3+2]=(Math.random()-.5)*4}cg.setAttribute('position',new THREE.BufferAttribute(cp,3));
+ const co=new THREE.Points(cg,new THREE.PointsMaterial({color:'#7a7f8a',size:.05,transparent:true,opacity:.8}));V.sc.add(co);
+ const bub=[];for(let i=0;i<24;i++){const b=mesh(new THREE.SphereGeometry(.05,12,8),std('#bfe6ff',{transparent:true,opacity:.75,roughness:.05}),false);b.visible=false;V.sc.add(b);bub.push(b)}
+ const leafShape=new THREE.Shape();leafShape.moveTo(0,0);leafShape.quadraticCurveTo(.22,.17,.58,0);leafShape.quadraticCurveTo(.22,-.17,0,0);
+ const lg=new THREE.ShapeGeometry(leafShape,10);{const p=lg.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i);p.setZ(i,x*x*.35+y*y*.8)}lg.computeVertexNormals()}
+ const lm=std('#2e9b3f',{side:THREE.DoubleSide,roughness:.5}),stm=std('#3f7f2a',{roughness:.6});let plant=null,leafPos=[];
+ const iss=()=>{const L=v('li'),W=v('wa'),C=v('co'),a=[];if(L<40)a.push('الضوء قليل');if(W<30)a.push('الماء قليل');if(W>80)a.push('الماء زائد يغرق الجذور');if(C<30)a.push('ثاني أكسيد الكربون قليل');return a};
+ function build(){if(plant){V.sc.remove(plant);plant.traverse(x=>{if(x.geometry&&x.geometry!==lg)x.geometry.dispose()})}plant=new THREE.Group();V.sc.add(plant);leafPos=[];
+  const s=.25+hc/60*2.6,wilt=iss().length?1:0;const cv=new THREE.CatmullRomCurve3([new THREE.Vector3(0,1.1,0),new THREE.Vector3(.05,1.1+s*.35,.03),new THREE.Vector3(-.04+wilt*.1,1.1+s*.7,0),new THREE.Vector3(wilt*.25,1.1+s*(1-wilt*.08),0)]);
+  plant.add(mesh(new THREE.TubeGeometry(cv,24,.04+s*.012,8),stm));const n=Math.max(2,Math.floor(s/.3));
+  for(let i=0;i<n;i++){const t=(i+1)/(n+1),p=cv.getPoint(t),L=mesh(lg,lm);L.position.copy(p);L.rotation.set(0,i*2.4,.55-wilt*1.1);L.scale.setScalar(.6+(1-t)*.7);plant.add(L);leafPos.push(p)}
+  const top=cv.getPoint(1);[0,Math.PI].forEach(a=>{const L=mesh(lg,lm);L.position.copy(top);L.rotation.set(0,a,.9-wilt);L.scale.setScalar(.45);plant.add(L)});built=hc}
+ function look(){const L=v('li'),W=v('wa'),C=v('co'),bad=iss().length;V.sun.intensity=.15+L/100*2;V.hemi.intensity=.2+L/100*.55;V.sc.background.set('#4d5a70').lerp(new THREE.Color('#cfe8ff'),L/100);sunM.scale.setScalar(.4+L/100);sunM.material.color.set(L>10?'#ffd54a':'#8a8f9a');
+  soil.material.color.set('#c2a27a').lerp(new THREE.Color('#3b2616'),W/100);pud.visible=W>80;cg.setDrawRange(0,Math.round(C/100*cN));lm.color.set(bad?'#b8a338':'#2e9b3f');
+  $('#ht').textContent=h|0;$('#sg').textContent=sug;$('#ox').textContent=ox;$('#hm').style.width=Math.min(100,h/60*100)+'%';build()}
+ V.on((dt,tt)=>{if(Math.abs(hc-h)>.05){hc+=(h-hc)*Math.min(1,dt*2.5);if(Math.abs(hc-built)>.6)build()}
+  const good=!iss().length&&v('li')>40;bub.forEach((b,i)=>{if(good&&!b.visible&&leafPos.length&&Math.random()<dt*1.5){const p=leafPos[i%leafPos.length];b.position.set(p.x+(Math.random()-.5)*.4,p.y,p.z+(Math.random()-.5)*.4);b.visible=true}if(b.visible){b.position.y+=dt*.7;b.position.x+=Math.sin(tt*3+i)*dt*.1;if(b.position.y>4.5)b.visible=false}});
+  for(let i=0;i<cN;i++){cp[i*3]+=Math.sin(tt+i)*dt*.05;cp[i*3+1]+=Math.cos(tt*.7+i)*dt*.04}cg.attributes.position.needsUpdate=true;can.rotation.z=0});
+ $('#go').onclick=()=>{const a=iss();if(!a.length){h+=14;sug+=3;ox+=3;say('نمت النبتة! صنعت سكرًا وأطلقت أكسجين (الفقاعات الزرقاء).','ok')}else{h=Math.max(6,h-4);say('النبتة ذبلت قليلًا: '+a.join('، ')+'.','bad')}look();if(h>=60&&!fin){fin=1;ok('وصلت النبتة إلى 60! البناء الضوئي يحتاج ضوءًا وماءً وثاني أكسيد الكربون، وينتج سكرًا وأكسجين.')}};
+ ['li','wa','co'].forEach(k=>$('#'+k).oninput=look);look();
+ return V.stop}};
+
+/* water cycle */
+ACT.water={title:'تجربة ثلاثية الأبعاد: دورة الماء',task:'ارفعي حرارة الشمس ولاحظي مراحل الدورة على الجزيرة. انتظري حتى تمطر مرتين.',run(el,c,ok){if(!need3D(el))return;let cloud=0,rains=0,raining=0,runoff=0,stage=-1;
+ el.innerHTML=`<div class="lab"><div class="stage" id="st3">${hint}</div><div class="ctrl"><label>حرارة الشمس <input type="range" id="ht" min="0" max="100" value="10"></label><div class="steps" id="sp"><span>التبخر</span><span>التكاثف</span><span>الهطول</span><span>التجمع</span></div><div>مرات المطر: <b id="rn">0</b></div><div class="note">الماء لا يضيع: يتبخر من البحر، يتكاثف في الغيمة، يهطل على الجبل، ثم يجري في النهر عائدًا إلى البحر.</div></div></div>`;
+ const V=S3($('#st3'),{cam:[-3,8,15],tgt:[1,2,0],bg:'#9fd0f5',h:.66,maxD:30,sun:[-9,10,-4],fogN:35,fogF:90}),THREE=V.THREE;
+ const Hh=(x,z)=>{const land=(x+1)*.16+4.3*Math.exp(-((x-6.5)**2/7+z*z/9))+noise(x*.6,z*.6)*.18;return -1.2+(land+1.2)*ss(-2.6,-.4,x)};
+ const sand=new THREE.Color('#e2cf96'),gr=new THREE.Color('#4f8f35'),gr2=new THREE.Color('#77a64a'),rk=new THREE.Color('#7d725f'),sn=new THREE.Color('#f4f6f8');
+ V.sc.add(mesh(vcolTerrain(new THREE.PlaneGeometry(26,16,180,110).rotateX(-Math.PI/2),Hh,(C,x,y,z)=>{const n=(noise(x*2,z*2)+1)/2;if(y<.3)C.copy(sand);else if(y<2.2)C.copy(gr).lerp(gr2,n);else if(y<3.6)C.copy(rk).lerp(gr,(3.6-y)/3*n);else C.copy(sn)}),std('#fff',{vertexColors:true,roughness:.95})));
+ const sg=new THREE.PlaneGeometry(14,16,50,50).rotateX(-Math.PI/2),sea=mesh(sg,std('#1e6fc0',{roughness:.12,metalness:.15,transparent:true,opacity:.88}),false);sea.position.x=-7.2;sea.receiveShadow=true;V.sc.add(sea);
+ trees(V,[[1.5,Hh(1.5,3),3,.8],[2.5,Hh(2.5,-3.2),-3.2,.9],[3.5,Hh(3.5,4),4,.8],[1,Hh(1,-2),-2,.7]]);
+ const sunM=new THREE.Mesh(new THREE.SphereGeometry(.9,24,16),new THREE.MeshBasicMaterial({color:'#ffd54a'}));sunM.position.set(-9,9,-5);V.sc.add(sunM);
+ const VN=500,vg=new THREE.BufferGeometry(),vp=new Float32Array(VN*3).fill(-50);vg.setAttribute('position',new THREE.BufferAttribute(vp,3));V.sc.add(new THREE.Points(vg,new THREE.PointsMaterial({color:'#ffffff',size:.2,transparent:true,opacity:.7,depthWrite:false})));
+ const cl=new THREE.Group(),cm=std('#ffffff',{roughness:1});[[0,0,0,1.2],[1,.2,.3,1],[-1,.1,-.2,1],[.4,.6,0,.9],[-.5,.5,.3,.8],[1.7,-.1,0,.8],[-1.7,0,.1,.75],[0,-.2,.9,.8],[0,-.1,-.9,.8]].forEach(([x,y,z,r])=>{const s=mesh(new THREE.SphereGeometry(r,20,14),cm,false);s.castShadow=true;s.position.set(x,y,z);cl.add(s)});cl.position.set(5.2,7,0);V.sc.add(cl);
+ const RN=320,rg=new THREE.BufferGeometry(),rp=new Float32Array(RN*6).fill(-50),ra=new Uint8Array(RN);rg.setAttribute('position',new THREE.BufferAttribute(rp,3));V.sc.add(new THREE.LineSegments(rg,new THREE.LineBasicMaterial({color:'#2a6fdb',transparent:true,opacity:.75})));
+ const pts=[[6.5,0,.6],[5,0,1.3],[3.4,0,1.1],[1.8,0,.6],[.2,0,.2],[-1.2,0,0],[-2.4,0,0]].map(([x,_,z])=>new THREE.Vector3(x,Math.max(Hh(x,z),0)+.06,z));
+ const rv=mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),60,.14,8),std('#3d8fe0',{transparent:true,opacity:0,roughness:.1}),false);rv.scale.y=.4;rv.position.y=pts[0].y*.6-.0;V.sc.add(rv);rv.scale.y=1;rv.position.y=0;
+ const st=i=>{if(i===stage)return;stage=i;$('#sp').querySelectorAll('span').forEach((s,j)=>s.classList.toggle('on',j===i))};
+ let vi=0,ri=0;
+ V.on((dt,tt)=>{const H=+$('#ht').value;V.sun.intensity=.6+H/100*1.6;sunM.scale.setScalar(.7+H/100*.8);
+  const p=sg.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),z=p.getZ(i);p.setY(i,Math.sin(x*1.3+tt*1.6)*.05+Math.cos(z*1.1+tt*1.2)*.05)}p.needsUpdate=true;sg.computeVertexNormals();
+  if(H>15&&!raining){let n=H/100*dt*60;while(n>0){if(Math.random()<n){vp[vi*3]=-11+Math.random()*9.5;vp[vi*3+1]=.1;vp[vi*3+2]=(Math.random()-.5)*12;vi=(vi+1)%VN}n--}}
+  let rise=0;for(let i=0;i<VN;i++){if(vp[i*3+1]<-10)continue;rise++;vp[i*3+1]+=dt*1.5;vp[i*3]+=dt*(5.2-vp[i*3])*.12;vp[i*3+2]*=1-dt*.12;if(vp[i*3+1]>6.6){vp[i*3+1]=-50;cloud+=1;if(!raining)st(1)}}vg.attributes.position.needsUpdate=true;
+  if(rise>8&&!raining&&stage!==1)st(0);
+  const cs=.5+Math.min(cloud,90)/90*.9;cl.scale.lerp(new THREE.Vector3(cs,cs*.8,cs),dt*2);cm.color.set('#ffffff').lerp(new THREE.Color('#6d7787'),Math.min(1,cloud/90));
+  if(cloud>=90&&!raining)raining=1;
+  if(raining){for(let k=0;k<5;k++){const i=ri;ri=(ri+1)%RN;ra[i]=1;const x=3.6+Math.random()*3.4,z=(Math.random()-.5)*3.4;rp[i*6]=x;rp[i*6+1]=6.4;rp[i*6+2]=z;rp[i*6+3]=x;rp[i*6+4]=6.1;rp[i*6+5]=z}cloud-=dt*14;st(2);
+   if(cloud<=0){cloud=0;raining=0;rains++;$('#rn').textContent=rains;st(3);if(rains>=2)ok('اكتملت دورة الماء: تبخر ثم تكاثف ثم هطول ثم تجمّع، وتتكرر باستمرار.')}}
+  for(let i=0;i<RN;i++){if(!ra[i])continue;rp[i*6+1]-=dt*10;rp[i*6+4]-=dt*10;if(rp[i*6+4]<Hh(rp[i*6],rp[i*6+2])){ra[i]=0;rp[i*6+1]=rp[i*6+4]=-50;runoff=Math.min(1,runoff+.01)}}rg.attributes.position.needsUpdate=true;
+  runoff=Math.max(0,runoff-dt*.06);rv.material.opacity=runoff*.9});
+ return V.stop}};
+
+/* plate */
+ACT.plate={title:'لعبة ثلاثية الأبعاد: صحن الغذاء المتوازن',task:'كوّني وجبة متوازنة: صنف من كل مجموعة غذائية، وبدون حلويات كثيرة.',run(el,c,ok){if(!need3D(el))return;
+ const GR=[['الحبوب','#e0a100'],['الخضراوات','#1fa968'],['الفواكه','#ff5d5d'],['البروتين','#8a5bd6'],['الألبان','#2a4bff'],['حلويات وسكريات','#9a9a9a']];
+ const F=[['خبز بر',0],['أرز',0],['خيار',1],['جزر',1],['تفاح',2],['موز',2],['دجاج مشوي',3],['عدس',3],['بيض',3],['حليب',4],['لبن',4],['جبن',4],['كعكة',5],['مشروب غازي',5],['حلوى',5]];let plate=[];
+ el.innerHTML=`<div class="lab"><div class="stage" id="st3">${hint}</div><div class="ctrl"><div class="chips" id="fd">${F.map(([n,g],i)=>`<button class="chip" data-i="${i}"><span class="dot" style="background:${GR[g][1]}"></span>${n}</button>`).join('')}</div><div id="gl" class="chips"></div><div class="row"><button id="ck" class="pri">افحصي الوجبة</button><button id="ud">حذف آخر صنف</button><button id="cl">إفراغ الصحن</button></div></div></div>`;
+ const V=S3($('#st3'),{cam:[0,3.6,4.2],tgt:[0,.2,0],bg:'#f6efe4',fog:false,h:.75,minD:2.2,maxD:9,sun:[3,8,4]}),THREE=V.THREE,G=()=>new THREE.Group();
+ const tb=mesh(new THREE.PlaneGeometry(14,10),std('#7a4f32',{roughness:.6}));tb.rotation.x=-Math.PI/2;V.sc.add(tb);
+ const mat=mesh(new THREE.CylinderGeometry(2.1,2.1,.02,48),std('#2a4bff',{roughness:.9}));mat.position.y=.01;V.sc.add(mat);
+ V.sc.add(mesh(new THREE.LatheGeometry([[0,.02],[1.15,.02],[1.4,.12],[1.6,.22],[1.56,.24],[1.36,.17],[1.12,.09],[0,.09]].map(([a,b])=>new THREE.Vector2(a,b)),64),std('#ffffff',{roughness:.22,side:THREE.DoubleSide})));
+ const M=(c,o)=>std(c,o),half=Math.PI;
+ const B={
+ 'خبز بر':()=>{const g=G(),b=mesh(new THREE.BoxGeometry(.55,.2,.4),M('#c98d4b',{roughness:.95})),t=mesh(new THREE.CylinderGeometry(.2,.2,.55,20,1,false,0,half),M('#a8682c',{roughness:.9}));b.position.y=.1;t.rotation.z=Math.PI/2;t.position.y=.2;g.add(b,t);return g},
+ 'أرز':()=>{const g=G(),m=mesh(new THREE.SphereGeometry(.32,28,14,0,Math.PI*2,0,Math.PI/2),M('#f5f1e6',{roughness:1}));m.scale.y=.6;g.add(m);return g},
+ 'خيار':()=>{const g=G(),m=mesh(new THREE.CylinderGeometry(.08,.08,.55,18),M('#2f6b26',{roughness:.5}));m.rotation.z=Math.PI/2;m.position.y=.08;g.add(m);[.2,.32].forEach(x=>{const s=mesh(new THREE.CylinderGeometry(.08,.08,.03,18),M('#cfe6a8'));s.position.set(x,.015,.18);g.add(s)});return g},
+ 'جزر':()=>{const g=G(),m=mesh(new THREE.ConeGeometry(.09,.55,18),M('#ef7d1a',{roughness:.6}));m.rotation.z=-Math.PI/2;m.position.y=.09;const l=mesh(new THREE.ConeGeometry(.05,.2,6),M('#3c8f2e'));l.rotation.z=Math.PI/2;l.position.set(-.35,.09,0);g.add(m,l);return g},
+ 'تفاح':()=>{const g=G(),m=mesh(new THREE.SphereGeometry(.21,28,20),M('#c41f2a',{roughness:.3}));m.scale.y=.9;m.position.y=.19;const s=mesh(new THREE.CylinderGeometry(.012,.015,.1),M('#5a3a1e'));s.position.y=.42;g.add(m,s);return g},
+ 'موز':()=>{const g=G(),m=mesh(new THREE.TorusGeometry(.3,.065,12,28,Math.PI*.75),M('#f2d43b',{roughness:.5}));m.rotation.x=-Math.PI/2;m.position.set(-.15,.065,.1);g.add(m);return g},
+ 'دجاج مشوي':()=>{const g=G(),m=mesh(new THREE.SphereGeometry(.26,24,16),M('#b0601f',{roughness:.55}));m.scale.set(1.3,.6,.9);m.position.y=.15;const b=mesh(new THREE.CylinderGeometry(.03,.04,.25,10),M('#f3ead8'));b.rotation.z=Math.PI/2;b.position.set(.42,.12,0);g.add(m,b);return g},
+ 'عدس':()=>{const g=G(),bw=mesh(new THREE.LatheGeometry([[0,0],[.25,.02],[.3,.18],[.28,.18],[.23,.04],[0,.03]].map(([a,b])=>new THREE.Vector2(a,b)),32),M('#3a6fb0',{roughness:.3,side:THREE.DoubleSide}));g.add(bw);const s=mesh(new THREE.SphereGeometry(.24,24,12,0,Math.PI*2,0,Math.PI/2),M('#c9742c',{roughness:.9}));s.scale.y=.35;s.position.y=.12;g.add(s);return g},
+ 'بيض':()=>{const g=G(),w=mesh(new THREE.CylinderGeometry(.26,.28,.03,28),M('#fbfaf5',{roughness:.4}));w.scale.z=.8;w.position.y=.015;const y=mesh(new THREE.SphereGeometry(.1,20,12,0,Math.PI*2,0,Math.PI/2),M('#f5b315',{roughness:.3}));y.position.y=.03;g.add(w,y);return g},
+ 'حليب':()=>{const g=G(),gl=mesh(new THREE.CylinderGeometry(.16,.14,.5,28,1,true),M('#ffffff',{transparent:true,opacity:.3,roughness:.05,side:THREE.DoubleSide}),false),m=mesh(new THREE.CylinderGeometry(.15,.13,.42,28),M('#fbfbf7',{roughness:.3}));gl.position.y=.25;m.position.y=.21;g.add(gl,m);return g},
+ 'لبن':()=>{const g=G(),c=mesh(new THREE.CylinderGeometry(.17,.14,.32,28),M('#ffffff',{roughness:.4})),b=mesh(new THREE.CylinderGeometry(.172,.165,.07,28),M('#2a4bff'));c.position.y=.16;b.position.y=.2;g.add(c,b);return g},
+ 'جبن':()=>{const g=G(),m=mesh(new THREE.CylinderGeometry(.32,.32,.2,20,1,false,0,Math.PI/3),M('#f2c94c',{roughness:.5}));m.position.y=.1;g.add(m);return g},
+ 'كعكة':()=>{const g=G(),m=mesh(new THREE.CylinderGeometry(.36,.36,.28,20,1,false,0,Math.PI/3),M('#f1cf96',{roughness:.8})),t=mesh(new THREE.CylinderGeometry(.36,.36,.05,20,1,false,0,Math.PI/3),M('#ff8fb6',{roughness:.5})),ch=mesh(new THREE.SphereGeometry(.05,12,8),M('#c4122a',{roughness:.2}));m.position.y=.14;t.position.y=.3;ch.position.set(.15,.35,.15);g.add(m,t,ch);return g},
+ 'مشروب غازي':()=>{const g=G(),m=mesh(new THREE.CylinderGeometry(.13,.13,.42,28),M('#d0202a',{metalness:.6,roughness:.3})),t=mesh(new THREE.CylinderGeometry(.11,.13,.03,28),M('#cfd3d8',{metalness:.9,roughness:.2}));m.position.y=.21;t.position.y=.435;g.add(m,t);return g},
+ 'حلوى':()=>{const g=G(),m=mesh(new THREE.SphereGeometry(.12,20,14),M('#e83e8c',{roughness:.2}));m.scale.x=1.3;m.position.y=.12;[-1,1].forEach(s=>{const e=mesh(new THREE.ConeGeometry(.08,.16,10),M('#ffd23f'));e.rotation.z=s*Math.PI/2;e.position.set(s*.24,.12,0);g.add(e)});g.add(m);return g}};
+ const slots=[[0,0],...[0,1,2,3,4,5].map(i=>[Math.cos(i*1.047)*.82,Math.sin(i*1.047)*.82])];let objs=[];
+ function sync(){objs.forEach(o=>{V.sc.remove(o);o.traverse(x=>x.geometry&&x.geometry.dispose())});objs=plate.map((fi,k)=>{const o=B[F[fi][0]]();const s=slots[k%7];o.position.set(s[0],.09,s[1]);o.userData.y=.09;o.rotation.y=k*.9;V.sc.add(o);return o});
+  const has=GR.map((_,g)=>plate.filter(i=>F[i][1]===g).length);$('#gl').innerHTML=GR.slice(0,5).map(([n,cl],g)=>`<span class="chip${has[g]?' done':''}"><span class="dot" style="background:${cl}"></span>${n}${has[g]?' ✓':''}</span>`).join('')}
+ V.on(dt=>objs.forEach(o=>{if(o.position.y>o.userData.y){o.position.y=Math.max(o.userData.y,o.position.y-dt*4)}}));
+ el.querySelectorAll('#fd .chip').forEach(b=>b.onclick=()=>{if(plate.length>=7)return say('الصحن ممتلئ! احذفي صنفًا أولًا.','bad');plate.push(+b.dataset.i);sync();const o=objs[objs.length-1];o.position.y=1.2});
+ $('#ud').onclick=()=>{plate.pop();sync();objs.forEach(o=>o.position.y=o.userData.y)};$('#cl').onclick=()=>{plate=[];sync()};
+ $('#ck').onclick=()=>{const has=GR.map((_,g)=>plate.filter(i=>F[i][1]===g).length);const miss=GR.slice(0,5).filter((_,g)=>!has[g]).map(a=>a[0]);
+  if(has[5]>1)return say('حلويات كثيرة! السكريات تُؤكل بكميات قليلة.','bad');if(miss.length)return say('ينقص الوجبة: '+miss.join('، ')+'.','bad');ok('وجبة متوازنة فيها كل المجموعات الغذائية التي يحتاجها جسمك للطاقة والنمو.')};
+ sync();return V.stop}};
+
+/* events */
+document.querySelectorAll('.grades button').forEach(b=>b.onclick=()=>openGrade(+b.dataset.g));
+$('#homeBtn').onclick=()=>{if(stopSim){stopSim();stopSim=null}show('home')};
+$('#units').onclick=e=>{const b=e.target.closest('.lc');if(b)openLesson(+b.dataset.i)};
+$('#backMap').onclick=()=>openGrade(grade);
+$('#prevL').onclick=()=>cur>0&&openLesson(cur-1);
+$('#nextL').onclick=()=>cur<flat.length-1?openLesson(cur+1):openGrade(grade);
+}
+</script>
+</body>
+</html>

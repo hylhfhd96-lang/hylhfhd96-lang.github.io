@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مختبر البركان</title>
+<meta name="claude:search" content="مختبر علوم افتراضي ثلاثي الأبعاد تجري فيه الطالبة تجربة البركان بنفسها: تلبس النظارة الواقية، تسحب ملعقة البيكربونات والصابون والملون والخل إلى فوهة البركان، فيثور ويفيض بالرغوة. طاولة مختبر لامعة وأدوات زجاجية واقعية بألوان بنفسجية فاتحة، مع خطوات وأسئلة مراجعة.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#241a4a;--soft:#6a6290;--pur:#6c4cf5;--pur2:#ece7ff;--ok:#e2f7ec;--bad:#ffe6e6;--card:rgba(255,255,255,.82)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);font:17px/1.55 "Baloo Bhaijaan 2",Tahoma,sans-serif;background:linear-gradient(160deg,#f3f0ff,#e4ddff 55%,#d9ecff);min-height:100vh;overflow-x:clip}
+button{font:inherit;font-weight:700;border:0;border-radius:16px;min-height:44px;padding:8px 16px;cursor:pointer;background:var(--pur2);color:var(--ink)}
+button:focus-visible{outline:3px solid #ffc531;outline-offset:2px}
+.pri{background:var(--pur);color:#fff}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{padding:16px 16px 6px;text-align:center}
+header h1{display:inline-block;margin:0;font-size:clamp(28px,5vw,44px);line-height:1.1;background:var(--card);border:2px solid #fff;border-radius:999px;padding:8px 28px;box-shadow:0 10px 30px rgba(108,76,245,.18);color:var(--pur)}
+header p{margin:8px 0 0;color:var(--soft)}
+main{max-width:1240px;margin:0 auto;padding:10px 16px 40px;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:start}
+@media(max-width:900px){main{grid-template-columns:1fr}}
+#stage{position:relative;border-radius:28px;overflow:hidden;background:radial-gradient(ellipse at 50% 30%,#fff,#ebe6ff 60%,#d8d0ff);box-shadow:0 20px 50px rgba(60,40,160,.18);border:3px solid #fff}
+#stage canvas{display:block;width:100%;touch-action:none}
+#tip{position:absolute;top:12px;right:12px;left:12px;text-align:center;pointer-events:none}
+#tip span{display:inline-block;background:var(--card);backdrop-filter:blur(6px);border-radius:999px;padding:6px 18px;font-weight:700;box-shadow:0 6px 18px rgba(0,0,0,.08)}
+#load{position:absolute;inset:0;display:grid;place-items:center;font-weight:800;color:var(--pur)}
+#tools{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:10px}
+#tools button{background:var(--card);border:2px solid #fff;box-shadow:0 4px 0 #d6cdfa}
+#tools button.now{background:var(--pur);color:#fff;box-shadow:0 4px 0 #4a2fc0}
+#tools button.did{opacity:.55}
+aside{display:flex;flex-direction:column;gap:12px}
+.card{background:var(--card);border:2px solid #fff;border-radius:24px;padding:16px;box-shadow:0 10px 30px rgba(108,76,245,.12)}
+.card h2{margin:0 0 8px;font-size:22px}
+ol{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+ol li{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:14px;background:#fff;color:var(--soft);font-weight:700}
+ol li b{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--pur2);color:var(--pur)}
+ol li.now{color:var(--ink);outline:2px solid var(--pur)}
+ol li.done{color:#167a48}ol li.done b{background:#1fa968;color:#fff}
+#msg{border-radius:16px;padding:10px 14px;font-weight:700;background:var(--pur2)}
+#msg.ok{background:var(--ok)}#msg.bad{background:var(--bad)}
+.q p{margin:10px 0 6px;font-weight:800}
+.q button{display:block;width:100%;text-align:start;margin-bottom:6px;background:#fff;border:2px solid #ebe6ff}
+.q button.r{background:var(--ok);border-color:#1fa968}.q button.w{background:var(--bad);border-color:#ff7a7a}
+.fb{font-size:15px;color:var(--soft)}
+.hide{display:none!important}
+</style>
+<header><h1>مختبر البركان</h1><p>العلوم · الصف الخامس · أرضنا المتغيرة — اسحبي الأداة إلى فوهة البركان، أو اضغطي عليها.</p></header>
+<main>
+ <section>
+  <div id="stage"><canvas id="cv"></canvas><div id="tip"><span id="tipT">ابدئي بلبس النظارة الواقية</span></div><div id="load">جارٍ تجهيز المختبر…</div></div>
+  <div id="tools"></div>
+ </section>
+ <aside>
+  <div class="card"><h2>خطوات التجربة</h2><ol id="steps"></ol></div>
+  <div class="card"><div id="msg">أهلًا بك في المختبر! اتبعي الخطوات بالترتيب.</div><div class="row" style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><button id="again">أعيدي التجربة</button><button id="view">إعادة زاوية الكاميرا</button></div></div>
+  <div class="card hide" id="sci"><h2>ماذا حدث؟</h2><p style="margin:0">تفاعل الخل (حمض) مع بيكربونات الصوديوم (قاعدة) فنتج <b>غاز ثاني أكسيد الكربون</b>. فقاعات الغاز دفعت الخليط إلى أعلى الفوهة، والصابون حبس الغاز فصارت رغوة كثيفة تشبه اللابة. في البركان الحقيقي تدفع الغازات والضغط <b>الصهارة</b> فتخرج إلى السطح باسم <b>اللابة</b>.</p><div id="qz"></div></div>
+ </aside>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/environments/RoomEnvironment.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const STEPS=[['goggles','البسي النظارة الواقية'],['soda','ضعي ملعقة بيكربونات الصوديوم في الفوهة'],['soap','أضيفي قطرات من الصابون السائل'],['color','أضيفي الملوّن الغذائي الأحمر'],['vinegar','اسكبي الخل وراقبي!']];
+const NAMES={goggles:'النظارة الواقية',soda:'ملعقة البيكربونات',soap:'الصابون السائل',color:'الملوّن الأحمر',vinegar:'كأس الخل'};
+let step=0,busy=false,use=()=>{};
+function say(t,c){const m=$('#msg');m.textContent=t;m.className=c||''}
+function ui(){ $('#steps').innerHTML=STEPS.map(([k,t],i)=>`<li class="${i<step?'done':i===step?'now':''}"><b>${i<step?'✓':i+1}</b>${t}</li>`).join('');
+ $('#tools').innerHTML=STEPS.map(([k],i)=>`<button data-k="${k}" class="${i===step?'now':i<step?'did':''}">${NAMES[k]}</button>`).join('');
+ $('#tools').querySelectorAll('button').forEach(b=>b.onclick=()=>use(b.dataset.k));
+ $('#tipT').textContent=step<STEPS.length?STEPS[step][1]:'أحسنتِ! جربي تدوير المشهد ومشاهدة الرغوة';}
+ui();
+
+if(!window.THREE||!THREE.OrbitControls){$('#load').textContent='تعذّر تحميل المختبر. تأكدي من الاتصال بالإنترنت ثم أعيدي فتح الصفحة.'}
+else{
+const cv=$('#cv'),R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+R.setPixelRatio(Math.min(devicePixelRatio||1,2));R.outputEncoding=THREE.sRGBEncoding;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.05;R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
+const S=new THREE.Scene(),pm=new THREE.PMREMGenerator(R);S.environment=pm.fromScene(new THREE.RoomEnvironment(),.04).texture;
+const C=new THREE.PerspectiveCamera(38,1,.05,100),HOME=new THREE.Vector3(0,4.3,7.2);C.position.copy(HOME);
+const O=new THREE.OrbitControls(C,cv);O.target.set(0,1.1,0);O.enableDamping=true;O.enablePan=false;O.minDistance=3.5;O.maxDistance=12;O.maxPolarAngle=Math.PI*.46;
+const Lc=h=>new THREE.Color(h).convertSRGBToLinear();
+const std=(c,o)=>new THREE.MeshStandardMaterial(Object.assign({color:Lc(c),roughness:.5,metalness:0},o||{}));
+const phy=(c,o)=>new THREE.MeshPhysicalMaterial(Object.assign({color:Lc(c),roughness:.3,metalness:0,clearcoat:1,clearcoatRoughness:.08},o||{}));
+const glass=o=>new THREE.MeshPhysicalMaterial(Object.assign({color:Lc('#ffffff'),roughness:.03,metalness:0,clearcoat:1,clearcoatRoughness:.02,transmission:.92,transparent:true,opacity:1,side:THREE.DoubleSide,depthWrite:false,envMapIntensity:1.6},o||{}));
+function M(g,m,cast=true){const x=new THREE.Mesh(g,m);x.castShadow=cast;x.receiveShadow=true;return x}
+const V2=(a,b)=>new THREE.Vector2(a,b);
+const nz=(x,z)=>Math.sin(x*1.7+z*.4)*.5+Math.sin(x*.7-z*1.3)*.5+Math.sin((x+z)*3.1)*.22+Math.sin(x*5.3-z*4.1)*.12;
+
+/* lights */
+S.add(new THREE.HemisphereLight(0xffffff,0xb9a8ff,.35));
+const key=new THREE.DirectionalLight(0xfff4e8,1.6);key.position.set(4,8,5);key.castShadow=true;key.shadow.mapSize.set(2048,2048);key.shadow.radius=4;key.shadow.bias=-.0004;const kc=key.shadow.camera;kc.left=kc.bottom=-6;kc.right=kc.top=6;S.add(key);
+const rim=new THREE.DirectionalLight(0xb9c8ff,.6);rim.position.set(-6,4,-4);S.add(rim);
+
+/* room */
+const wall=M(new THREE.PlaneGeometry(30,14),std('#ddd5fb',{roughness:.9}),false);wall.position.set(0,5,-3.2);S.add(wall);
+const bench=M(new THREE.BoxGeometry(10,.35,5.2),phy('#ece8f7',{roughness:.22}));bench.position.set(0,-.175,0);S.add(bench);
+const edge=M(new THREE.BoxGeometry(10.02,.12,5.22),std('#7d6bd6',{roughness:.4}));edge.position.y=-.32;S.add(edge);
+const cab=M(new THREE.BoxGeometry(9.6,3,4.8),std('#d9d1ff',{roughness:.6}));cab.position.y=-1.9;S.add(cab);
+const shelf=M(new THREE.BoxGeometry(6,.12,.7),std('#ffffff',{roughness:.4}));shelf.position.set(0,3.4,-2.85);S.add(shelf);
+[[-2.4,'#a98bff',.35],[-1.4,'#6fd0ff',.28],[1.5,'#ff8fc0',.3],[2.5,'#8be0b0',.25]].forEach(([x,c,r])=>{const f=M(new THREE.LatheGeometry([V2(0,0),V2(r,0),V2(r,.1),V2(r*.9,r*1.3),V2(.09,r*2),V2(.09,r*2.8),V2(.11,r*2.85)],40),glass({opacity:.35}));f.position.set(x,3.46,-2.8);S.add(f);
+ const l=M(new THREE.LatheGeometry([V2(0,0),V2(r*.92,0),V2(r*.92,.08),V2(r*.82,r*1.1),V2(0,r*1.1)],40),phy(c,{transparent:true,opacity:.85,roughness:.1}));l.position.set(x,3.47,-2.8);S.add(l)});
+const atom=new THREE.Group();atom.add(M(new THREE.SphereGeometry(.16,32,24),phy('#7d5cff')));for(let i=0;i<3;i++){const t=M(new THREE.TorusGeometry(.42,.012,12,80),phy('#b6a3ff'));t.rotation.set(i*1.05,i*.6,0);atom.add(t)}atom.position.set(.2,3.95,-2.8);S.add(atom);
+
+/* labels */
+function label(t,bg,fg,w=512,h=200){const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.fillStyle=bg;x.fillRect(0,0,w,h);x.strokeStyle=fg;x.lineWidth=8;x.strokeRect(14,14,w-28,h-28);x.fillStyle=fg;x.direction='rtl';x.textAlign='center';x.textBaseline='middle';let s=Math.round(h*.42);x.font=`800 ${s}px "Baloo Bhaijaan 2",Tahoma`;while(x.measureText(t).width>w-60&&s>20){s-=4;x.font=`800 ${s}px "Baloo Bhaijaan 2",Tahoma`}x.fillText(t,w/2,h/2+4);const tx=new THREE.CanvasTexture(c);tx.encoding=THREE.sRGBEncoding;tx.anisotropy=4;return tx}
+function wrapLabel(r,h,y,tex,arc=Math.PI*.9){const g=new THREE.CylinderGeometry(r,r,h,48,1,true,-arc/2,arc);const m=M(g,new THREE.MeshStandardMaterial({map:tex,roughness:.45,transparent:true}),false);m.position.y=y;return m}
+
+/* tray + volcano */
+const tray=new THREE.Group();const tb=M(new THREE.BoxGeometry(3.8,.06,2.8),phy('#c9d3e6',{roughness:.35}));tb.position.y=.03;tray.add(tb);
+[[0,1.4,3.8,.08],[0,-1.4,3.8,.08],[1.9,0,.08,2.8],[-1.9,0,.08,2.8]].forEach(([x,z,w,d])=>{const b=M(new THREE.BoxGeometry(w,.22,d),phy('#b5c1da',{roughness:.35}));b.position.set(x,.11,z);tray.add(b)});S.add(tray);
+const PROF=[[1.35,.06],[1.28,.25],[1.12,.55],[.88,.95],[.62,1.35],[.42,1.7],[.3,1.9]],RIM=.26,TOP=1.93;
+const pts=PROF.map(([r,y])=>V2(r,y)).concat([V2(RIM,TOP),V2(.22,1.75),V2(.2,1.05),V2(0,1.05)]);
+const vg=new THREE.LatheGeometry(pts,120);{const p=vg.attributes.position,col=new Float32Array(p.count*3),c=new THREE.Color(),c1=Lc('#ffffff'),c2=Lc('#e8d8c8'),c3=Lc('#b8b0aa'),mo=Lc('#8fbf6a'),dk=Lc('#2b1a12');
+ for(let i=0;i<p.count;i++){let x=p.getX(i),y=p.getY(i),z=p.getZ(i),r=Math.hypot(x,z);const n=nz(x*3,z*3+y*2);
+  if(y<1.88&&r>RIM+.02&&y>.07){const a=Math.atan2(z,x),n2=nz(x*9+3,z*9-y*6),k=1+(.07*n+.035*n2)*Math.min(1,y*3)-.06*Math.max(0,Math.sin(a*11+n*1.5))*Math.min(1,y*2);x*=k;z*=k;p.setXYZ(i,x,y,z)}
+  if(r<=.23&&y<1.9)c.copy(dk);else{c.copy(c1).lerp(c2,(n+1)/2*.8);c.lerp(c3,Math.max(0,(y-1.3)/.6)*.8);if(y<.35&&n>.35)c.lerp(mo,.7)}
+  col[i*3]=c.r;col[i*3+1]=c.g;col[i*3+2]=c.b}vg.setAttribute('color',new THREE.BufferAttribute(col,3));vg.computeVertexNormals()}
+function rockTex(){const w=1024,h=512,c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.fillStyle='#6a4630';x.fillRect(0,0,w,h);
+ const pal=['#3b2a22','#4d3426','#7b5236','#8f6444','#5a5049','#2e2622','#9a7656'];
+ for(let i=0;i<9000;i++){const r=1+Math.random()*Math.random()*22;x.globalAlpha=.08+Math.random()*.35;x.fillStyle=pal[Math.random()*pal.length|0];x.beginPath();x.ellipse(Math.random()*w,Math.random()*h,r*1.6,r,Math.random()*3,0,7);x.fill()}
+ x.globalAlpha=.55;x.strokeStyle='#1e1612';for(let i=0;i<160;i++){let px=Math.random()*w,py=Math.random()*h;x.lineWidth=.6+Math.random()*1.6;x.beginPath();x.moveTo(px,py);for(let k=0;k<6;k++){px+=(Math.random()-.5)*30;py+=Math.random()*26-6;x.lineTo(px,py)}x.stroke()}
+ for(let i=0;i<26;i++){const px=Math.random()*w,g=x.createLinearGradient(0,h*.35,0,h*.68);g.addColorStop(0,'rgba(150,40,20,0)');g.addColorStop(.4,'rgba(120,35,18,.75)');g.addColorStop(1,'rgba(60,20,10,.9)');x.globalAlpha=.7;x.fillStyle=g;x.beginPath();let yy=h*.66;x.moveTo(px,yy);for(let k=0;k<8;k++){yy-=h*.035;x.lineTo(px+(Math.random()-.5)*14+6,yy)}for(let k=0;k<8;k++){yy+=h*.035;x.lineTo(px+(Math.random()-.5)*14-6,yy)}x.fill()}
+ x.globalAlpha=1;const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.wrapS=THREE.RepeatWrapping;t.repeat.set(3,1);t.anisotropy=8;return t}
+const rt=rockTex();
+const volc=M(vg,new THREE.MeshStandardMaterial({map:rt,bumpMap:rt,bumpScale:.035,vertexColors:true,roughness:.92,side:THREE.DoubleSide}));S.add(volc);
+const pool=M(new THREE.CylinderGeometry(.205,.205,.02,32),phy('#ffffff',{roughness:.6}),false);pool.position.y=1.06;S.add(pool);let poolY=1.06;const poolCol=Lc('#f4efe6');pool.material.color.copy(poolCol);
+const surfY=d=>{if(d>=PROF[0][0])return .06;for(let i=0;i<PROF.length-1;i++){const[a,ya]=PROF[i],[b,yb]=PROF[i+1];if(d<=a&&d>=b)return ya+(yb-ya)*(a-d)/(a-b)}return TOP};
+
+/* tools */
+const tools={},pick=[];
+function addTool(k,g,pos,ry=0){g.position.set(...pos);g.rotation.y=ry;g.userData={k,home:g.position.clone(),hr:g.rotation.clone()};g.traverse(o=>{if(o.isMesh){o.userData.tool=k;pick.push(o)}});S.add(g);tools[k]=g}
+function build(){
+ // goggles
+ {const g=new THREE.Group(),fm=phy('#6c4cf5',{roughness:.3});[-.26,.26].forEach(x=>{const f=M(new THREE.TorusGeometry(.2,.045,16,48),fm);f.position.x=x;g.add(f);const l=M(new THREE.CircleGeometry(.19,40),glass({opacity:.35,color:Lc('#bfe7ff')}),false);l.position.x=x;g.add(l)});
+  const br=M(new THREE.TorusGeometry(.08,.035,12,24,Math.PI),fm);br.position.y=.02;g.add(br);const st=M(new THREE.CylinderGeometry(.03,.03,.9,10),std('#2f2a44'));st.rotation.z=Math.PI/2;st.position.set(0,0,-.35);st.scale.set(1,1,1);g.add(st);
+  g.rotation.x=-1.3;addTool('goggles',g,[-3.2,.12,1.4],.3);g.rotation.x=-1.25}
+ // baking soda jar + spoon
+ {const g=new THREE.Group();g.add(M(new THREE.CylinderGeometry(.34,.34,.62,48),phy('#ffffff',{roughness:.35})).translateY(.31));const lid=M(new THREE.CylinderGeometry(.36,.36,.12,48),phy('#2f7df6',{roughness:.3}));lid.position.y=.68;g.add(lid);
+  g.add(wrapLabel(.345,.34,.32,label('بيكربونات الصوديوم','#ffffff','#2f7df6')));addTool('jar',g,[-2.75,0,-.4],.5);g.traverse(o=>{if(o.isMesh)o.userData.tool='soda'})}
+ {const g=new THREE.Group(),mt=std('#d9dde6',{metalness:1,roughness:.18});const h=M(new THREE.BoxGeometry(.9,.03,.07),mt);h.position.x=.5;g.add(h);const b=M(new THREE.SphereGeometry(.14,32,16,0,Math.PI*2,Math.PI/2,Math.PI/2),mt);b.scale.y=.5;b.position.set(0,.07,0);g.add(b);
+  const pw=M(new THREE.SphereGeometry(.12,24,12,0,Math.PI*2,0,Math.PI/2),std('#ffffff',{roughness:1}),false);pw.scale.y=.6;pw.position.y=.07;pw.visible=false;pw.name='pw';g.add(pw);addTool('soda',g,[-2.6,.02,.6],-.4)}
+ // soap
+ {const g=new THREE.Group();g.add(M(new THREE.LatheGeometry([V2(0,0),V2(.24,0),V2(.27,.05),V2(.27,.7),V2(.2,.85),V2(.08,.95),V2(.08,1.05),V2(0,1.05)],48),phy('#3fcf8e',{transparent:true,opacity:.78,roughness:.08})));
+  const cap=M(new THREE.CylinderGeometry(.07,.09,.18,24),phy('#ffffff'));cap.position.y=1.12;g.add(cap);g.add(wrapLabel(.275,.32,.4,label('صابون سائل','#ffffff','#169a5e')));addTool('soap',g,[2.55,0,-.55],-.5)}
+ // color
+ {const g=new THREE.Group();g.add(M(new THREE.LatheGeometry([V2(0,0),V2(.17,0),V2(.19,.04),V2(.19,.45),V2(.1,.56),V2(.06,.6),V2(0,.6)],40),phy('#e3262f',{transparent:true,opacity:.9,roughness:.08})));
+  const cap=M(new THREE.ConeGeometry(.07,.32,24),phy('#222033'));cap.position.y=.76;g.add(cap);g.add(wrapLabel(.195,.2,.26,label('ملوّن أحمر','#ffffff','#e3262f')));addTool('color',g,[2.95,0,.65],-.3)}
+ // vinegar beaker
+ {const g=new THREE.Group();g.add(M(new THREE.LatheGeometry([V2(0,.0),V2(.42,0),V2(.44,.03),V2(.44,1.05),V2(.5,1.1),V2(.47,1.12),V2(.41,1.06),V2(.41,.03),V2(0,.03)],64),glass({opacity:.3}),false));
+  const lq=M(new THREE.CylinderGeometry(.4,.4,.8,48),phy('#f5e7b0',{transparent:true,opacity:.32,roughness:.02}),false);lq.position.y=.43;lq.name='lq';g.add(lq);
+  const dc=M(new THREE.PlaneGeometry(.5,.24),new THREE.MeshStandardMaterial({map:label('خل','#ffffff','#7a5a00',256,128),transparent:true}),false);dc.position.set(0,.6,.445);g.add(dc);
+  {const c=document.createElement('canvas');c.width=128;c.height=512;const x=c.getContext('2d');x.strokeStyle='#ffffff';x.fillStyle='#ffffff';x.font='700 26px Tahoma';x.textAlign='left';for(let i=0;i<=10;i++){const y=490-i*44;x.lineWidth=i%2?3:5;x.beginPath();x.moveTo(8,y);x.lineTo(i%2?40:60,y);x.stroke();if(!(i%2)&&i)x.fillText(i*25+'',66,y+9)}const t=new THREE.CanvasTexture(c);const gm=M(new THREE.CylinderGeometry(.442,.442,1,32,1,true,-.25-1.2,.5),new THREE.MeshBasicMaterial({map:t,transparent:true,depthWrite:false}),false);gm.position.y=.53;g.add(gm)}
+  const top=M(new THREE.CircleGeometry(.4,48),phy('#f5e7b0',{transparent:true,opacity:.45,roughness:.02}),false);top.rotation.x=-Math.PI/2;top.position.y=.83;top.name='lt';g.add(top);
+  addTool('vinegar',g,[1.2,0,1.65],-.2)}
+}
+
+/* particles */
+const PN=4200,pg=new THREE.IcosahedronGeometry(.055,1),pmat=new THREE.MeshPhysicalMaterial({roughness:.3,metalness:0,clearcoat:.6,clearcoatRoughness:.25,envMapIntensity:.5}),PI=new THREE.InstancedMesh(pg,pmat,PN);PI.castShadow=true;PI.instanceMatrix.setUsage(THREE.DynamicDrawUsage);S.add(PI);
+const P={x:new Float32Array(PN),y:new Float32Array(PN),z:new Float32Array(PN),vx:new Float32Array(PN),vy:new Float32Array(PN),vz:new Float32Array(PN),s:new Float32Array(PN),st:new Uint8Array(PN),on:new Uint8Array(PN),kind:new Uint8Array(PN),age:new Float32Array(PN)};
+const d=new THREE.Object3D(),tc=new THREE.Color();let pi=0;
+for(let i=0;i<PN;i++){d.scale.setScalar(0);d.updateMatrix();PI.setMatrixAt(i,d.matrix);PI.setColorAt(i,tc.set(0xffffff))}
+function emit(x,y,z,vx,vy,vz,s,col,kind){const i=pi;pi=(pi+1)%PN;P.x[i]=x;P.y[i]=y;P.z[i]=z;P.vx[i]=vx;P.vy[i]=vy;P.vz[i]=vz;P.s[i]=s;P.st[i]=0;P.on[i]=1;P.kind[i]=kind;P.age[i]=0;PI.setColorAt(i,tc.copy(col))}
+// kind 0 = drop into crater, 1 = foam
+let soda=0,soap=0,color=0,vin=0,erupt=0,foamCol=Lc('#f2ece4'),mixCol=poolCol.clone();
+function stepP(dt){for(let i=0;i<PN;i++){if(!P.on[i])continue;P.age[i]+=dt;let x=P.x[i],y=P.y[i],z=P.z[i];const r=Math.hypot(x,z);
+  if(P.kind[i]===0){P.vy[i]-=9*dt;x+=P.vx[i]*dt;y+=P.vy[i]*dt;z+=P.vz[i]*dt;if(y<poolY+.02||P.age[i]>3)P.on[i]=0}
+  else if(!P.st[i]){P.vy[i]-=5.5*dt;x+=P.vx[i]*dt;y+=P.vy[i]*dt;z+=P.vz[i]*dt;const rr=Math.hypot(x,z);if(rr<RIM&&y<poolY+.05&&P.vy[i]<0){P.on[i]=0}else if(rr>=RIM&&y<surfY(rr)+P.s[i]*.05){P.st[i]=1;y=surfY(rr)+P.s[i]*.05}}
+  else{const rr=Math.max(r,.001),sp=Math.max(0,.5-P.age[i]*.045)*(rr>1.3?.5:1);x+=x/rr*sp*dt;z+=z/rr*sp*dt;x=Math.max(-1.78,Math.min(1.78,x));z=Math.max(-1.28,Math.min(1.28,z));y=surfY(Math.hypot(x,z))+P.s[i]*.045}
+  P.x[i]=x;P.y[i]=y;P.z[i]=z;d.position.set(x,y,z);d.scale.setScalar(P.on[i]?P.s[i]:0);d.updateMatrix();PI.setMatrixAt(i,d.matrix)}
+ PI.instanceMatrix.needsUpdate=true;if(PI.instanceColor)PI.instanceColor.needsUpdate=true}
+
+/* tweens */
+const TW=[];const ease=t=>t<.5?2*t*t:1-(-2*t+2)**2/2;
+function tw(o,p,r,dur){return new Promise(res=>TW.push({o,fp:o.position.clone(),fr:o.rotation.clone(),p,r,dur,t:0,res}))}
+function stepT(dt){for(let i=TW.length-1;i>=0;i--){const w=TW[i];w.t+=dt;const k=ease(Math.min(1,w.t/w.dur));if(w.p)w.o.position.lerpVectors(w.fp,w.p,k);if(w.r){w.o.rotation.set(w.fr.x+(w.r.x-w.fr.x)*k,w.fr.y+(w.r.y-w.fr.y)*k,w.fr.z+(w.r.z-w.fr.z)*k)}if(w.t>=w.dur){TW.splice(i,1);w.res()}}}
+const wait=ms=>new Promise(r=>setTimeout(r,ms));const v3=(x,y,z)=>new THREE.Vector3(x,y,z),e3=(x,y,z)=>new THREE.Euler(x,y,z);
+async function home(g){await tw(g,g.userData.home.clone(),g.userData.hr.clone(),.7)}
+
+/* audio fizz */
+let AC=null;function fizz(sec,vol){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const n=AC.sampleRate*sec,b=AC.createBuffer(1,n,AC.sampleRate),a=b.getChannelData(0);for(let i=0;i<n;i++)a[i]=(Math.random()*2-1)*Math.pow(1-i/n,1.5)*(Math.random()<.3?1:.3);const s=AC.createBufferSource();s.buffer=b;const f=AC.createBiquadFilter();f.type='highpass';f.frequency.value=2500;const g=AC.createGain();g.gain.value=vol;s.connect(f);f.connect(g);g.connect(AC.destination);s.start()}catch(e){}}
+
+/* actions */
+const ACT={
+ async goggles(g){await tw(g,v3(C.position.x*.6,C.position.y*.6+.5,C.position.z*.6),e3(0,0,0),.9);g.visible=false;say('ممتاز! النظارة الواقية تحمي عينيك من الرذاذ.','ok')},
+ async soda(g){const pw=g.getObjectByName('pw');const j=tools.jar.position;await tw(g,v3(j.x+.1,1.2,j.z),e3(0,0,-.5),.6);await tw(g,v3(j.x+.05,.75,j.z),e3(0,0,-.8),.35);pw.visible=true;await tw(g,v3(j.x+.1,1.3,j.z),e3(0,0,0),.35);
+  await tw(g,v3(.15,2.35,0),e3(0,.2,0),.8);await tw(g,null,e3(0,.2,-1.6),.45);pw.visible=false;for(let k=0;k<40;k++)emit((Math.random()-.5)*.12,2.2,(Math.random()-.5)*.12,(Math.random()-.5)*.3,-.5,(Math.random()-.5)*.3,.5+Math.random()*.4,Lc('#ffffff'),0);
+  soda++;poolY=Math.min(1.4,poolY+.12);await wait(400);await home(g);say('أضفتِ بيكربونات الصوديوم (مسحوق أبيض). لاحظي: لم يحدث شيء بعد.','ok')},
+ async soap(g){await tw(g,v3(.55,2.65,0),e3(0,0,1.9),.9);for(let k=0;k<10;k++){emit(-.02+(Math.random()-.5)*.05,2.35,(Math.random()-.5)*.05,0,-.3,0,.7,Lc('#3fcf8e'),0);await wait(90)}soap++;poolY=Math.min(1.45,poolY+.05);await wait(300);await home(g);say('الصابون يحبس فقاعات الغاز فتصبح الرغوة أكثر.','ok')},
+ async color(g){await tw(g,v3(.42,2.55,0),e3(0,0,2.1),.9);for(let k=0;k<8;k++){emit((Math.random()-.5)*.04,2.3,(Math.random()-.5)*.04,0,-.2,0,.55,Lc('#e3262f'),0);await wait(120)}color++;mixCol.lerp(Lc('#d8232b'),.85);await wait(300);await home(g);say('أضفتِ اللون الأحمر ليشبه شكل اللابة.','ok')},
+ async vinegar(g){const lq=g.getObjectByName('lq');await tw(g,v3(.72,2.7,.05),e3(0,0,1.15),1);for(let k=0;k<70;k++){emit(.12+(Math.random()-.5)*.08,2.45,(Math.random()-.5)*.08,-.5,-.4,0,.5,Lc('#f2e3a8'),0);lq.scale.y=Math.max(.15,1-k/80);lq.position.y=.03+.4*lq.scale.y;g.getObjectByName('lt').position.y=.03+.8*lq.scale.y;await wait(22)}
+  vin++;await tw(g,null,e3(0,0,.3),.4);home(g);
+  if(!soda){say('سكبتِ الخل لكن لا يحدث تفاعل بدون بيكربونات الصوديوم!','bad');return}
+  erupt=3.2+soap*1.2;fizz(3.5,.25);say('بدأ التفاعل! ينتج غاز ثاني أكسيد الكربون ويدفع الرغوة إلى الخارج.','ok')}
+};
+use=async function(k){if(busy)return;if(step>=STEPS.length)return say('انتهت التجربة! اضغطي «أعيدي التجربة» لتجربتها مرة أخرى.');const want=STEPS[step][0];
+ if(k!==want)return say('ليس الآن. الخطوة الحالية: '+STEPS[step][1],'bad');
+ busy=true;O.enabled=false;try{await ACT[k](tools[k])}finally{busy=false;O.enabled=true}step++;ui();if(step>=STEPS.length){setTimeout(()=>{$('#sci').classList.remove('hide');quiz()},3500)}}
+
+/* drag */
+const rc=new THREE.Raycaster(),nd=new THREE.Vector2(),plane=new THREE.Plane(new THREE.Vector3(0,1,0),-2.2),hit=new THREE.Vector3();let drag=null,down=null;
+function ndc(e){const b=cv.getBoundingClientRect();nd.set((e.clientX-b.left)/b.width*2-1,-(e.clientY-b.top)/b.height*2+1);rc.setFromCamera(nd,C)}
+function toolAt(e){ndc(e);const h=rc.intersectObjects(pick,false);return h.length?h[0].object.userData.tool:null}
+cv.addEventListener('pointerdown',e=>{if(busy)return;const k=toolAt(e);down={x:e.clientX,y:e.clientY,k};if(k&&k!=='goggles'){O.enabled=false;drag={k,g:tools[k],moved:0}}});
+cv.addEventListener('pointermove',e=>{if(drag){const dd=Math.hypot(e.clientX-down.x,e.clientY-down.y);if(dd>8){drag.moved=1;ndc(e);if(rc.ray.intersectPlane(plane,hit)){drag.g.position.lerp(v3(Math.max(-4,Math.min(4,hit.x)),2.2,Math.max(-2,Math.min(2.4,hit.z))),.5)}}}
+ else if(!busy){cv.style.cursor=toolAt(e)?'grab':'default'}});
+window.addEventListener('pointerup',e=>{if(!down)return;const k=down.k,dd=Math.hypot(e.clientX-down.x,e.clientY-down.y);
+ if(drag&&drag.moved){const g=drag.g,r=Math.hypot(g.position.x,g.position.z);drag=null;O.enabled=true;if(r<1.3)use(k);else{home(g);say('قرّبي الأداة أكثر من فوهة البركان ثم اتركيها.')}}
+ else{drag=null;O.enabled=true;if(k&&dd<8)use(k)}down=null});
+
+/* quiz */
+function quiz(){const Q=[['ما الغاز الذي نتج من التفاعل؟',['ثاني أكسيد الكربون','الأكسجين','بخار الماء'],0,'تفاعل الخل مع البيكربونات يطلق غاز ثاني أكسيد الكربون.'],['ماذا تُسمى الصهارة عندما تخرج إلى سطح الأرض؟',['اللابة','الرماد','الصخور الرسوبية'],0,'الصهارة داخل الأرض، واللابة هي الصهارة على السطح.'],['ما فائدة الصابون في التجربة؟',['يحبس الغاز فتزيد الرغوة','يغيّر اللون','يبرّد البركان'],0,'الصابون يكوّن فقاعات تحبس الغاز.']];
+ $('#qz').innerHTML=Q.map((q,n)=>`<div class="q" data-n="${n}"><p>${q[0]}</p>${q[1].map((o,j)=>`<button data-j="${j}">${o}</button>`).join('')}<div class="fb"></div></div>`).join('');
+ $('#qz').querySelectorAll('.q').forEach(el=>{const q=Q[+el.dataset.n];el.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(el.dataset.ok)return;if(+b.dataset.j===q[2]){b.className='r';el.dataset.ok=1;el.querySelector('.fb').textContent='صحيح! '+q[3]}else{b.className='w';el.querySelector('.fb').textContent='حاولي مرة أخرى. '+q[3]}})})}
+
+/* reset */
+function reset(){if(busy)return;step=0;soda=soap=color=vin=0;erupt=0;poolY=1.06;mixCol.copy(poolCol);P.on.fill(0);Object.values(tools).forEach(g=>{g.position.copy(g.userData.home);g.rotation.copy(g.userData.hr);g.visible=true});const lq=tools.vinegar.getObjectByName('lq');lq.scale.y=1;lq.position.y=.43;tools.vinegar.getObjectByName('lt').position.y=.83;$('#sci').classList.add('hide');ui();say('جاهزة من جديد! اتبعي الخطوات بالترتيب.')}
+$('#again').onclick=reset;$('#view').onclick=()=>{C.position.copy(HOME);O.target.set(0,1.1,0)};
+
+/* size + loop */
+function size(){const w=$('#stage').clientWidth,h=Math.round(Math.max(340,Math.min(w*.68,640)));R.setSize(w,h,false);cv.style.height=h+'px';C.aspect=w/h;C.updateProjectionMatrix()}
+const ro=new ResizeObserver(size);ro.observe($('#stage'));size();
+let last=performance.now(),acc=0;
+function loop(t){const dt=Math.min((t-last)/1000,.05);last=t;stepT(dt);
+ if(erupt>0){erupt-=dt;acc+=dt*(260+soap*160);const fc=color?Lc('#a90f17'):Lc('#efe6da');while(acc>1){acc--;const a=Math.random()*6.28,sp=.25+Math.random()*.55+soap*.12;tc.copy(fc).offsetHSL(0,(Math.random()-.5)*.1,(Math.random()-.3)*.08);emit(Math.cos(a)*.12,poolY+.05,Math.sin(a)*.12,Math.cos(a)*sp,.9+Math.random()*1.1+soap*.25,Math.sin(a)*sp,.55+Math.random()*.7+soap*.2,tc,1)}poolY=Math.min(1.85,poolY+dt*.2)}
+ pool.position.y=poolY;pool.material.color.copy(soda&&vin&&color?Lc('#d8232b'):mixCol);
+ stepP(dt);atom.rotation.y+=dt*.6;atom.rotation.x+=dt*.25;O.update();R.render(S,C);requestAnimationFrame(loop)}
+const go=()=>{build();$('#load').remove();requestAnimationFrame(loop)};
+Promise.race([document.fonts?document.fonts.load('800 60px "Baloo Bhaijaan 2"'):Promise.resolve(),wait(1500)]).then(go,go);
+}
+}
+</script>
+</body>
+</html>
