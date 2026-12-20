@@ -6,7 +6,7 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{font-family:"Tajawal",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;
-  background:url(circuit-blue.svg) 0 0/240px 240px,radial-gradient(ellipse 70% 40% at 50% 30%,#fff,rgba(255,255,255,0) 70%),linear-gradient(180deg,#cfe0ff,#e9f1ff 45%,#bcd3fb);background-attachment:fixed}
+  min-height:100vh;background:url(circuit-blue.svg) 0 0/240px 240px,radial-gradient(ellipse 70% 700px at 50% 300px,#fff,rgba(255,255,255,0) 70%) 0 0/100% 100% no-repeat,linear-gradient(180deg,#cfe0ff,#e9f1ff 40%,#c7dafc) 0 0/100% 100% no-repeat}
 a{color:inherit;text-decoration:none}
 button,input,select,textarea{font:inherit}
 .wrap{max-width:1150px;margin:auto;padding:0 18px}
