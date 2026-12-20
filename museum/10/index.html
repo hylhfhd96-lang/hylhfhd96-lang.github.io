@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>متحف الكلمة الواحدة · النسخة ١٠</title>
+<meta name="claude:search" content="متحف تفاعلي لليوم العالمي للغة العربية: تختار الطالبة كلمة وتزور ست قاعات (الجذور، المعاني، الذاكرة، الجمال، المستقبل، الإبداع) وتجمع أختام جواز الزيارة. فيه ساحة لعب تفتح لعبة «معركة القواعد 3D» وبطاقة تفعيل بالبصمة تكتب فيها الطالبة اسمها وعهدها للغة. بتصميم ورقي بيج بنقاط، مع ملصق «أنا عربي» بصقر وشمس برتقالية وقلم وحرف الضاد.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Marhey:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f1e4cc,#1c2428);--bg2:light-dark(#e8d6b6,#25313a);--card:light-dark(#fbf5ea,#26333a);--ink:light-dark(#2c3d44,#f1e4cc);--mute:light-dark(#5f6f72,#b9c2bf);--br:light-dark(#34484f,#e9d9bb);--lt:light-dark(#c9b48a,#5a6b70);--ac:light-dark(#e2672d,#f08a52);--bl:#1f8fc2;--gr:#6f8f2f;--line:light-dark(#dcc9a6,#3a4a52);--dot:light-dark(#3448500f,#ffffff0a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-bg=sand]{--bg:light-dark(#e8d4ae,#1a2226);--bg2:light-dark(#ddc59a,#24302a)}
+:root[data-bg=cocoa]{--bg:light-dark(#f6f1e7,#171c1f);--bg2:light-dark(#ebe3d4,#222a2e)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(var(--dot) 1.1px,transparent 1.4px) 0 0/7px 7px,var(--bg);color:var(--ink);font:16px/1.75 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+.lg{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 40%;border-radius:14px;mix-blend-mode:multiply}
+:root[data-theme=dark] .lg{mix-blend-mode:normal}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .lg{mix-blend-mode:normal}}
+h1,h2,h3{font-family:"Marhey",IBM Plex Sans Arabic,sans-serif;line-height:1.15;margin:0}
+button{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.wrap{max-width:1180px;margin:auto;padding-inline:18px}
+.btn{background:var(--br);color:var(--card);border:0;border-radius:14px;padding:12px 22px;min-height:44px;font-weight:700}
+.ghost{background:transparent;color:var(--br);border:1.5px solid var(--lt)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:12px;padding-block:10px;flex-wrap:wrap}
+.logo{width:48px;height:62px;flex:none}
+.brand b{display:block;font-family:"Marhey";font-size:18px}.brand small{color:var(--mute);font-size:12px;letter-spacing:.1em}
+.tools{margin-inline-start:auto;display:flex;gap:8px;align-items:center}
+.sw{width:28px;height:28px;border-radius:50%;border:2px solid var(--card);box-shadow:0 0 0 1.5px var(--lt);padding:0}
+.sw[aria-pressed=true]{box-shadow:0 0 0 3px var(--ac)}
+@media(max-width:560px){.tools>span{display:none}.brand small{display:none}}
+.pass{border:1.5px solid var(--lt);background:var(--card);border-radius:12px;padding:8px 14px;min-height:44px;font-weight:700}
+</style>
+<header><div class="wrap">
+ <div class="logo"><img class="lg" src="../assets/logo2.jpg" alt="شعار القلم وحرف الضاد"></div>
+ <div class="brand"><b>متحف الكلمة الواحدة</b><small>ONE WORD MUSEUM</small></div>
+ <div class="tools">
+  <span style="font-size:13px;color:var(--mute)">الخلفية</span>
+  <button class="sw" data-bg="" style="background:#f4ead9" aria-pressed="true" aria-label="بيج"></button>
+  <button class="sw" data-bg="sand" style="background:#e2cfae" aria-pressed="false" aria-label="رملي"></button>
+  <button class="sw" data-bg="cocoa" style="background:#c9a27a" aria-pressed="false" aria-label="بني فاتح"></button>
+  <button class="pass" id="passBtn">جواز الزيارة <span id="pc">٠/٦</span></button>
+ </div>
+</div></header>
+
+<style>
+.hero{background:linear-gradient(180deg,var(--bg2),var(--bg));border-bottom:1px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:28px;align-items:center;padding-block:34px}
+.hero h1{font-size:clamp(36px,6vw,58px);color:var(--ink);font-weight:700}
+.hero .lgbig{width:150px;height:200px;margin-bottom:14px}
+.eyebrow{color:var(--ac);font-weight:700;margin-bottom:10px}
+.hero p{font-size:18px;color:var(--mute);max-width:34em}
+.hall-art{margin:0;border-radius:26px;overflow:hidden;position:relative;box-shadow:0 22px 50px -24px #2c3d44aa;aspect-ratio:4/4.4}
+.hall-art img{width:100%;height:100%;object-fit:cover;object-position:50% 78%;display:block}
+.hall-art figcaption{position:absolute;bottom:18px;inset-inline-start:18px;background:var(--ac);color:#fff8ec;border-radius:18px;padding:6px 20px 10px;text-align:center;box-shadow:0 10px 24px -10px #0008}
+.hall-art figcaption small{display:block;font-size:12px;opacity:.9}.hall-art figcaption b{font:700 38px/1.2 Amiri}
+.slot{color:var(--mute);font-size:13px;border:1.5px dashed var(--lt);border-radius:12px;padding:8px 12px;display:inline-block;margin-top:14px}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.hall-art{order:-1}}
+</style>
+<section class="hero"><div class="wrap">
+ <div>
+  <div class="lgbig"><img class="lg" src="../assets/logo2.jpg" alt="شعار القلم وحرف الضاد"></div>
+  <div class="eyebrow">١٨ ديسمبر · اليوم العالمي للغة العربية</div>
+  <h1>متحف الكلمة<br>الواحدة</h1>
+  <p>ست قاعات، وكلمة واحدة، ورحلة لاكتشاف المعنى، ثم ساحة لعب وبطاقة تفعيل تختمينها ببصمتك. تجربة لطالبات المرحلتين المتوسطة والثانوية.</p>
+  <button class="btn" id="startBtn">ابدئي الزيارة</button>
+  <div><span class="slot">مكان بيانات المدرسة والمعدّات · يُضاف لاحقًا</span></div>
+ </div>
+ <figure class="hall-art"><img src="../assets/poster.jpg" alt="ملصق: صقر أمام شمس برتقالية وسعف نخيل"><figcaption><small>كلمة المعرض</small><b id="heroWord">كَلِمَة</b></figcaption></figure>
+</div></section>
+
+<style>
+.picker{padding-block:34px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px}
+.words{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.word{font:700 24px "Amiri";border:1.5px solid var(--lt);background:var(--bg);border-radius:14px;padding:6px 22px;min-height:52px}
+.word[aria-pressed=true]{background:var(--br);color:var(--card);border-color:var(--br)}
+.note{color:var(--mute);font-size:14px;margin:12px 0 0}
+</style>
+<section class="picker wrap" id="pick">
+ <div class="panel">
+  <h2 style="font-size:26px">اختاري كلمة المعرض</h2>
+  <div class="words" id="words"></div>
+  <p class="note">لكل كلمة مادة جاهزة في القاعات الست، ويتغيّر المتحف كله حسب اختيارك.</p>
+ </div>
+</section>
+
+<style>
+.halls h2{font-size:32px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:16px}
+.hcard{text-align:start;background:var(--card);border:1px solid var(--line);border-radius:22px 22px 14px 14px;padding:18px;display:flex;gap:14px;align-items:center;min-height:96px}
+.hcard .ar{width:56px;height:66px;flex:none;border-radius:28px 28px 8px 8px;background:var(--bg2);display:grid;place-items:center;font:700 26px "Amiri";color:var(--br)}
+.hcard b{display:block;font-family:"Marhey";font-size:19px}.hcard small{color:var(--mute)}
+.hcard.done .ar{background:var(--ac);color:#fff8ec}
+.hcard.done small::after{content:" · تمّ الختم ✓";color:var(--ac);font-weight:700}
+.special{border-color:var(--ac);border-width:1.5px}
+</style>
+<section class="halls wrap" style="padding-bottom:40px">
+ <h2>قاعات المتحف</h2>
+ <p style="color:var(--mute);margin:6px 0 0">ادخلي كل قاعة وأجيبي عن تحدّيها لتنالي ختمها.</p>
+ <div class="grid" id="hallGrid"></div>
+</section>
+
+<style>
+dialog{border:0;padding:0;background:var(--card);color:var(--ink);border-radius:24px;width:min(760px,94vw);max-height:92vh;box-shadow:0 30px 80px -20px #000a}
+dialog::backdrop{background:#2a1a10aa}
+.dh{background:var(--bg2);padding:22px;display:flex;gap:14px;align-items:center}
+.dh .ar{width:64px;height:76px;border-radius:32px 32px 10px 10px;background:var(--br);color:var(--card);display:grid;place-items:center;font:700 30px "Amiri";flex:none}
+.dh h3{font-size:28px}.dh p{margin:4px 0 0;color:var(--mute)}
+.db{padding:22px;overflow:auto}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.fact{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--bg)}
+.fact small{color:var(--mute);display:block}.fact div{font:700 22px "Amiri";color:var(--br)}
+.fact p{margin:0;font-size:15px}
+.root{display:flex;gap:6px;margin-top:4px}.root span{width:40px;height:44px;border-radius:10px;background:var(--br);color:var(--card);display:grid;place-items:center;font:700 22px "Amiri"}
+.quote{font:700 22px/1.8 "Amiri";color:var(--br);border-inline-start:4px solid var(--lt);padding-inline-start:14px;margin:4px 0}
+.q{margin-top:18px;border-top:1px dashed var(--line);padding-top:16px}
+.q h4{margin:0 0 4px;color:var(--ac)}
+.opts{display:grid;gap:8px;margin-top:10px}
+.opt{text-align:start;border:1.5px solid var(--line);background:var(--bg);border-radius:12px;padding:10px 14px;min-height:44px}
+.opt.ok{border-color:#6f8f2f;background:color-mix(in srgb,#6f8f2f 15%,var(--bg))}.opt.no{border-color:#b5523b;background:color-mix(in srgb,#b5523b 14%,var(--bg))}
+.msg{font-weight:700;margin-top:8px;min-height:1.6em}
+textarea{width:100%;font:16px IBM Plex Sans Arabic;border:1.5px solid var(--line);border-radius:12px;padding:12px;background:var(--bg);color:var(--ink);min-height:110px}
+.df{display:flex;gap:8px;justify-content:space-between;padding:14px 22px;border-top:1px solid var(--line);flex-wrap:wrap}
+</style>
+<dialog id="hallDlg"><div class="dh"><div class="ar" id="dAr"></div><div><h3 id="dT"></h3><p id="dS"></p></div></div><div class="db" id="dB"></div><div class="df"><button class="btn ghost" id="dClose">البهو الرئيسي</button><button class="btn" id="dNext">القاعة التالية</button></div></dialog>
+
+<dialog id="passDlg"><div class="dh"><div class="ar">ج</div><div><h3>جواز الزيارة</h3><p id="passW"></p></div></div><div class="db"><div class="grid" id="stamps" style="grid-template-columns:repeat(auto-fill,minmax(120px,1fr))"></div></div><div class="df"><button class="btn ghost" id="pClose">إغلاق</button></div></dialog>
+
+<style>
+.game{background:var(--bg2);border-block:1px solid var(--line);padding-block:40px}
+.game h2{font-size:32px}
+.gwrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:center}
+.play{display:inline-flex;align-items:center;text-decoration:none;background:var(--ac);color:#fff8ec}
+.gcard{display:block;padding:0;border:0;width:100%;cursor:pointer;border-radius:22px;overflow:hidden;box-shadow:0 20px 40px -20px #2c3d44}.gcard svg{display:block;width:100%;height:auto}
+@media(max-width:700px){.gwrap{grid-template-columns:1fr}}
+.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:520px;margin-top:16px}
+.tile{font:700 22px "Amiri";background:var(--card);border:1.5px solid var(--line);border-radius:16px;min-height:72px}
+.tile.sel{background:var(--br);color:var(--card);border-color:var(--br)}
+.tile.bad{animation:shake .35s}.tile.got{background:#6f8f2f;color:#fff;border-color:#6f8f2f}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.gbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.score{font:700 20px "Marhey";color:var(--br)}
+</style>
+<section class="game" id="gameSec"><div class="wrap gwrap">
+ <div>
+  <h2>ساحة اللعب: معركة القواعد 3D</h2>
+  <p style="color:var(--mute);margin:6px 0 14px">لعبة تصويب ثلاثية الأبعاد: صوّبي على الإجابة النحوية الصحيحة في قلعة عربية، واهزمي حرّاس الخطأ وسيّد اللحن في خمس مراحل، للمرحلتين المتوسطة والثانوية.</p>
+  <button class="btn play" data-play>ادخلي المعركة</button>
+ </div>
+ <button class="gcard" data-play aria-label="افتحي لعبة معركة القواعد 3D"><svg viewBox="0 0 400 260" aria-hidden="true"><rect width="400" height="260" fill="#2c3d44"/><circle cx="200" cy="120" r="86" fill="#e2672d"/><path d="M20 260V160h24v-14h16v14h24v-30h16v30h192v-30h16v30h24v-14h16v14h24v100Z" fill="#1c2a30"/><g fill="none" stroke="#f1e4cc" stroke-width="4" stroke-linecap="round"><circle cx="200" cy="120" r="32"/><path d="M200 72v24M200 144v24M152 120h24M224 120h24"/></g><text x="200" y="236" text-anchor="middle" font-family="IBM Plex Sans Arabic" font-weight="700" font-size="26" fill="#f1e4cc">معركة القواعد 3D</text></svg></button>
+</div></section>
+<div id="gameBox" hidden><iframe id="gameFr" title="معركة القواعد 3D" allow="fullscreen; autoplay"></iframe></div>
+<style>#gameBox{position:fixed;inset:0;z-index:50;background:#1c2a30}#gameBox iframe{width:100%;height:100%;border:0;display:block}</style>
+
+<style>
+.act{padding-block:44px}
+.act h2{font-size:34px}
+.actg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:18px;align-items:start}
+label{font-weight:700;display:block;margin:12px 0 6px}
+input[type=text]{width:100%;font:16px IBM Plex Sans Arabic;min-height:48px;border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--bg);color:var(--ink)}
+.pl{display:grid;gap:8px}
+.pl button{text-align:start;border:1.5px solid var(--line);background:var(--bg);border-radius:12px;padding:10px 14px;min-height:44px}
+.pl button[aria-pressed=true]{border-color:var(--br);background:color-mix(in srgb,var(--br) 14%,var(--bg));font-weight:700}
+.fp{margin:20px auto 6px;width:170px;height:170px;border-radius:50%;border:0;background:var(--bg2);position:relative;display:grid;place-items:center;touch-action:none;user-select:none;-webkit-user-select:none}
+.fp svg{width:104px;height:118px}.fp:not(.on) #print{animation:pulse 2.2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.55}}.fp.on #print{stroke:var(--ac)}
+.fp .ring{position:absolute;inset:-6px;width:182px;height:182px;transform:rotate(-90deg)}
+.fp .scan{position:absolute;inset-inline:22px;height:3px;background:var(--ac);border-radius:3px;top:20%;opacity:0;box-shadow:0 0 12px var(--ac)}
+.fp.on .scan{opacity:1;animation:sc 1s ease-in-out infinite alternate}
+@keyframes sc{to{top:78%}}
+.fpl{text-align:center;color:var(--mute);font-weight:700}
+.cardBox{position:relative}
+.vcard{aspect-ratio:1.6;border-radius:22px;background:#2c3d44;color:#f1e4cc;display:grid;grid-template-columns:minmax(0,1fr) 34%;overflow:hidden;box-shadow:0 24px 50px -24px #2c3d44}
+.vc{padding:20px;display:flex;flex-direction:column;background:radial-gradient(circle at 100% 0,#e2672d33,transparent 50%)}
+.vpen{width:100%;height:100%;object-fit:cover;object-position:46% 50%;display:block}
+.vcard .t{font-size:12px;opacity:.85;display:grid;gap:2px}
+.vcard .n{font:700 clamp(26px,5vw,40px)/1.3 Amiri;margin-top:auto;color:#f6a06a}
+.vcard .p{font-size:15px;margin-top:2px}
+.vcard .b{display:flex;justify-content:space-between;align-items:flex-end;gap:8px;margin-top:10px;font-size:12px;opacity:.95}
+.vcard .seal{width:62px;height:62px;flex:none;border:2px solid #f08a52;color:#f6a06a;border-radius:50%;display:grid;place-items:center;transform:rotate(-12deg);font:700 12px "IBM Plex Sans Arabic";text-align:center;line-height:1.25}
+@media(max-width:420px){.vcard{aspect-ratio:auto}}
+.vcard.locked{filter:grayscale(.6);opacity:.55}
+#shot{display:none;width:100%;border-radius:18px;margin-top:12px}
+@media(max-width:760px){.actg{grid-template-columns:1fr}}
+</style>
+<section class="act wrap" id="actSec">
+ <h2>بطاقة التفعيل بالبصمة</h2>
+ <p style="color:var(--mute);margin:6px 0 0">اكتبي اسمك، واختاري عهدك للغتك، ثم ضعي إصبعك على البصمة لتفعيل بطاقتك.</p>
+ <div class="actg">
+  <div class="panel">
+   <label for="nm">اسمك</label>
+   <input type="text" id="nm" placeholder="اكتبي اسمك الثلاثي" maxlength="40" autocomplete="off">
+   <label>عهدي للغتي</label>
+   <div class="pl" id="pledges"></div>
+   <button class="fp" id="fp" aria-label="ضعي إصبعك على البصمة">
+    <svg class="ring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="47" fill="none" stroke="var(--line)" stroke-width="4"/><circle id="arc" cx="50" cy="50" r="47" fill="none" stroke="var(--ac)" stroke-width="4" stroke-linecap="round" stroke-dasharray="295.3" stroke-dashoffset="295.3"/></svg>
+    <svg id="print" viewBox="0 0 64 72" fill="none" stroke="var(--br)" stroke-width="1.6" stroke-linecap="round"></svg>
+    <span class="scan"></span>
+   </button>
+   <div class="fpl" id="fpl">ضعي إصبعك على البصمة وأبقيه حتى يكتمل الإطار</div>
+  </div>
+  <div class="cardBox">
+   <div class="vcard locked" id="vcard"><div class="vc">
+    <div class="t"><span>اليوم العالمي للغة العربية · ١٨ ديسمبر</span><span>متحف الكلمة الواحدة</span></div>
+    <div class="n" id="cN">اسمك هنا</div>
+    <div class="p" id="cP">عهدك للغتك</div>
+    <div class="b"><span id="cD">كلمتي: كَلِمَة · الأختام ٠/٦</span><span class="seal" id="cS">بانتظار<br>البصمة</span></div>
+   </div><img class="vpen" id="pen" src="../assets/pen.jpg" alt="قلم وحرف الضاد"></div>
+   <img id="shot" alt="صورة بطاقة التفعيل">
+   <p class="note" id="shotNote" style="display:none">اضغطي مطوّلًا على الصورة لحفظها في جهازك، أو التقطي لقطة شاشة.</p>
+   <button class="btn ghost" id="again" style="display:none;margin-top:10px">بطاقة جديدة</button>
+  </div>
+ </div>
+</section>
+
+<footer style="border-top:1px solid var(--line);padding-block:20px;text-align:center;color:var(--mute);font-size:14px">متحف الكلمة الواحدة · اليوم العالمي للغة العربية · النسخة رقم ١٠</footer>
+
+<script>
+{
+const D={
+"كَلِمَة":{root:"كلم",pat:"فَعِلَة",pl:"كَلِمَات، كَلِم",fam:"كَلَّمَ · تَكَلَّمَ · كَلَام · مُكَالَمَة",
+ mean:[["في النحو","اللفظة المفردة الدالة على معنى، وهي اسم أو فعل أو حرف."],["في الاستعمال","الخطبة أو الحديث القصير: ألقت المديرة كلمة الافتتاح."],["في المجاز","الوعد والعهد: هذه كلمتي، أي وعدي."]],
+ mem:"«والكلمة الطيبة صدقة» حديث نبوي في الصحيحين، يجعل اللفظ الحسن عملًا يُثاب عليه.",
+ beauty:["أَلَمْ تَرَ كَيْفَ ضَرَبَ اللَّهُ مَثَلًا كَلِمَةً طَيِّبَةً كَشَجَرَةٍ طَيِّبَةٍ","سورة إبراهيم: ٢٤"],
+ fut:[["الكلمة المفتاحية","بها تفهم محركات البحث ما تريدين."],["كلمة المرور","مفتاح حسابك الرقمي."]],
+ q:[["أيُّ لفظ يشارك «كلمة» في الجذر؟",["مُكالمة","مَكتبة","مَقالة"],0],["«ألقت المديرة كلمة» معنى كلمة هنا:",["لفظة مفردة","خطبة قصيرة","وعد"],1],["أكملي الحديث: «والكلمة الطيبة …»",["نور","صدقة","حكمة"],1],["شبّهت الآية الكلمة الطيبة بـ:",["الشجرة الطيبة","النجم المضيء","الماء العذب"],0],["«الكلمة المفتاحية» تُستعمل في:",["البحث في الإنترنت","فتح الأبواب","الطبخ"],0]],
+ game:{yes:["كَلام","تَكلّم","مُكالمة","كَلِم"],no:["كَمال","مَلِك","كِلاب","كَيْل","لَمَح"]}},
+"نُور":{root:"نور",pat:"فُعْل",pl:"أَنْوَار",fam:"أَنَارَ · اسْتَنَارَ · مُنِير · تَنْوِير · مَنَارَة",
+ mean:[["الحقيقة","الضوء الذي يُبصَر به."],["المجاز","الهداية والمعرفة: العلم نور."],["الاستعمال","المنارة: مكان النور، ومنه منارة المسجد."]],
+ mem:"ارتبط النور في الثقافة العربية بالعلم والهداية، فسُمّيت المآذن منارات، وقيل: العلم نور.",
+ beauty:["اللَّهُ نُورُ السَّمَاوَاتِ وَالْأَرْضِ","سورة النور: ٣٥"],
+ fut:[["الألياف الضوئية","تنقل الإنترنت بسرعة الضوء."],["الطاقة الشمسية","تحوّل النور إلى كهرباء نظيفة."]],
+ q:[["أيُّ لفظ يشارك «نور» في الجذر؟",["نَوْم","مَنارة","نَهْر"],1],["«العلم نور» النور هنا بمعنى:",["الضوء","الهداية والمعرفة","النار"],1],["سُمّيت المئذنة منارة لأنها:",["مكان النور","مكان الماء","مكان النوم"],0],["«الله نور السماوات والأرض» من سورة:",["النور","البقرة","الكهف"],0],["تقنية تنقل البيانات بالضوء:",["الألياف الضوئية","الأسلاك النحاسية","البريد الورقي"],0]],
+ game:{yes:["أنار","مُنير","تنوير","منارة"],no:["نار","نَوْم","نهر","وَرَق","رُون"]}},
+"عِلْم":{root:"علم",pat:"فِعْل",pl:"عُلُوم",fam:"عَلَّمَ · تَعَلَّمَ · مُعَلِّم · عَالِم · مَعْلُومَة",
+ mean:[["الأصل","إدراك الشيء على حقيقته، وهو ضد الجهل."],["الاصطلاح","مجال معرفي منظّم: علم الفلك، علم النحو."],["الجذر نفسه","العَلَم: الراية، والعلامة التي يُهتدى بها."]],
+ mem:"كان «بيت الحكمة» في بغداد مركزًا للترجمة والعلم، ومنه انتقلت معارف كثيرة إلى العالم.",
+ beauty:["وَقُل رَّبِّ زِدْنِي عِلْمًا","سورة طه: ١١٤"],
+ fut:[["علم البيانات","يستخرج المعرفة من الأرقام."],["الذكاء الاصطناعي","علم يجعل الآلة تتعلّم."]],
+ q:[["أيُّ لفظ يشارك «علم» في الجذر؟",["عَمَل","مَعلومة","عَالَة"],1],["كلمة «العَلَم» (الراية) من جذر:",["علم","علن","عمل"],0],["«بيت الحكمة» كان في:",["بغداد","القاهرة","دمشق"],0],["«وقل ربّ زدني …»",["رزقًا","علمًا","صبرًا"],1],["علم يجعل الآلة تتعلّم:",["الذكاء الاصطناعي","علم الأحياء","علم العروض"],0]],
+ game:{yes:["مُعلّم","تعلّم","عالِم","معلومة"],no:["عَمَل","عَلَن","حِلْم","مَعْمَل","عِلَّة"]}},
+"وَطَن":{root:"وطن",pat:"فَعَل",pl:"أَوْطَان",fam:"اسْتَوْطَنَ · مَوْطِن · مُوَاطِن · وَطَنِيَّة · تَوْطِين",
+ mean:[["الأصل","المكان الذي يقيم فيه الإنسان وينتمي إليه."],["الاستعمال","المَوطن: الموضع، يقال: هذا موطن الشاهد في البيت."],["المجاز","وطّن نفسه على الأمر: هيّأها له."]],
+ mem:"يحتفي السعوديون باليوم الوطني في ٢٣ سبتمبر، وبيوم التأسيس في ٢٢ فبراير.",
+ beauty:["وطني لو شُغلتُ بالخلدِ عنه ··· نازعتني إليه في الخلدِ نفسي","أحمد شوقي"],
+ fut:[["توطين التقنية","صناعتها داخل الوطن بأيدي أبنائه."],["المواطنة الرقمية","السلوك المسؤول على الإنترنت."]],
+ q:[["أيُّ لفظ يشارك «وطن» في الجذر؟",["مُواطِن","وَطْء","طَيّ"],0],["«وطّنت نفسي على الصبر» أي:",["هيّأتها","غادرتها","أتعبتها"],0],["اليوم الوطني السعودي في:",["٢٣ سبتمبر","٢٢ فبراير","١٨ ديسمبر"],0],["قائل «وطني لو شُغلت بالخلد عنه»:",["أحمد شوقي","المتنبي","حافظ إبراهيم"],0],["«توطين التقنية» يعني:",["صناعتها محليًا","استيرادها","تركها"],0]],
+ game:{yes:["مُواطِن","مَوْطِن","وطنية","استوطن"],no:["وَطْء","طين","بَطْن","وَتَر","طَحْن"]}},
+"سَلَام":{root:"سلم",pat:"فَعَال",pl:"لا يُجمع غالبًا",fam:"سَلَّمَ · سَالِم · سَلَامَة · تَسْلِيم · مُسَالِم",
+ mean:[["التحية","السلام عليكم: تحية المسلمين."],["الأمن","السلام: الطمأنينة وانتهاء الحرب."],["الاسم","السلام من أسماء الله الحسنى."]],
+ mem:"في الحديث الصحيح: «أفشوا السلام بينكم» رواه مسلم، فالتحية مفتاح المودة.",
+ beauty:["سَلَامٌ هِيَ حَتَّىٰ مَطْلَعِ الْفَجْرِ","سورة القدر: ٥"],
+ fut:[["الأمن السيبراني","سلامة البيانات من الاختراق."],["السلامة المرورية","تقنيات تحمي الأرواح على الطرق."]],
+ q:[["أيُّ لفظ يشارك «سلام» في الجذر؟",["سُلَّم","سَلامة","سِلْك"],1],["«السلام» من أسماء:",["الله الحسنى","الشهور","البحار"],0],["«أفشوا السلام بينكم» حديث رواه:",["مسلم","مالك في الموطأ فقط","لا أصل له"],0],["«سلام هي حتى مطلع الفجر» عن:",["ليلة القدر","يوم الجمعة","ليلة العيد"],0],["حماية البيانات من الاختراق:",["الأمن السيبراني","التسويق","التصميم"],0]],
+ game:{yes:["سلامة","تسليم","سالِم","مُسالِم"],no:["سِلْك","سَمْك","لَمْس","سَهْل","سُلُوك"]}},
+"لُغَة":{root:"لغو",pat:"فُعَة",pl:"لُغَات، لُغًى",fam:"لَغَا · لُغَوِيّ · لُغَوِيَّات · لَغْو",
+ mean:[["تعريف ابن جنّي","أصوات يعبّر بها كل قوم عن أغراضهم."],["الاستعمال","لغة الجسد، لغة البرمجة: كل نظام للتعبير."],["الجذر","اللغو: الكلام الذي لا فائدة فيه."]],
+ mem:"في ١٨ ديسمبر ١٩٧٣ اعتُمدت العربية لغة رسمية في الأمم المتحدة، ولذلك صار يومها العالمي.",
+ beauty:["إِنَّا أَنزَلْنَاهُ قُرْآنًا عَرَبِيًّا لَّعَلَّكُمْ تَعْقِلُونَ","سورة يوسف: ٢"],
+ fut:[["معالجة اللغات الطبيعية","تجعل الحاسوب يفهم العربية."],["لغات البرمجة","لغات نخاطب بها الآلة."]],
+ q:[["جذر كلمة «لغة»:",["لغو","لغي","لغة"],0],["عرّف اللغة بأنها «أصوات يعبّر بها كل قوم عن أغراضهم»:",["ابن جنّي","سيبويه","الجاحظ"],0],["سبب اختيار ١٨ ديسمبر يومًا للعربية:",["اعتمادها في الأمم المتحدة","ميلاد الخليل","تأسيس مجمع اللغة"],0],["«إنا أنزلناه قرآنًا عربيًا لعلكم …»",["تعقلون","تشكرون","تفلحون"],0],["تقنية تجعل الحاسوب يفهم اللغة:",["معالجة اللغات الطبيعية","الطباعة","التصوير"],0]],
+ game:{yes:["لُغويّ","لغويات","لَغْو","لَغا"],no:["غُلّ","لَغْز","بلاغة","غَيْم","لُغْم"]}}
+};
+const H=[["جـ","قاعة الجذور","الأصل اللغوي والاشتقاق"],["مـ","قاعة المعاني","الدلالات والسياقات"],["ذ","قاعة الذاكرة","الثقافة والموروث"],["ض","قاعة الجمال","القرآن والأدب والبلاغة"],["فـ","قاعة المستقبل","العلوم والتقنية والحياة"],["إ","قاعة الإبداع","الابتكار والإنتاج الأصيل"]];
+const PL=["أعتزّ بلغتي وأتحدّث بها بفخر","أكتب بالعربية الفصيحة دون أخطاء","أقرأ كل شهر كتابًا عربيًا","أنشر جمال العربية في كل مكان","أستعمل العربية في عالمي الرقمي"];
+const AN="٠١٢٣٤٥٦٧٨٩",an=n=>String(n).replace(/\d/g,d=>AN[d]);
+const $=i=>document.getElementById(i);
+let S={w:"كَلِمَة",st:{},cr:{},bg:"",pl:0,name:"",done:false};
+let cur=0,gs={};
+
+function stamps(){return Object.keys(S.st[S.w]||{}).length}
+function renderWords(){$("words").innerHTML=Object.keys(D).map(w=>`<button class="word" aria-pressed="${w===S.w}" data-w="${w}">${w}</button>`).join('');$("heroWord").textContent=S.w}
+function renderHalls(){const s=S.st[S.w]||{};$("hallGrid").innerHTML=H.map((h,i)=>`<button class="hcard${s[i]?' done':''}" data-h="${i}"><span class="ar">${h[0]}</span><span><b>${h[1]}</b><small>${h[2]}</small></span></button>`).join('')+`<button class="hcard special" data-go="gameSec"><span class="ar">ل</span><span><b>ساحة اللعب</b><small>معركة القواعد 3D</small></span></button><button class="hcard special" data-go="actSec"><span class="ar">ب</span><span><b>بطاقة التفعيل</b><small>بالبصمة</small></span></button>`;$("pc").textContent=an(stamps())+"/٦";if(!S.done)$("cD").textContent=`كلمتي: ${S.w} · الأختام ${an(stamps())}/٦`}
+function esc(t){return String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function quiz(q){return `<div class="q"><h4>تحدٍّ سريع · اكسبي ختم القاعة</h4><p style="margin:0">${q[0]}</p><div class="opts">${q[1].map((o,i)=>`<button class="opt" data-o="${i}" data-c="${q[2]}">${["أ","ب","ج"][i]}) ${o}</button>`).join('')}</div><div class="msg" id="qm"></div></div>`}
+function openHall(i){cur=i;const w=D[S.w],h=H[i];$("dAr").textContent=h[0];$("dT").textContent=h[1];$("dS").textContent=`${S.w} · ${h[2]}`;let b="";
+ if(i==0)b=`<div class="facts"><div class="fact"><small>الجذر المعجمي</small><div class="root">${[...w.root].map(c=>`<span>${c}</span>`).join('')}</div></div><div class="fact"><small>الوزن الصرفي</small><div>${w.pat}</div></div><div class="fact"><small>الجمع</small><div>${w.pl}</div></div><div class="fact"><small>عائلة الكلمة</small><div style="font-size:19px">${w.fam}</div></div></div>`;
+ if(i==1)b=`<div class="facts">${w.mean.map(m=>`<div class="fact"><small>${m[0]}</small><p>${m[1]}</p></div>`).join('')}</div>`;
+ if(i==2)b=`<div class="fact"><small>من الذاكرة الثقافية</small><p style="font-size:17px">${w.mem}</p></div>`;
+ if(i==3)b=`<p class="quote">${w.beauty[0]}</p><p style="color:var(--mute);margin:0">${w.beauty[1]}</p>`;
+ if(i==4)b=`<div class="facts">${w.fut.map(m=>`<div class="fact"><small>${m[0]}</small><p>${m[1]}</p></div>`).join('')}</div>`;
+ if(i==5)b=`<div class="fact"><small>مهمة الإبداع</small><p style="font-size:17px">اكتبي شعارًا أو بيتًا أو جملة مبتكرة تستعملين فيها كلمة «${S.w}» أو إحدى كلمات عائلتها.</p></div><div class="q"><h4>إنتاجك الأصيل</h4><textarea id="crt" placeholder="اكتبي هنا…">${esc((S.cr[S.w])||"")}</textarea><button class="btn" id="crBtn" style="margin-top:8px">اختمي القاعة</button><div class="msg" id="qm"></div></div>`;
+ else b+=quiz(w.q[i]);
+ $("dB").innerHTML=b;$("dNext").textContent=i<5?"القاعة التالية":"إلى ساحة اللعب";$("hallDlg").showModal();$("dB").scrollTop=0}
+function stamp(){(S.st[S.w]??={})[cur]=1;renderHalls()}
+$("dB").addEventListener("click",e=>{const o=e.target.closest(".opt");if(o){const ok=o.dataset.o===o.dataset.c;o.classList.add(ok?"ok":"no");if(ok){$("qm").textContent="أحسنتِ! نلتِ ختم القاعة ✓";$("qm").style.color="#6f8f2f";stamp();$("dB").querySelectorAll(".opt").forEach(x=>x.disabled=true)}else{$("qm").textContent="حاولي مرة أخرى";$("qm").style.color="#b5523b"}}
+ if(e.target.id==="crBtn"){const t=$("crt").value.trim();if(t.split(/\s+/).length<3){$("qm").textContent="اكتبي ثلاث كلمات على الأقل";$("qm").style.color="#b5523b"}else{S.cr[S.w]=t;stamp();$("qm").textContent="إبداع جميل! نلتِ ختم القاعة ✓";$("qm").style.color="#6f8f2f"}}});
+$("dClose").onclick=()=>$("hallDlg").close();
+$("dNext").onclick=()=>{if(cur<5)openHall(cur+1);else{$("hallDlg").close();$("gameSec").scrollIntoView({behavior:"smooth"})}};
+$("hallGrid").onclick=e=>{const c=e.target.closest(".hcard");if(!c)return;if(c.dataset.go)$(c.dataset.go).scrollIntoView({behavior:"smooth"});else openHall(+c.dataset.h)};
+$("words").onclick=e=>{const b=e.target.closest(".word");if(!b)return;S.w=b.dataset.w;renderWords();renderHalls();newGame()};
+$("startBtn").onclick=()=>$("pick").scrollIntoView({behavior:"smooth"});
+$("passBtn").onclick=()=>{const s=S.st[S.w]||{};$("passW").textContent=`كلمة الزيارة: ${S.w} · ${an(stamps())} من ٦ أختام`;$("stamps").innerHTML=H.map((h,i)=>`<div class="fact" style="text-align:center;${s[i]?'':'opacity:.45'}"><div class="root" style="justify-content:center"><span style="${s[i]?'':'background:var(--lt)'}">${h[0]}</span></div><small>${h[1]}</small><small style="color:var(--ac);font-weight:700">${s[i]?"مختوم ✓":"لم يُختم"}</small></div>`).join('');$("passDlg").showModal()};
+$("pClose").onclick=()=>$("passDlg").close();
+document.querySelectorAll(".sw").forEach(b=>b.onclick=()=>{S.bg=b.dataset.bg;applyBg()});
+function applyBg(){if(S.bg)document.documentElement.dataset.bg=S.bg;else delete document.documentElement.dataset.bg;document.querySelectorAll(".sw").forEach(x=>x.setAttribute("aria-pressed",x.dataset.bg===S.bg))}
+
+/* game */
+function newGame(){if(!$("board"))return;const g=D[S.w].game,all=[...g.yes.map(t=>[t,1]),...g.no.map(t=>[t,0])].sort(()=>Math.random()-.5);gs={t:all,got:0,miss:0};drawGame()}
+function drawGame(){$("board").innerHTML=gs.t.map((x,i)=>`<button class="tile${x[2]?' got':''}" data-i="${i}">${x[0]}</button>`).join('');$("gScore").textContent=gs.got===4?`رائع! التقطتِ الكلمات الأربع بـ ${an(gs.miss)} خطأ`:`الجذر: ${[...D[S.w].root].join(" - ")} · التقطتِ ${an(gs.got)} من ٤`}
+if($("board"))$("board").onclick=e=>{const b=e.target.closest(".tile");if(!b||gs.got===4)return;const x=gs.t[b.dataset.i];if(x[2])return;if(x[1]){x[2]=1;gs.got++;drawGame()}else{gs.miss++;b.classList.remove("bad");void b.offsetWidth;b.classList.add("bad")}};
+if($("gNew"))$("gNew").onclick=newGame;
+
+/* activation */
+function renderPl(){$("pledges").innerHTML=PL.map((p,i)=>`<button aria-pressed="${i===S.pl}" data-p="${i}">${p}</button>`).join('');if(!S.done)$("cP").textContent=PL[S.pl]}
+$("pledges").onclick=e=>{const b=e.target.closest("button");if(!b||S.done)return;S.pl=+b.dataset.p;renderPl()};
+$("nm").addEventListener("input",()=>{S.name=$("nm").value;if(!S.done)$("cN").textContent=S.name.trim()||"اسمك هنا"});
+$("print").innerHTML=[...Array(10)].map((_,i)=>{const r=2.5+i*2.9,ry=r*1.25,y=34,e=58-i*1.6,gap=i%3==1?" stroke-dasharray=\"14 3\"":"";return `<path d="M${32-r} ${e}V${y}A${r} ${ry} 0 0 1 ${32+r} ${y}V${e-4-i%2*6}"${gap}/>`}).join('')+'<path d="M8 16Q32 -4 56 16" opacity=".7"/><path d="M4 26Q10 10 20 6" opacity=".5"/>';
+const fp=$("fp"),arc=$("arc"),L=295.3;let t0=0,raf=0;
+function prog(){const p=Math.min((performance.now()-t0)/1600,1);arc.style.strokeDashoffset=L*(1-p);if(p<1)raf=requestAnimationFrame(prog);else activate()}
+function down(e){e.preventDefault();if(S.done)return;if(!$("nm").value.trim()){$("fpl").textContent="اكتبي اسمك أولًا";$("nm").focus();return}fp.classList.add("on");$("fpl").textContent="جارٍ قراءة بصمة إصبعك… لا ترفعيه";t0=performance.now();raf=requestAnimationFrame(prog)}
+function up(){if(S.done)return;cancelAnimationFrame(raf);fp.classList.remove("on");if(t0){arc.style.strokeDashoffset=L;$("fpl").textContent="رفعتِ إصبعك مبكرًا، ضعيه مرة أخرى حتى يكتمل الإطار"}t0=0}
+fp.addEventListener("pointerdown",down);["pointerup","pointerleave","pointercancel"].forEach(x=>fp.addEventListener(x,up));
+fp.addEventListener("keydown",e=>{if((e.key===" "||e.key==="Enter")&&!e.repeat)down(e)});fp.addEventListener("keyup",up);
+function stampCard(){const d=new Date();$("cN").textContent=S.name.trim();$("cP").textContent=PL[S.pl];$("cD").textContent=`كلمتي: ${S.w} · الأختام ${an(stamps())}/٦ · ${d.toLocaleDateString("ar-SA-u-ca-gregory-nu-arab")}`;$("cS").innerHTML="مُفعَّلة<br>بالبصمة";$("vcard").classList.remove("locked");$("fpl").textContent="تم التفعيل ✓";arc.style.strokeDashoffset=0;$("again").style.display="inline-block";$("nm").disabled=true}
+function activate(){fp.classList.remove("on");t0=0;S.done=true;stampCard();drawShot();try{navigator.vibrate?.(80)}catch(e){}}
+async function drawShot(){await document.fonts.ready;const pen=$("pen");if(!pen.complete)await new Promise(r=>pen.onload=r);
+ const c=document.createElement("canvas"),W=1100,Hh=680,P=380;c.width=W;c.height=Hh;const x=c.getContext("2d");
+ x.beginPath();x.roundRect(0,0,W,Hh,44);x.clip();x.fillStyle="#2c3d44";x.fillRect(0,0,W,Hh);
+ const g=x.createRadialGradient(W,0,0,W,0,520);g.addColorStop(0,"#e2672d55");g.addColorStop(1,"#e2672d00");x.fillStyle=g;x.fillRect(0,0,W,Hh);
+ const sw=pen.naturalHeight*P/Hh;x.drawImage(pen,pen.naturalWidth*.52-sw/2,0,sw,pen.naturalHeight,0,0,P,Hh);
+ x.direction="rtl";x.textAlign="right";x.fillStyle="#f1e4cc";x.font="500 24px 'IBM Plex Sans Arabic'";x.fillText("اليوم العالمي للغة العربية · ١٨ ديسمبر",W-60,80);x.fillText("متحف الكلمة الواحدة",W-60,116);
+ x.fillStyle="#f6a06a";x.font="700 78px Amiri";x.fillText(S.name.trim(),W-60,390);
+ x.fillStyle="#f1e4cc";x.font="500 30px 'IBM Plex Sans Arabic'";x.fillText("عهدي: "+PL[S.pl],W-60,455);
+ x.font="400 23px 'IBM Plex Sans Arabic'";x.fillText($("cD").textContent,W-60,610);
+ x.save();x.translate(P+105,575);x.rotate(-.2);x.strokeStyle="#f08a52";x.lineWidth=4;x.beginPath();x.arc(0,0,72,0,7);x.stroke();x.fillStyle="#f6a06a";x.textAlign="center";x.font="700 24px 'IBM Plex Sans Arabic'";x.fillText("مُفعَّلة",0,-4);x.fillText("بالبصمة",0,28);x.restore();
+ $("shot").src=c.toDataURL("image/png");$("vcard").style.display="none";$("shot").style.display="block";$("shotNote").style.display="block"}
+$("again").onclick=()=>{$("vcard").style.display="";S.done=false;S.name="";$("nm").value="";$("nm").disabled=false;$("vcard").classList.add("locked");$("cN").textContent="اسمك هنا";$("cS").innerHTML="بانتظار<br>البصمة";arc.style.strokeDashoffset=L;$("fpl").textContent="ضعي إصبعك على البصمة وأبقيه حتى يكتمل الإطار";$("shot").style.display="none";$("shotNote").style.display="none";$("again").style.display="none";renderPl();renderHalls()};
+
+document.querySelectorAll("[data-play]").forEach(b=>b.onclick=()=>{const f=$("gameFr");if(!f.src)f.src="../game.html";$("gameBox").hidden=false;document.body.style.overflow="hidden";setTimeout(()=>{try{f.focus()}catch(e){}},300)});
+addEventListener("message",e=>{if(e.data&&e.data.type==="close-game"){$("gameBox").hidden=true;document.body.style.overflow=""}});
+function start(d){if(d&&d.w&&D[d.w])S=Object.assign(S,d);$("nm").value=S.name||"";if(S.name)$("cN").textContent=S.name;applyBg();renderWords();renderHalls();renderPl();newGame();if(S.done){stampCard();drawShot()}}
+window.claude?.hot?.snapshot?.(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
