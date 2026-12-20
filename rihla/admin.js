@@ -134,54 +134,112 @@ app.addEventListener("click", async e => {
   }
   render();
 });
-function report(){
+async function report(){
   const w = window.open("", "_blank");
   if (!w) return toast("اسمحي بفتح النوافذ المنبثقة لطباعة التقرير");
+  w.document.write('<p style="font-family:sans-serif;text-align:center;margin-top:40px">جاري تجهيز التقرير…</p>');
   const base = location.href.split("#")[0].replace(/index\.html.*$/,"").replace(/\?.*$/,"");
+  let qr = ""; try { qr = await (await fetch(base + "qr.svg")).text(); } catch(_) {}
+  const n = x => ar(x);
   const c = k => rows.filter(r => r.status === k).length;
-  const imgs = rows.filter(r => r.kind === "image").length;
-  const students = {};
-  rows.forEach(r => { const k = r.student_name.trim(); (students[k] ||= {n:0, grade:r.grade, subj:new Set(), ok:0}); students[k].n++; students[k].subj.add(sName(r.subject)); if (r.status==="approved") students[k].ok++; });
-  const today = new Date().toLocaleDateString("ar-SA", {weekday:"long", day:"numeric", month:"long", year:"numeric"});
-  const subjRows = SUBJ.map(s => { const L = rows.filter(r => r.subject === s.id);
-    return `<tr><td><span class="dot" style="background:${s.color}"></span>${s.name}</td><td>${ar(L.length)}</td><td>${ar(L.filter(r=>r.kind==="image").length)}</td><td>${ar(L.filter(r=>r.kind==="video").length)}</td><td>${ar(L.filter(r=>r.status==="approved").length)}</td><td>${ar(L.filter(r=>r.status==="pending").length)}</td></tr>`; }).join("");
-  const stuRows = Object.entries(students).sort((x,y)=>y[1].n-x[1].n).map(([n,v],i) => `<tr><td>${ar(i+1)}</td><td>${esc(n)}</td><td>${esc(v.grade||"—")}</td><td>${ar(v.n)}</td><td>${ar(v.ok)}</td><td>${[...v.subj].join("، ")}</td></tr>`).join("");
-  const items = rows.map(r => `<div class="it"><div class="th">${r.kind==="video" ? `<div class="vid">فيديو</div>` : `<img src="${pubUrl(r.file_path)}" alt="">`}</div>
-    <div><b>${esc(r.title)}</b> <span class="st ${r.status}">${ST[r.status]}</span><div class="m">${esc(r.student_name)}${r.grade?" · الصف "+esc(r.grade):""} · ${sName(r.subject)} · ${r.kind==="video"?"فيديو":"صورة"} · ${fmt(r.created_at)}</div>
-    ${r.description?`<div class="d">${esc(r.description)}</div>`:""}<div class="m">موافقة ولي الأمر/المعلمة: ${r.guardian_consent?"✓ مؤكدة":"—"}</div></div></div>`).join("");
-  w.document.write(`<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>تقرير منصة رحلة الإبداع الرقمي</title>
+  const imgs = rows.filter(r => r.kind === "image").length, vids = rows.length - imgs;
+  const studentsN = new Set(rows.map(r => r.student_name.trim())).size;
+  const hij = o => { try { return new Intl.DateTimeFormat("ar-SA-u-ca-islamic-umalqura", o).format(new Date()); } catch(_) { return ""; } };
+  const year = hij({year:"numeric"}).replace(/[^\u0660-\u0669\d]/g,"");
+  const today = hij({day:"numeric", month:"long", year:"numeric"});
+  const stamp = new Date().toLocaleString("ar-SA",{dateStyle:"short",timeStyle:"short"});
+  const dates = rows.map(r => new Date(r.created_at)).sort((x,y)=>x-y);
+  const fmtH = d => { try { return new Intl.DateTimeFormat("ar-SA-u-ca-islamic-umalqura",{day:"numeric",month:"long",year:"numeric"}).format(d); } catch(_) { return d.toLocaleDateString("ar-SA"); } };
+  const period = dates.length ? (fmtH(dates[0]) === fmtH(dates[dates.length-1]) ? fmtH(dates[0]) : `من ${fmtH(dates[0])} إلى ${fmtH(dates[dates.length-1])}`) : today;
+  const max = Math.max(1, ...SUBJ.map(s => rows.filter(r => r.subject === s.id).length));
+  const bars = SUBJ.map(s => { const k = rows.filter(r => r.subject === s.id).length;
+    return `<div class="bar"><span>${s.name}</span><i><em style="width:${k/max*100}%"></em></i><b>${n(k)}</b></div>`; }).join("");
+  const grades = {}; rows.forEach(r => { const g = r.grade || "غير محدد"; grades[g] = (grades[g]||0) + 1; });
+  const gmax = Math.max(1, ...Object.values(grades));
+  const gbars = Object.entries(grades).map(([g,k]) => `<div class="bar"><span>${g === "غير محدد" ? g : "الصف " + g}</span><i><em style="width:${k/gmax*100}%"></em></i><b>${n(k)}</b></div>`).join("");
+  const ok = rows.filter(r => r.status === "approved");
+  const pool = ok.length ? ok : rows;
+  const samples = pool.filter(r => r.description).slice(0,6).map(r => `<div class="q"><b>${esc(r.title)}</b><small>${esc(r.student_name)} · ${sName(r.subject)}</small><p>${esc(r.description)}</p></div>`).join("");
+  const proofs = pool.filter(r => r.kind === "image").slice(0,6).map(r => `<figure><img src="${pubUrl(r.file_path)}" alt=""><figcaption>${esc(r.title)} — ${esc(r.student_name)}</figcaption></figure>`).join("");
+  const head = sub => `<div class="hd"><div class="qr">${qr}</div><div class="tt"><small>المدرسة الابتدائية السابعة</small><h1>تقرير تفعيل منصة «رحلة الإبداع الرقمي»</h1><small>${sub}</small></div><img src="${base}logo.png?v=10" alt="شعار وزارة التعليم"></div>`;
+  const sec = t => `<div class="sh"><span>${t}</span></div>`;
+  w.document.open();
+  w.document.write(`<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>تقرير تفعيل منصة رحلة الإبداع الرقمي</title>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@500;700;800;900&display=swap" rel="stylesheet">
 <style>
-@page{size:A4;margin:14mm}
-*{box-sizing:border-box}body{font-family:Tajawal,sans-serif;color:#0b1f4d;margin:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.top{display:flex;justify-content:space-between;align-items:center;border:2px solid #dbe8ff;border-radius:24px;padding:10px 20px;margin-bottom:14px}
-.top img{height:52px}.top b{font-size:18px;display:block}.top small{color:#4a5b85;font-weight:700}
-.ban{text-align:center;background:#0b2a7a;border:4px solid #f3c14b;border-radius:30px;padding:14px;color:#fff;margin-bottom:14px}
-.ban h1{margin:0;font-size:30px;color:#ffd66b}.ban p{margin:4px 0 0;font-weight:700}
-.k{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:16px}
-.k div{border:2px solid #dbe8ff;border-radius:16px;padding:8px;text-align:center}.k b{display:block;font-size:24px;color:#1d4ed8}.k span{font-size:12px;font-weight:700;color:#4a5b85}
-h2{font-size:18px;margin:18px 0 8px;padding-right:10px;border-right:5px solid #f3c14b}
-table{width:100%;border-collapse:collapse;font-size:13px}th{background:#1d4ed8;color:#fff;padding:7px}td{padding:6px 7px;border-bottom:1px solid #dbe8ff;text-align:center}
-td:first-child,th:first-child{text-align:right}
-.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-left:6px}
-.it{display:grid;grid-template-columns:110px 1fr;gap:12px;border:1.5px solid #dbe8ff;border-radius:14px;padding:8px;margin-bottom:8px;page-break-inside:avoid}
-.th{width:110px;height:82px;border-radius:10px;overflow:hidden;background:#e8f0ff}.th img{width:100%;height:100%;object-fit:cover}
-.vid{height:100%;display:grid;place-items:center;font-weight:800;color:#1d4ed8}
-.m{font-size:12px;color:#4a5b85;font-weight:600}.d{font-size:13px;margin:2px 0}
-.st{font-size:11px;font-weight:800;padding:1px 8px;border-radius:99px}.st.pending{background:#fff4dc;color:#b45309}.st.approved{background:#dcfce7;color:#15803d}.st.rejected{background:#fee2e2;color:#b91c1c}
-.foot{display:flex;justify-content:space-around;margin-top:24px;font-weight:800;page-break-inside:avoid}.foot div{text-align:center}.foot small{display:block;color:#4a5b85;font-weight:700}
-.sign{margin-top:26px;border-top:1.5px dashed #94a3b8;width:160px}
-.noprint{position:fixed;top:10px;left:10px}@media print{.noprint{display:none}}
+@page{size:A4;margin:12mm 12mm 16mm}
+*{box-sizing:border-box}body{font-family:Tajawal,sans-serif;color:#0b1f4d;margin:0;font-size:13px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{max-width:186mm;margin:auto}
+.p2{page-break-before:always}
+.hd{display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #0b2a7a;padding-bottom:8px;margin-bottom:12px}
+.hd .qr{width:62px;height:62px}.hd .qr svg{width:100%;height:100%}
+.hd img{height:56px}
+.tt{text-align:center}.tt h1{margin:2px 0;font-size:21px;font-weight:900;color:#0b2a7a}.tt small{color:#4a5b85;font-weight:700}
+.sh{text-align:right;margin:14px 0 0}.sh span{display:inline-block;background:#0b2a7a;color:#fff;font-weight:800;padding:4px 16px;border-radius:10px 10px 0 0;font-size:13px}
+.bx{border:1.5px solid #0b2a7a;border-radius:10px 0 10px 10px;border-top-width:3px;padding:10px 14px}
+table.info{width:100%;border-collapse:collapse}
+table.info td{border:1px solid #cfd8ea;padding:7px 9px;vertical-align:top}
+table.info td.l{background:#f6edd3;font-weight:800;width:17%;color:#5a3d06}
+ul{margin:0;padding-right:18px;line-height:2}
+.k{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px}
+.k div{background:#f6edd3;border:1px solid #e9d7a4;border-radius:10px;text-align:center;padding:8px}.k b{display:block;font-size:22px;color:#0b2a7a}.k span{font-size:11.5px;font-weight:700;color:#5a3d06}
+.bar{display:grid;grid-template-columns:125px 1fr 34px;gap:10px;align-items:center;margin:5px 0;font-weight:700}
+.bar i{height:10px;border-radius:99px;background:#efe6cf;overflow:hidden;display:block}.bar em{display:block;height:100%;background:#0b2a7a;border-radius:99px}
+.bar b{text-align:left}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.cols h4{margin:0 0 4px;font-size:13px;color:#5a3d06}
+.note{color:#64748b;font-size:11px;margin-top:6px}
+.qs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.q{border:1px solid #cfd8ea;border-top:3px solid #c99a2e;border-radius:8px;padding:8px;page-break-inside:avoid}.q b{display:block}.q small{color:#64748b;font-weight:700}.q p{margin:4px 0 0;line-height:1.7}
+.ph{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+figure{margin:0;page-break-inside:avoid}figure img{width:100%;height:120px;object-fit:cover;border-radius:8px;border:1px solid #cfd8ea}figcaption{font-size:11px;text-align:center;color:#4a5b85;font-weight:700}
+.sig{display:flex;justify-content:space-around;margin-top:26px;text-align:center;font-weight:800;page-break-inside:avoid}.sig small{display:block;color:#4a5b85}.sig .ln{margin-top:28px;border-top:1.5px dashed #94a3b8;width:170px}
+.ft{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:space-between;font-size:10px;color:#64748b;border-top:1px solid #cfd8ea;padding-top:3px}
+.noprint{position:fixed;top:10px;left:10px;font:800 15px Tajawal;padding:8px 18px;border-radius:10px;border:0;background:#0b2a7a;color:#fff;cursor:pointer;z-index:9}
+@media screen{body{background:#e9eef7}.page{background:#fff;padding:14mm;margin:16px auto;box-shadow:0 6px 24px rgba(0,0,0,.12);max-width:210mm}.ft{position:static;max-width:186mm;margin:0 auto 20px}}
+@media print{.noprint{display:none}}
 </style></head><body>
-<button class="noprint" onclick="print()" style="font:800 15px Tajawal;padding:8px 18px;border-radius:10px;border:0;background:#1d4ed8;color:#fff;cursor:pointer">طباعة / حفظ PDF</button>
-<div class="top"><div><b>المدرسة الابتدائية السابعة</b><small>منصة رحلة الإبداع الرقمي</small></div><div style="text-align:center"><small>تاريخ التقرير</small><b>${today}</b></div><img src="${base}logo.png?v=10" alt="شعار وزارة التعليم"></div>
-<div class="ban"><h1>تقرير منصة رحلة الإبداع الرقمي</h1><p>حصر شامل لمشاركات الطالبات في جميع المواد</p></div>
-<div class="k"><div><b>${ar(rows.length)}</b><span>كل المشاركات</span></div><div><b>${ar(Object.keys(students).length)}</b><span>طالبة مشاركة</span></div><div><b>${ar(imgs)}</b><span>صورة</span></div><div><b>${ar(rows.length-imgs)}</b><span>فيديو</span></div><div><b>${ar(c("approved"))}</b><span>منشورة</span></div><div><b>${ar(c("pending"))}</b><span>بانتظار المراجعة</span></div></div>
-<h2>المشاركات حسب المادة</h2><table><tr><th>المادة</th><th>الكل</th><th>صور</th><th>فيديو</th><th>منشورة</th><th>بانتظار</th></tr>${subjRows}</table>
-<h2>الطالبات المشاركات</h2>${stuRows ? `<table><tr><th>#</th><th>اسم الطالبة</th><th>الصف</th><th>المشاركات</th><th>المنشورة</th><th>المواد</th></tr>${stuRows}</table>` : "<p>لا توجد مشاركات بعد.</p>"}
-<h2>تفاصيل المشاركات</h2>${items || "<p>لا توجد مشاركات بعد.</p>"}
-<div class="foot"><div><small>المعلمة</small>نوره الدعجاني<div class="sign"></div></div><div><small>مديرة المدرسة</small>هند الروقي<div class="sign"></div></div></div>
-<script>window.onload=()=>setTimeout(()=>print(),700)<\/script></body></html>`);
+<button class="noprint" onclick="print()">طباعة / حفظ PDF</button>
+<div class="page">
+${head("العام الدراسي " + year + "هـ")}
+${sec("بيانات المبادرة")}<div class="bx"><table class="info">
+<tr><td class="l">اسم المبادرة</td><td>رحلة الإبداع الرقمي — معرض أعمال الطالبات الرقمي</td><td class="l">المدرسة</td><td>المدرسة الابتدائية السابعة</td></tr>
+<tr><td class="l">المعلمة المنفذة</td><td>أ. نوره الدعجاني</td><td class="l">مديرة المدرسة</td><td>أ. هند الروقي</td></tr>
+<tr><td class="l">فترة التنفيذ</td><td>${period}</td><td class="l">مكان التنفيذ</td><td>المدرسة والمنصة الإلكترونية</td></tr>
+<tr><td class="l">الفئة المستهدفة</td><td>طالبات المرحلة الابتدائية</td><td class="l">عدد المشاركات</td><td>${n(rows.length)} مشاركة من ${n(studentsN)} طالبة</td></tr>
+</table></div>
+${sec("الأهداف")}<div class="bx"><ul>
+<li>تنمية مهارات الإبداع الرقمي لدى الطالبات وتوظيف التقنية في التعلم.</li>
+<li>إبراز أعمال الطالبات في جميع المواد الدراسية ومشاركتها مع زميلاتهن.</li>
+<li>تعزيز ثقة الطالبة بنفسها وتحفيزها على الإنتاج والابتكار.</li>
+<li>إشراك الأسرة في دعم إبداع بناتها عبر موافقة ولي الأمر على النشر.</li>
+<li>توفير بيئة رقمية آمنة تحفظ خصوصية الطالبات تحت إشراف المدرسة.</li>
+</ul></div>
+${sec("وصف المبادرة وآلية التنفيذ")}<div class="bx">
+<p style="margin:0 0 6px;line-height:1.9">أُطلقت منصة «رحلة الإبداع الرقمي» الإلكترونية لتكون معرضًا رقميًا لأعمال الطالبات في سبع مواد دراسية. ترفع الطالبة صورة أو فيديو لعملها مع عنوان ووصف مختصر، بعد تأكيد موافقة ولي الأمر، ولا تُنشر أي مشاركة إلا بعد مراجعة المعلمة واعتمادها.</p>
+<ul><li>نشر الباركود والملصق التعريفي في المدرسة وقنوات التواصل مع أولياء الأمور.</li><li>تخصيص وقت في الحصص لتوجيه الطالبات إلى المشاركة من الأجهزة.</li><li>مراجعة المشاركات يوميًا عبر لوحة المعلمة ونشر المناسب منها.</li></ul></div>
+${sec("النتائج بالأرقام")}<div class="bx">
+<div class="k"><div><b>${n(rows.length)}</b><span>إجمالي المشاركات</span></div><div><b>${n(c("approved"))}</b><span>منشورة في المعرض</span></div><div><b>${n(imgs)}</b><span>صورة</span></div><div><b>${n(vids)}</b><span>فيديو</span></div></div>
+<div class="cols"><div><h4>المشاركات حسب المادة</h4>${bars}</div><div><h4>المشاركات حسب الصف</h4>${gbars || "<p>—</p>"}<h4 style="margin-top:10px">حالة المشاركات</h4>
+<div class="bar"><span>منشورة</span><i><em style="width:${rows.length?c("approved")/rows.length*100:0}%"></em></i><b>${n(c("approved"))}</b></div>
+<div class="bar"><span>بانتظار المراجعة</span><i><em style="width:${rows.length?c("pending")/rows.length*100:0}%"></em></i><b>${n(c("pending"))}</b></div>
+<div class="bar"><span>غير منشورة</span><i><em style="width:${rows.length?c("rejected")/rows.length*100:0}%"></em></i><b>${n(c("rejected"))}</b></div></div></div>
+<div class="note">الأرقام محدّثة حتى: ${stamp}</div></div>
+</div>
+<div class="page p2">
+${head("الشواهد والتوصيات")}
+${sec("نماذج من مشاركات الطالبات")}<div class="bx">${samples ? `<div class="qs">${samples}</div>` : "<p>لا توجد نماذج بعد.</p>"}</div>
+${sec("الشواهد")}<div class="bx">${proofs ? `<div class="ph">${proofs}</div>` : "<p>لا توجد صور منشورة بعد.</p>"}</div>
+${sec("التوصيات")}<div class="bx"><ul>
+<li>الاستمرار في تفعيل المنصة طوال العام الدراسي وتخصيص مسابقة شهرية لأفضل عمل رقمي.</li>
+<li>تشجيع المواد ذات المشاركة الأقل على تكليف الطالبات بمهام رقمية قابلة للنشر.</li>
+<li>تكريم الطالبات الأكثر مشاركة وإبداعًا في الإذاعة المدرسية.</li>
+<li>مشاركة رابط المعرض مع أولياء الأمور لتعزيز التواصل بين المدرسة والأسرة.</li>
+</ul></div>
+<div class="sig"><div><small>المعلمة المنفذة</small>نوره الدعجاني<div class="ln"></div></div><div><small>مديرة المدرسة</small>هند الروقي<div class="ln"></div></div></div>
+</div>
+<div class="ft"><span>منصة رحلة الإبداع الرقمي: ${base}</span><span>تاريخ التقرير: ${today}</span></div>
+<script>window.onload=()=>setTimeout(()=>print(),900)<\/script></body></html>`);
   w.document.close();
 }
 function csv(){
