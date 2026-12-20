@@ -95,7 +95,7 @@ select:focus,input:focus,textarea:focus{outline:none;border-color:var(--p2)}
 .field{margin-bottom:14px}
 .field label{display:block;font-weight:800;margin-bottom:6px;font-size:15px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.drop{border:2.5px dashed #cdbdf5;border-radius:18px;padding:22px;text-align:center;cursor:pointer;background:var(--pl);margin-bottom:14px}
+.drop{display:block;border:2.5px dashed #cdbdf5;border-radius:18px;padding:22px;text-align:center;cursor:pointer;background:var(--pl);margin-bottom:14px}
 .drop b{color:var(--p)}
 .drop small{display:block;color:var(--mut)}
 .drop img,.drop video{max-width:100%;max-height:220px;border-radius:12px;margin-top:10px}

@@ -6,7 +6,7 @@
 <title>رحلة الإبداع الرقمي - المدرسة الابتدائية السابعة</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
 <header class="top">
@@ -81,7 +81,7 @@
 <div class="toast" id="toast"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="config.js"></script>
+<script src="config.js?v=9"></script>
 <script>
 const C = window.RIHLA_CONFIG, SUBJ = window.RIHLA_SUBJECTS;
 const sb = supabase.createClient(C.url, C.key);
@@ -291,7 +291,7 @@ window.reloadGallery = loadWorks;
 window.addEventListener("hashchange", route);
 loadWorks().then(() => { if (!location.hash.startsWith("#/admin")) route(); });
 </script>
-<script src="admin.js"></script>
+<script src="admin.js?v=9"></script>
 <script>route();</script>
 </body>
 </html>
