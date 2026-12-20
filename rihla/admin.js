@@ -65,7 +65,7 @@ function render(){
   app.innerHTML = `
   <div class="subhead" style="margin-bottom:0">
     <div><div style="color:var(--mut);font-weight:700">لوحة المعلمة</div><h1>متابعة المشاركات</h1></div>
-    <div class="actions"><button class="btn ghost sm" id="csvBtn">تصدير Excel</button><button class="btn ghost sm" id="outBtn">تسجيل الخروج</button></div>
+    <div class="actions"><button class="btn pri sm" id="repBtn">تقرير / طباعة</button><button class="btn ghost sm" id="csvBtn">تصدير Excel</button><button class="btn ghost sm" id="outBtn">تسجيل الخروج</button></div>
   </div>
   <div class="kpis">
     <div class="kpi"><b>${ar(rows.length)}</b><span>كل المشاركات</span></div>
@@ -88,6 +88,7 @@ function render(){
   $("#rl").onclick = async () => { await load(); render(); toast("تم التحديث"); };
   $("#outBtn").onclick = async () => { await sb.auth.signOut(); mode = "in"; loginView(); };
   $("#csvBtn").onclick = csv;
+  $("#repBtn").onclick = report;
 }
 function item(r){
   const url = pubUrl(r.file_path);
@@ -133,6 +134,56 @@ app.addEventListener("click", async e => {
   }
   render();
 });
+function report(){
+  const w = window.open("", "_blank");
+  if (!w) return toast("اسمحي بفتح النوافذ المنبثقة لطباعة التقرير");
+  const base = location.href.split("#")[0].replace(/index\.html.*$/,"").replace(/\?.*$/,"");
+  const c = k => rows.filter(r => r.status === k).length;
+  const imgs = rows.filter(r => r.kind === "image").length;
+  const students = {};
+  rows.forEach(r => { const k = r.student_name.trim(); (students[k] ||= {n:0, grade:r.grade, subj:new Set(), ok:0}); students[k].n++; students[k].subj.add(sName(r.subject)); if (r.status==="approved") students[k].ok++; });
+  const today = new Date().toLocaleDateString("ar-SA", {weekday:"long", day:"numeric", month:"long", year:"numeric"});
+  const subjRows = SUBJ.map(s => { const L = rows.filter(r => r.subject === s.id);
+    return `<tr><td><span class="dot" style="background:${s.color}"></span>${s.name}</td><td>${ar(L.length)}</td><td>${ar(L.filter(r=>r.kind==="image").length)}</td><td>${ar(L.filter(r=>r.kind==="video").length)}</td><td>${ar(L.filter(r=>r.status==="approved").length)}</td><td>${ar(L.filter(r=>r.status==="pending").length)}</td></tr>`; }).join("");
+  const stuRows = Object.entries(students).sort((x,y)=>y[1].n-x[1].n).map(([n,v],i) => `<tr><td>${ar(i+1)}</td><td>${esc(n)}</td><td>${esc(v.grade||"—")}</td><td>${ar(v.n)}</td><td>${ar(v.ok)}</td><td>${[...v.subj].join("، ")}</td></tr>`).join("");
+  const items = rows.map(r => `<div class="it"><div class="th">${r.kind==="video" ? `<div class="vid">فيديو</div>` : `<img src="${pubUrl(r.file_path)}" alt="">`}</div>
+    <div><b>${esc(r.title)}</b> <span class="st ${r.status}">${ST[r.status]}</span><div class="m">${esc(r.student_name)}${r.grade?" · الصف "+esc(r.grade):""} · ${sName(r.subject)} · ${r.kind==="video"?"فيديو":"صورة"} · ${fmt(r.created_at)}</div>
+    ${r.description?`<div class="d">${esc(r.description)}</div>`:""}<div class="m">موافقة ولي الأمر/المعلمة: ${r.guardian_consent?"✓ مؤكدة":"—"}</div></div></div>`).join("");
+  w.document.write(`<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>تقرير منصة رحلة الإبداع الرقمي</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+@page{size:A4;margin:14mm}
+*{box-sizing:border-box}body{font-family:Tajawal,sans-serif;color:#0b1f4d;margin:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.top{display:flex;justify-content:space-between;align-items:center;border:2px solid #dbe8ff;border-radius:24px;padding:10px 20px;margin-bottom:14px}
+.top img{height:52px}.top b{font-size:18px;display:block}.top small{color:#4a5b85;font-weight:700}
+.ban{text-align:center;background:#0b2a7a;border:4px solid #f3c14b;border-radius:30px;padding:14px;color:#fff;margin-bottom:14px}
+.ban h1{margin:0;font-size:30px;color:#ffd66b}.ban p{margin:4px 0 0;font-weight:700}
+.k{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:16px}
+.k div{border:2px solid #dbe8ff;border-radius:16px;padding:8px;text-align:center}.k b{display:block;font-size:24px;color:#1d4ed8}.k span{font-size:12px;font-weight:700;color:#4a5b85}
+h2{font-size:18px;margin:18px 0 8px;padding-right:10px;border-right:5px solid #f3c14b}
+table{width:100%;border-collapse:collapse;font-size:13px}th{background:#1d4ed8;color:#fff;padding:7px}td{padding:6px 7px;border-bottom:1px solid #dbe8ff;text-align:center}
+td:first-child,th:first-child{text-align:right}
+.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-left:6px}
+.it{display:grid;grid-template-columns:110px 1fr;gap:12px;border:1.5px solid #dbe8ff;border-radius:14px;padding:8px;margin-bottom:8px;page-break-inside:avoid}
+.th{width:110px;height:82px;border-radius:10px;overflow:hidden;background:#e8f0ff}.th img{width:100%;height:100%;object-fit:cover}
+.vid{height:100%;display:grid;place-items:center;font-weight:800;color:#1d4ed8}
+.m{font-size:12px;color:#4a5b85;font-weight:600}.d{font-size:13px;margin:2px 0}
+.st{font-size:11px;font-weight:800;padding:1px 8px;border-radius:99px}.st.pending{background:#fff4dc;color:#b45309}.st.approved{background:#dcfce7;color:#15803d}.st.rejected{background:#fee2e2;color:#b91c1c}
+.foot{display:flex;justify-content:space-around;margin-top:24px;font-weight:800;page-break-inside:avoid}.foot div{text-align:center}.foot small{display:block;color:#4a5b85;font-weight:700}
+.sign{margin-top:26px;border-top:1.5px dashed #94a3b8;width:160px}
+.noprint{position:fixed;top:10px;left:10px}@media print{.noprint{display:none}}
+</style></head><body>
+<button class="noprint" onclick="print()" style="font:800 15px Tajawal;padding:8px 18px;border-radius:10px;border:0;background:#1d4ed8;color:#fff;cursor:pointer">طباعة / حفظ PDF</button>
+<div class="top"><div><b>المدرسة الابتدائية السابعة</b><small>منصة رحلة الإبداع الرقمي</small></div><div style="text-align:center"><small>تاريخ التقرير</small><b>${today}</b></div><img src="${base}logo.png?v=10" alt="شعار وزارة التعليم"></div>
+<div class="ban"><h1>تقرير منصة رحلة الإبداع الرقمي</h1><p>حصر شامل لمشاركات الطالبات في جميع المواد</p></div>
+<div class="k"><div><b>${ar(rows.length)}</b><span>كل المشاركات</span></div><div><b>${ar(Object.keys(students).length)}</b><span>طالبة مشاركة</span></div><div><b>${ar(imgs)}</b><span>صورة</span></div><div><b>${ar(rows.length-imgs)}</b><span>فيديو</span></div><div><b>${ar(c("approved"))}</b><span>منشورة</span></div><div><b>${ar(c("pending"))}</b><span>بانتظار المراجعة</span></div></div>
+<h2>المشاركات حسب المادة</h2><table><tr><th>المادة</th><th>الكل</th><th>صور</th><th>فيديو</th><th>منشورة</th><th>بانتظار</th></tr>${subjRows}</table>
+<h2>الطالبات المشاركات</h2>${stuRows ? `<table><tr><th>#</th><th>اسم الطالبة</th><th>الصف</th><th>المشاركات</th><th>المنشورة</th><th>المواد</th></tr>${stuRows}</table>` : "<p>لا توجد مشاركات بعد.</p>"}
+<h2>تفاصيل المشاركات</h2>${items || "<p>لا توجد مشاركات بعد.</p>"}
+<div class="foot"><div><small>المعلمة</small>نوره الدعجاني<div class="sign"></div></div><div><small>مديرة المدرسة</small>هند الروقي<div class="sign"></div></div></div>
+<script>window.onload=()=>setTimeout(()=>print(),700)<\/script></body></html>`);
+  w.document.close();
+}
 function csv(){
   const head = ["التاريخ","اسم الطالبة","الصف","المادة","النوع","العنوان","الوصف","موافقة ولي الأمر","الحالة","رابط الملف"];
   const q = v => `"${String(v ?? "").replace(/"/g,'""')}"`;
