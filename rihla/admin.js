@@ -96,7 +96,7 @@ function item(r){
     <div class="th" data-view>${th}</div>
     <div>
       <h4>${esc(r.title)} <span class="st ${r.status}">${ST[r.status]}</span></h4>
-      <div class="meta">👧 ${esc(r.student_name)}${r.grade ? " · الصف " + esc(r.grade) : ""} · ${sName(r.subject)} · ${r.kind === "video" ? "فيديو" : "صورة"}</div>
+      <div class="meta">${esc(r.student_name)}${r.grade ? " · الصف " + esc(r.grade) : ""} · ${sName(r.subject)} · ${r.kind === "video" ? "فيديو" : "صورة"}</div>
       <div class="meta">ولي الأمر: ${esc(r.guardian_name)} ✔︎ وافق · ${fmt(r.created_at)}</div>
       ${r.description ? `<div class="desc">${esc(r.description)}</div>` : ""}
     </div>
