@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>رحلة الإبداع الرقمي - المدرسة الابتدائية السابعة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#/">
+      <div class="logo">✦</div>
+      <div><strong>المدرسة الابتدائية السابعة</strong><span>رحلة الإبداع الرقمي</span></div>
+    </a>
+    <nav class="main">
+      <a href="#/" data-nav="home">الرئيسية</a>
+      <a href="#/subjects" data-nav="subjects">المواد</a>
+      <a href="#/latest" data-nav="latest">أحدث المشاركات</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="app"></main>
+
+<footer>
+  <div class="wrap">
+    <div class="who">
+      <div><span>تنفيذ المعلمة</span>نوره الدعجاني</div>
+      <div><span>مديرة المدرسة</span>هند الروقي</div>
+    </div>
+    المدرسة الابتدائية السابعة · رحلة الإبداع الرقمي
+  </div>
+</footer>
+
+<!-- نافذة الإضافة -->
+<div class="modal" id="upModal">
+  <div class="box">
+    <div class="bh"><h2 id="upTitle">إضافة مشاركة</h2><button class="x" data-close>×</button></div>
+    <form id="upForm" novalidate>
+      <label class="drop" id="drop">
+        <input type="file" id="file" hidden>
+        <b id="dropTxt">اختاري ملفًا من جهازك</b>
+        <small>الصور حتى ١٥ ميغابايت، والفيديو حتى ١٠٠ ميغابايت</small>
+        <div id="prev"></div>
+      </label>
+      <div class="field"><label for="title">عنوان المشاركة</label>
+        <input id="title" maxlength="120" placeholder="مثال: مشروعي عن الطاقة الشمسية"></div>
+      <div class="field"><label for="desc">وصف المشاركة</label>
+        <textarea id="desc" rows="3" maxlength="1000" placeholder="اكتبي بكلماتك عن عملك وما تعلمته فيه"></textarea></div>
+      <div class="two">
+        <div class="field"><label for="student">اسم الطالبة</label><input id="student" maxlength="80"></div>
+        <div class="field"><label for="grade">الصف</label><select id="grade"></select></div>
+      </div>
+      <div class="field"><label for="guardian">اسم ولي الأمر</label><input id="guardian" maxlength="80"></div>
+      <label class="consent"><input type="checkbox" id="consent">
+        <span>أؤكد أن ولي أمر الطالبة اطّلع على هذه المشاركة ووافق على نشرها في معرض المدرسة الرقمي.</span></label>
+      <div class="bar" id="bar"><i></i></div>
+      <div class="msg" id="upMsg"></div>
+      <div class="foot">
+        <button class="btn pri" id="sendBtn" type="submit">إرسال المشاركة</button>
+        <button class="btn ghost" type="button" data-close>إلغاء</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- عارض العمل -->
+<div class="modal" id="viewModal">
+  <div class="box wide viewer">
+    <div class="bh"><h2 id="vTitle"></h2><button class="x" data-close>×</button></div>
+    <div id="vMedia"></div>
+    <p id="vMeta"></p>
+    <p id="vDesc"></p>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script>
+const C = window.RIHLA_CONFIG, SUBJ = window.RIHLA_SUBJECTS;
+const sb = supabase.createClient(C.url, C.key);
+const $ = s => document.querySelector(s);
+const app = $("#app");
+const ar = n => Number(n).toLocaleString("ar-SA");
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pubUrl = p => sb.storage.from(C.bucket).getPublicUrl(p).data.publicUrl;
+const subjOf = id => SUBJ.find(s => s.id === id);
+const fmtDate = d => new Date(d).toLocaleDateString("ar-SA", {day:"numeric", month:"long"});
+
+let works = [];   // المشاركات المعتمدة فقط
+
+async function loadWorks(){
+  const { data, error } = await sb.from("submissions")
+    .select("id,subject,kind,title,description,student_name,grade,file_path,created_at")
+    .eq("status","approved").order("created_at",{ascending:false}).limit(1000);
+  if (error) { console.error(error); toast("تعذّر تحميل المعرض، حدّثي الصفحة"); return; }
+  works = data || [];
+}
+
+function card(w){
+  const url = pubUrl(w.file_path);
+  const media = w.kind === "video"
+    ? `<video src="${url}#t=0.5" muted preload="metadata" playsinline></video><span class="badge">▶ فيديو</span>`
+    : `<img src="${url}" alt="${esc(w.title)}" loading="lazy">`;
+  return `<div class="work" data-id="${w.id}"><div class="media">${media}</div>
+    <div class="info"><h4>${esc(w.title)}</h4>
+    <small>${esc(w.student_name)}${w.grade ? " · " + esc(w.grade) : ""} · ${esc(subjOf(w.subject)?.name)}</small></div></div>`;
+}
+const emptyBox = (t, p) => `<div class="empty"><h3>${t}</h3><p>${p}</p></div>`;
+
+function subjectsGrid(){
+  return `<div class="grid">${SUBJ.map(s => {
+    const n = works.filter(w => w.subject === s.id).length;
+    return `<a class="subj" href="#/subject/${s.id}">
+      <div class="ic" style="background:${s.color}1a">${s.icon}</div>
+      <h3>${s.name}</h3><p>${s.desc}</p>
+      <div class="row"><span>${n ? ar(n) + " عمل" : "لا توجد أعمال بعد"}</span><span class="go">ادخلي ←</span></div></a>`;
+  }).join("")}</div>`;
+}
+
+function home(){
+  const imgs = works.filter(w => w.kind === "image").length, vids = works.length - imgs;
+  app.innerHTML = `
+  <div class="hero">
+    <div>
+      <span class="chip">المدرسة الابتدائية السابعة</span>
+      <h1>رحلة <em>الإبداع الرقمي</em></h1>
+      <p class="lead">انطلقي في عالم المعرفة، واكتشفي إبداعك الرقمي</p>
+      <div class="actions"><a class="btn pri" href="#/subjects">استكشفي المواد</a><a class="btn ghost" href="#/latest">أحدث المشاركات</a></div>
+      <div class="stats">
+        <div class="stat"><b>${ar(works.length)}</b><span>مشاركة رقمية</span></div>
+        <div class="stat"><b>${ar(imgs)}</b><span>صورة</span></div>
+        <div class="stat"><b>${ar(vids)}</b><span>فيديو</span></div>
+      </div>
+    </div>
+    <div class="art">
+      <div class="orb" style="width:180px;height:180px;background:#c4b5fd;top:-40px;left:-30px"></div>
+      <div class="orb" style="width:140px;height:140px;background:#99f6e4;bottom:-30px;right:-20px"></div>
+      <div class="big">🎨</div>
+      <div class="tag" style="top:24px;right:24px">🤖 ذكاء اصطناعي</div>
+      <div class="tag" style="bottom:28px;left:24px">💡 ابتكار وتعلّم</div>
+    </div>
+  </div>
+  <section class="blk" id="subjects"><div class="head"><h2>اختاري مادتك</h2>
+    <p>كل مادة لها معرضها الخاص. أضيفي أعمالك، وشاهدي إبداعات زميلاتك. تُنشر كل مشاركة بعد موافقة ولي الأمر ومراجعة المعلمة.</p></div>
+    ${subjectsGrid()}</section>
+  <section class="blk"><div class="head"><h2>أحدث المشاركات</h2><p>آخر ما أبدعته الطالبات في المعرض</p></div>
+    ${works.length ? `<div class="grid">${works.slice(0,8).map(card).join("")}</div>`
+      : emptyBox("لم تُنشر أي مشاركة بعد","كوني أول من يضيف عملها الرقمي. ادخلي إلى إحدى المواد واضغطي «إضافة صورة» أو «إضافة فيديو».")}</section>`;
+}
+
+let fKind = "all", fSort = "new";
+function subjectPage(id){
+  const s = subjOf(id); if (!s) return go("#/");
+  let list = works.filter(w => w.subject === id);
+  const has = list.length;
+  if (fKind !== "all") list = list.filter(w => w.kind === fKind);
+  if (fSort === "old") list = [...list].reverse();
+  if (fSort === "title") list = [...list].sort((a,b) => a.title.localeCompare(b.title,"ar"));
+  app.innerHTML = `
+  <div class="subhead">
+    <div><a class="back" href="#/subjects">→ العودة للمواد</a>
+      <div style="color:var(--mut);font-weight:700;margin-top:6px">معرض المادة ${s.icon}</div>
+      <h1>${s.name}</h1>
+      <p style="color:var(--mut)">${has ? `${ar(has)} عمل منشور` : "معرضك جاهز لأول عمل، أضيفي صورتك أو فيديوك"}</p></div>
+    <div class="actions"><button class="btn pri" data-up="image">إضافة صورة</button><button class="btn ghost" data-up="video">إضافة فيديو</button></div>
+  </div>
+  <div class="tools">
+    <div class="tabs">${[["all","الكل"],["image","الصور"],["video","الفيديوهات"]].map(([k,t]) => `<button data-kind="${k}" class="${fKind===k?"on":""}">${t}</button>`).join("")}</div>
+    <select id="sort"><option value="new">الأحدث أولًا</option><option value="old">الأقدم أولًا</option><option value="title">حسب العنوان</option></select>
+  </div>
+  ${list.length ? `<div class="grid">${list.map(card).join("")}</div>`
+    : emptyBox("لا توجد أعمال هنا بعد","اضغطي «إضافة صورة» أو «إضافة فيديو» لتبدئي معرضك.")}`;
+  $("#sort").value = fSort;
+  $("#sort").onchange = e => { fSort = e.target.value; subjectPage(id); };
+  app.querySelectorAll("[data-kind]").forEach(b => b.onclick = () => { fKind = b.dataset.kind; subjectPage(id); });
+  app.querySelectorAll("[data-up]").forEach(b => b.onclick = () => openUpload(id, b.dataset.up));
+}
+
+function subjectsPage(){
+  app.innerHTML = `<section class="blk"><div class="head"><h2>المواد</h2><p>اختاري المادة لتشاهدي معرضها أو تضيفي عملك</p></div>${subjectsGrid()}</section>`;
+}
+function latestPage(){
+  app.innerHTML = `<section class="blk"><div class="head"><h2>أحدث المشاركات</h2><p>كل ما نُشر في المعرض، الأحدث أولًا</p></div>
+  ${works.length ? `<div class="grid">${works.map(card).join("")}</div>` : emptyBox("لم تُنشر أي مشاركة بعد","ادخلي إلى إحدى المواد وأضيفي عملك.")}</section>`;
+}
+
+function go(h){ location.hash = h; }
+function route(){
+  const h = location.hash || "#/";
+  const m = h.match(/^#\/subject\/(\w+)/);
+  document.querySelectorAll("[data-nav]").forEach(a => a.classList.remove("on"));
+  const nav = m || h.startsWith("#/subjects") ? "subjects" : h.startsWith("#/latest") ? "latest" : "home";
+  document.querySelector(`[data-nav="${nav}"]`).classList.add("on");
+  if (m) { fKind = "all"; fSort = "new"; subjectPage(m[1]); }
+  else if (nav === "subjects") subjectsPage();
+  else if (nav === "latest") latestPage();
+  else home();
+  window.scrollTo(0,0);
+}
+
+/* عرض العمل */
+app.addEventListener("click", e => {
+  const c = e.target.closest(".work"); if (!c) return;
+  const w = works.find(x => x.id === c.dataset.id); if (!w) return;
+  const url = pubUrl(w.file_path);
+  $("#vTitle").textContent = w.title;
+  $("#vMedia").innerHTML = w.kind === "video" ? `<video src="${url}" controls autoplay playsinline></video>` : `<img src="${url}" alt="">`;
+  $("#vMeta").textContent = `${w.student_name}${w.grade ? " · الصف " + w.grade : ""} · ${subjOf(w.subject)?.name} · ${fmtDate(w.created_at)}`;
+  $("#vDesc").textContent = w.description || "";
+  $("#viewModal").classList.add("open");
+});
+
+/* الإضافة */
+const LIMIT = { image: 15, video: 100 };
+let upSubject, upKind, upFile;
+$("#grade").innerHTML = `<option value="">اختاري</option>` + window.RIHLA_GRADES.map(g => `<option>${g}</option>`).join("");
+
+function openUpload(subject, kind){
+  upSubject = subject; upKind = kind; upFile = null;
+  $("#upForm").reset(); $("#prev").innerHTML = ""; $("#upMsg").textContent = ""; $("#upMsg").className = "msg";
+  $("#bar").style.display = "none"; $("#sendBtn").disabled = false;
+  $("#upTitle").textContent = `إضافة ${kind === "video" ? "فيديو" : "صورة"} إلى ${subjOf(subject).name}`;
+  $("#dropTxt").textContent = kind === "video" ? "اختاري فيديو من جهازك" : "اختاري صورة من جهازك";
+  $("#file").accept = kind === "video" ? "video/mp4,video/quicktime,video/webm" : "image/*";
+  try { const saved = JSON.parse(localStorage.getItem("rihla_me") || "{}");
+    $("#student").value = saved.student || ""; $("#grade").value = saved.grade || ""; $("#guardian").value = saved.guardian || ""; } catch(_) {}
+  $("#upModal").classList.add("open");
+}
+
+$("#file").onchange = e => {
+  const f = e.target.files[0]; if (!f) return;
+  const ok = upKind === "video" ? f.type.startsWith("video/") : f.type.startsWith("image/");
+  if (!ok) return showMsg(`الملف ليس ${upKind === "video" ? "فيديو" : "صورة"}`, true);
+  if (f.size > LIMIT[upKind] * 1048576) return showMsg(`حجم الملف أكبر من ${ar(LIMIT[upKind])} ميغابايت`, true);
+  upFile = f; showMsg("");
+  const u = URL.createObjectURL(f);
+  $("#prev").innerHTML = upKind === "video" ? `<video src="${u}" controls muted></video>` : `<img src="${u}" alt="">`;
+  $("#dropTxt").textContent = f.name;
+};
+
+function showMsg(t, err){ const m = $("#upMsg"); m.textContent = t; m.className = "msg " + (err ? "err" : t ? "ok" : ""); }
+
+$("#upForm").onsubmit = async e => {
+  e.preventDefault();
+  const v = id => $("#"+id).value.trim();
+  if (!upFile) return showMsg("اختاري الملف أولًا", true);
+  if (v("title").length < 2) return showMsg("اكتبي عنوان المشاركة", true);
+  if (v("student").length < 2) return showMsg("اكتبي اسم الطالبة", true);
+  if (v("guardian").length < 2) return showMsg("اكتبي اسم ولي الأمر", true);
+  if (!$("#consent").checked) return showMsg("لازم تأكيد موافقة ولي الأمر قبل الإرسال", true);
+
+  $("#sendBtn").disabled = true; showMsg("جاري رفع الملف…");
+  const bar = $("#bar"), fill = bar.firstElementChild; bar.style.display = "block"; fill.style.width = "10%";
+  let pct = 10; const tick = setInterval(() => { pct = Math.min(pct + 4, 90); fill.style.width = pct + "%"; }, 400);
+
+  const ext = (upFile.name.split(".").pop() || "bin").toLowerCase().replace(/[^a-z0-9]/g,"").slice(0,5);
+  const path = `${upSubject}/${crypto.randomUUID()}.${ext}`;
+  const up = await sb.storage.from(C.bucket).upload(path, upFile, { contentType: upFile.type, upsert: false });
+  if (up.error) { clearInterval(tick); $("#sendBtn").disabled = false; bar.style.display="none";
+    return showMsg("تعذّر رفع الملف، تأكدي من الاتصال وحاولي مرة ثانية", true); }
+
+  const ins = await sb.from("submissions").insert({
+    subject: upSubject, kind: upKind, title: v("title"), description: v("desc") || null,
+    student_name: v("student"), grade: v("grade") || null, guardian_name: v("guardian"),
+    guardian_consent: true, file_path: path
+  });
+  clearInterval(tick); fill.style.width = "100%";
+  if (ins.error) { $("#sendBtn").disabled = false; console.error(ins.error); return showMsg("تعذّر حفظ المشاركة، حاولي مرة ثانية", true); }
+
+  try { localStorage.setItem("rihla_me", JSON.stringify({student:v("student"), grade:v("grade"), guardian:v("guardian")})); } catch(_) {}
+  showMsg("وصلت مشاركتك 🎉 ستظهر في المعرض بعد مراجعة المعلمة.");
+  setTimeout(() => $("#upModal").classList.remove("open"), 2600);
+};
+
+document.querySelectorAll("[data-close]").forEach(b => b.onclick = () => {
+  b.closest(".modal").classList.remove("open");
+  $("#vMedia").innerHTML = "";
+});
+document.querySelectorAll(".modal").forEach(m => m.addEventListener("click", e => { if (e.target === m) { m.classList.remove("open"); $("#vMedia").innerHTML = ""; } }));
+
+function toast(t){ const el = $("#toast"); el.textContent = t; el.style.display = "block"; setTimeout(() => el.style.display = "none", 3500); }
+
+window.addEventListener("hashchange", route);
+loadWorks().then(route);
+route();
+</script>
+</body>
+</html>
