@@ -149,3 +149,6 @@ footer .who span{display:block;font-size:13px;color:var(--mut);font-weight:600}
 @media (max-width:820px){.art{height:300px;max-width:none}}
 .subj .ic svg{width:30px;height:30px}
 footer svg{vertical-align:-3px}
+.req{color:#e11d48}
+.privacy{background:#fffbea;border:2px solid #fde68a;border-radius:14px;padding:12px 14px;font-size:14px;font-weight:600;line-height:1.8;margin-bottom:12px;color:#5b4a12}
+.consent{background:#f8f5ff;border-color:#e4d9fb}

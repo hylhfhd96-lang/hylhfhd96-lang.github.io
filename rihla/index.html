@@ -47,21 +47,21 @@
         <small>الصور حتى ١٥ ميغابايت، والفيديو حتى ١٠٠ ميغابايت</small>
         <div id="prev"></div>
       </label>
-      <div class="field"><label for="title">عنوان المشاركة</label>
-        <input id="title" maxlength="120" placeholder="مثال: مشروعي عن الطاقة الشمسية"></div>
-      <div class="field"><label for="desc">وصف المشاركة</label>
-        <textarea id="desc" rows="3" maxlength="1000" placeholder="اكتبي بكلماتك عن عملك وما تعلمته فيه"></textarea></div>
+      <div class="field"><label for="title">عنوان المشاركة <span class="req">*</span></label>
+        <input id="title" maxlength="120" placeholder="مثال: مجسم الكواكب أو تجربة علمية"></div>
+      <div class="field"><label for="desc">وصف مختصر للمشاركة <span class="req">*</span></label>
+        <textarea id="desc" rows="3" maxlength="1000" placeholder="اكتبي وصفًا مختصرًا وجميلًا عن فكرة مشاركتك وما تعلمتيه..."></textarea></div>
       <div class="two">
-        <div class="field"><label for="student">اسم الطالبة</label><input id="student" maxlength="80"></div>
+        <div class="field"><label for="student">اسم الطالبة <span class="req">*</span></label><input id="student" maxlength="80" placeholder="الاسم الأول فقط"></div>
         <div class="field"><label for="grade">الصف</label><select id="grade"></select></div>
       </div>
-      <div class="field"><label for="guardian">اسم ولي الأمر</label><input id="guardian" maxlength="80"></div>
+      <div class="privacy">تنبيه خصوصية: ستظهر المشاركة والصورة أو الفيديو للجميع بعد مراجعة المعلمة. استخدمي الاسم الأول أو اسمًا مستعارًا فقط، ولا ترفقي صور أشخاص أو بيانات تعريفية دون إذن ولي الأمر والمدرسة.</div>
       <label class="consent"><input type="checkbox" id="consent">
-        <span>أؤكد أن ولي أمر الطالبة اطّلع على هذه المشاركة ووافق على نشرها في معرض المدرسة الرقمي.</span></label>
+        <span>أؤكد أن ولي الأمر/المعلمة وافق على نشر هذه المشاركة ووسائطها للعامة، وأن المحتوى لا يكشف بيانات شخصية حساسة. <span class="req">*</span></span></label>
       <div class="bar" id="bar"><i></i></div>
       <div class="msg" id="upMsg"></div>
       <div class="foot">
-        <button class="btn pri" id="sendBtn" type="submit">إرسال المشاركة</button>
+        <button class="btn pri" id="sendBtn" type="submit" disabled>إرسال المشاركة</button>
         <button class="btn ghost" type="button" data-close>إلغاء</button>
       </div>
     </form>
@@ -224,12 +224,12 @@ $("#grade").innerHTML = `<option value="">اختاري</option>` + window.RIHLA_
 function openUpload(subject, kind){
   upSubject = subject; upKind = kind; upFile = null;
   $("#upForm").reset(); $("#prev").innerHTML = ""; $("#upMsg").textContent = ""; $("#upMsg").className = "msg";
-  $("#bar").style.display = "none"; $("#sendBtn").disabled = false;
+  $("#bar").style.display = "none"; $("#sendBtn").disabled = true;
   $("#upTitle").textContent = `إضافة ${kind === "video" ? "فيديو" : "صورة"} إلى ${subjOf(subject).name}`;
   $("#dropTxt").textContent = kind === "video" ? "اختاري فيديو من جهازك" : "اختاري صورة من جهازك";
   $("#file").accept = kind === "video" ? "video/mp4,video/quicktime,video/webm" : "image/*";
   try { const saved = JSON.parse(localStorage.getItem("rihla_me") || "{}");
-    $("#student").value = saved.student || ""; $("#grade").value = saved.grade || ""; $("#guardian").value = saved.guardian || ""; } catch(_) {}
+    $("#student").value = saved.student || ""; $("#grade").value = saved.grade || ""; } catch(_) {}
   $("#upModal").classList.add("open");
 }
 
@@ -246,14 +246,15 @@ $("#file").onchange = e => {
 
 function showMsg(t, err){ const m = $("#upMsg"); m.textContent = t; m.className = "msg " + (err ? "err" : t ? "ok" : ""); }
 
+$("#consent").onchange = e => { $("#sendBtn").disabled = !e.target.checked; };
 $("#upForm").onsubmit = async e => {
   e.preventDefault();
   const v = id => $("#"+id).value.trim();
   if (!upFile) return showMsg("اختاري الملف أولًا", true);
   if (v("title").length < 2) return showMsg("اكتبي عنوان المشاركة", true);
   if (v("student").length < 2) return showMsg("اكتبي اسم الطالبة", true);
-  if (v("guardian").length < 2) return showMsg("اكتبي اسم ولي الأمر", true);
-  if (!$("#consent").checked) return showMsg("لازم تأكيد موافقة ولي الأمر قبل الإرسال", true);
+  if (v("desc").length < 2) return showMsg("اكتبي وصفًا مختصرًا للمشاركة", true);
+  if (!$("#consent").checked) return showMsg("لا يمكن الإرسال قبل تأكيد موافقة ولي الأمر/المعلمة", true);
 
   $("#sendBtn").disabled = true; showMsg("جاري رفع الملف…");
   const bar = $("#bar"), fill = bar.firstElementChild; bar.style.display = "block"; fill.style.width = "10%";
@@ -262,18 +263,18 @@ $("#upForm").onsubmit = async e => {
   const ext = (upFile.name.split(".").pop() || "bin").toLowerCase().replace(/[^a-z0-9]/g,"").slice(0,5);
   const path = `${upSubject}/${crypto.randomUUID()}.${ext}`;
   const up = await sb.storage.from(C.bucket).upload(path, upFile, { contentType: upFile.type, upsert: false });
-  if (up.error) { clearInterval(tick); $("#sendBtn").disabled = false; bar.style.display="none";
+  if (up.error) { clearInterval(tick); $("#sendBtn").disabled = !$("#consent").checked; bar.style.display="none";
     return showMsg("تعذّر رفع الملف، تأكدي من الاتصال وحاولي مرة ثانية", true); }
 
   const ins = await sb.from("submissions").insert({
     subject: upSubject, kind: upKind, title: v("title"), description: v("desc") || null,
-    student_name: v("student"), grade: v("grade") || null, guardian_name: v("guardian"),
+    student_name: v("student"), grade: v("grade") || null, guardian_name: null,
     guardian_consent: true, file_path: path
   });
   clearInterval(tick); fill.style.width = "100%";
   if (ins.error) { $("#sendBtn").disabled = false; console.error(ins.error); return showMsg("تعذّر حفظ المشاركة، حاولي مرة ثانية", true); }
 
-  try { localStorage.setItem("rihla_me", JSON.stringify({student:v("student"), grade:v("grade"), guardian:v("guardian")})); } catch(_) {}
+  try { localStorage.setItem("rihla_me", JSON.stringify({student:v("student"), grade:v("grade")})); } catch(_) {}
   showMsg("وصلت مشاركتك ✓ ستظهر في المعرض بعد مراجعة المعلمة.");
   setTimeout(() => $("#upModal").classList.remove("open"), 2600);
 };

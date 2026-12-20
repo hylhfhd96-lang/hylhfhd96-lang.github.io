@@ -61,7 +61,7 @@ function render(){
   const c = k => rows.filter(r => r.status === k).length;
   const students = new Set(rows.map(r => r.student_name.trim())).size;
   let list = rows.filter(r => (!f.status || r.status === f.status) && (!f.subject || r.subject === f.subject));
-  if (f.q) { const q = f.q.toLowerCase(); list = list.filter(r => [r.student_name, r.title, r.guardian_name, r.grade].join(" ").toLowerCase().includes(q)); }
+  if (f.q) { const q = f.q.toLowerCase(); list = list.filter(r => [r.student_name, r.title, r.grade].join(" ").toLowerCase().includes(q)); }
   app.innerHTML = `
   <div class="subhead" style="margin-bottom:0">
     <div><div style="color:var(--mut);font-weight:700">لوحة المعلمة</div><h1>متابعة المشاركات</h1></div>
@@ -97,7 +97,7 @@ function item(r){
     <div>
       <h4>${esc(r.title)} <span class="st ${r.status}">${ST[r.status]}</span></h4>
       <div class="meta">${esc(r.student_name)}${r.grade ? " · الصف " + esc(r.grade) : ""} · ${sName(r.subject)} · ${r.kind === "video" ? "فيديو" : "صورة"}</div>
-      <div class="meta">ولي الأمر: ${esc(r.guardian_name)} ✔︎ وافق · ${fmt(r.created_at)}</div>
+      <div class="meta">موافقة ولي الأمر/المعلمة ✓ · ${fmt(r.created_at)}</div>
       ${r.description ? `<div class="desc">${esc(r.description)}</div>` : ""}
     </div>
     <div class="ops">
@@ -134,9 +134,9 @@ app.addEventListener("click", async e => {
   render();
 });
 function csv(){
-  const head = ["التاريخ","اسم الطالبة","الصف","المادة","النوع","العنوان","الوصف","ولي الأمر","الحالة","رابط الملف"];
+  const head = ["التاريخ","اسم الطالبة","الصف","المادة","النوع","العنوان","الوصف","موافقة ولي الأمر","الحالة","رابط الملف"];
   const q = v => `"${String(v ?? "").replace(/"/g,'""')}"`;
-  const lines = rows.map(r => [new Date(r.created_at).toLocaleString("ar-SA"), r.student_name, r.grade, sName(r.subject), r.kind==="video"?"فيديو":"صورة", r.title, r.description, r.guardian_name, ST[r.status], pubUrl(r.file_path)].map(q).join(","));
+  const lines = rows.map(r => [new Date(r.created_at).toLocaleString("ar-SA"), r.student_name, r.grade, sName(r.subject), r.kind==="video"?"فيديو":"صورة", r.title, r.description, r.guardian_consent ? "نعم" : "لا", ST[r.status], pubUrl(r.file_path)].map(q).join(","));
   const blob = new Blob(["\ufeff" + [head.map(q).join(","), ...lines].join("\n")], { type: "text/csv;charset=utf-8" });
   const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "مشاركات-رحلة-الإبداع.csv"; a.click();
 }
