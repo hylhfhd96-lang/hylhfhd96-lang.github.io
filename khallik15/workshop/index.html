@@ -3,290 +3,246 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ورشة: خلك محترف بـ١٥ دقيقة بس مع كلود كود</title>
-<meta name="claude:search" content="صفحة ورشة عملية عربية بعنوان «خلك محترف بـ١٥ دقيقة بس مع كلود كود»: ست مهارات لاستعمال كلود كود باحتراف، مطبّقة على صنع فيديو كامل بدون تطبيق مونتاج. فيها مقارنة، وأوامر جاهزة بزر نسخ، وأمثلة فيديو، وتمرين ١٥ دقيقة بقائمة تحقق. بتصميم بيج وبني داكن وذهبي.">
+<title>ورشة المونتاج وبدائله</title>
+<meta name="claude:search" content="صفحة ورشة عربية عملية بعنوان «ورشة المونتاج وبدائله» مع المدربة هيله فهد: مقارنة برامج المونتاج بكلود كود، وثلاث خطوات من فكرة إلى فيديو، وأوامر جاهزة بزر نسخ، وأمثلة فيديو، وتصميم ثلاثي الأبعاد، وتمرين بقائمة تحقق. بتصميم داكن بني وبرتقالي وقصاصات ورق كريمية.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-/* Same identity as the previous workshop: beige paper, espresso, gold; Readex Pro + Tajawal */
-:root{color-scheme:light dark;--bg:light-dark(#F6EFE6,#1E1510);--paper:light-dark(#FBF7F1,#2A1E17);--ink:light-dark(#2E2018,#F3E7D8);--soft:light-dark(#5A4636,#D4C2AD);--brown:light-dark(#6E4A34,#C9A27A);--gold:#D6B078;--line:light-dark(#E3D5C3,#433228);--code:#2E2018}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* Identity from the workshop ad: espresso night, orange, torn cream paper */
+:root{color-scheme:dark;--bg:#140d09;--bg2:#1f1510;--card:#2c221c;--ink:#f3eadc;--soft:#c9b9a4;--or:#e8743a;--paper:#ece3d4;--dark:#1a120d}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "Tajawal",Tahoma,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Readex Pro",Tahoma,sans-serif;line-height:1.2;margin:0}
-.band{padding:clamp(28px,5vw,72px) max(5vw,16px)}.wrap{max-width:1180px;margin:0 auto}
-a{color:var(--brown)}html{scroll-padding-top:72px}
-.eyebrow{font:600 15px "Readex Pro",sans-serif;color:var(--brown);margin-bottom:6px}
-h2{font-size:clamp(28px,3.6vw,40px);margin-bottom:12px}
-.lead{color:var(--soft);max-width:68ch;margin:0 0 28px}
-.small{font-size:14px;color:var(--soft);margin-top:14px}
-.rule{margin-top:22px;background:var(--brown);color:#F6EFE6;border-radius:18px;padding:18px 22px}.rule b{color:var(--gold)}
-kbd,.ltr{direction:ltr;unicode-bidi:isolate;font-family:"Courier New",monospace}
-kbd{background:var(--code);color:#F3E7D8;border-radius:8px;padding:1px 8px;font-size:.9em}
+body{margin:0;background:radial-gradient(70% 45% at 50% 0%,#3a2214 0%,transparent 70%),var(--bg);color:var(--ink);font:17px/1.75 "Tajawal",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Lalezar","Tajawal",sans-serif;font-weight:400;line-height:1.15;margin:0}
+.band{padding:clamp(30px,5vw,72px) max(5vw,16px)}.wrap{max-width:1160px;margin:0 auto}
+.paper{display:inline-block;background:var(--paper);color:var(--dark);padding:.12em .55em .02em;clip-path:polygon(0 6%,4% 0,9% 5%,15% 1%,22% 6%,30% 0,38% 5%,46% 1%,54% 6%,62% 0,70% 5%,78% 1%,86% 6%,93% 0,100% 5%,98% 50%,100% 95%,94% 100%,87% 95%,79% 100%,71% 95%,63% 100%,55% 95%,47% 100%,39% 95%,31% 100%,23% 95%,15% 100%,8% 95%,0 100%,2% 50%)}
+.tag{display:inline-block;background:var(--or);color:var(--dark);padding:.1em .5em 0;clip-path:polygon(0 8%,6% 0,14% 7%,24% 0,34% 7%,44% 0,54% 7%,64% 0,74% 7%,84% 0,94% 7%,100% 2%,98% 50%,100% 96%,92% 100%,82% 93%,72% 100%,62% 93%,52% 100%,42% 93%,32% 100%,22% 93%,12% 100%,3% 94%,1% 50%)}
+h2{font-size:clamp(34px,4.4vw,52px);margin-bottom:18px}
+.lead{color:var(--soft);max-width:66ch;margin:0 0 28px}
+.pill{margin-top:26px;background:var(--or);color:var(--dark);border-radius:999px;padding:14px 26px;font:800 18px "Tajawal",sans-serif;text-align:center}
+.ltr{direction:ltr;unicode-bidi:isolate;font-family:"Courier New",monospace}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <style>
-.hero{background:#2E2018;color:#F3E7D8}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;align-items:center}
-.pill{display:inline-block;background:var(--gold);color:#2E2018;font:600 14px "Readex Pro",sans-serif;padding:6px 16px;border-radius:99px}
-.hero h1{font-size:clamp(34px,5vw,52px);margin:16px 0 12px}
-.hero p{color:#E6D7C4;margin:0 0 20px;font-size:18px}
-.by{display:flex;align-items:center;gap:12px;color:#E6D7C4}
-.by img{width:52px;height:52px;border-radius:50%;border:2px solid var(--gold)}
-.hero-pic{position:relative}.hero-pic img{width:100%;border-radius:24px;display:block;aspect-ratio:16/10;object-fit:cover}
-.hero-pic .tag{position:absolute;bottom:14px;right:14px;background:rgba(46,32,24,.88);color:#F3E7D8;padding:6px 14px;border-radius:12px;font-size:14px}
-nav.scroll{display:flex;gap:8px;background:var(--paper);border-bottom:1px solid var(--line);padding:10px max(5vw,16px);overflow-x:auto}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:40px;align-items:center}
+.hero .k{font-size:clamp(30px,4vw,44px)}
+.hero h1{font-size:clamp(64px,9vw,120px);margin:10px 0 0}
+.hero .k2{font-size:clamp(44px,6vw,76px);margin-top:6px}
+.hero p{color:var(--soft);font-size:19px;margin:24px 0 18px;max-width:46ch}
+.by{display:flex;align-items:center;gap:12px}
+.by img{width:56px;height:56px;border-radius:50%;border:3px solid var(--or)}
+.phone{background:#000;border-radius:28px;padding:8px;box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 2px #3a2a20;max-width:330px;margin-inline:auto}
+.phone video{width:100%;aspect-ratio:9/16;border-radius:22px;display:block;background:#000}
+.phone small{display:block;text-align:center;color:var(--soft);padding:8px 0 2px;font-size:14px}
+nav.scroll{display:flex;gap:8px;padding:12px max(5vw,16px);overflow-x:auto;background:rgba(20,13,9,.92);border-block:1px solid #3a2a20}
 @media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
-nav.scroll a{flex:none;text-decoration:none;color:var(--soft);font-size:15px;padding:6px 14px;border-radius:99px;border:1px solid var(--line)}
-nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--gold);color:#2E2018;outline:none}
+nav.scroll a{flex:none;text-decoration:none;color:var(--soft);font-size:15px;padding:6px 16px;border-radius:999px;border:1px solid #4a3528}
+nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--or);color:var(--dark);outline:none}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}}
 </style>
 <header class="band hero">
 <div class="wrap">
 <div>
-<span class="pill">ورشة عملية · مجمع كلود كود</span>
-<h1>خلك محترف بـ١٥ دقيقة بس مع كلود كود</h1>
-<p>ست مهارات تنقلك من «أسأل كلود» إلى «كلود يشتغل عني». ونطبّقها كلها على مشروع واحد: فيديو كامل بصوت ونصوص وموسيقى… ونودّع تطبيقات المونتاج.</p>
-<div class="by"><img src="media/helah.jpg" alt="المدربة هيلة فهد"><div><b>المدربة هيلة فهد</b><br><small>مدربة وخبيرة ذكاء اصطناعي</small></div></div>
+<span class="tag k">ورشة</span><br>
+<h1><span class="paper">المونتاج</span></h1>
+<span class="tag k2">وبدائله</span>
+<p>ودّع برامج المونتاج والجرافيك. تكتب فكرتك بالعربي، وكلود كود يرتّب المشاهد ويضبط الحركة، وإنت تعدّل بالكلام.</p>
+<div class="by"><img src="media/helah.jpg" alt="المدربة هيله فهد"><div><b>مع المدربة هيله فهد</b><br><small style="color:var(--soft)">مجانية على يوتيوب: قناة مجمع كلود كود</small></div></div>
 </div>
-<div class="hero-pic"><img src="media/hero.jpg" alt="لقطة من بودكاست جاهزين للمركزي: سبورة سؤال وشخصيتا أ. سارة وريم"><span class="tag">بودكاست «جاهزين للمركزي» · انصنع كامل بكلود كود</span></div>
+<div class="phone"><video controls playsinline preload="metadata" poster="media/ad.jpg" aria-label="إعلان ورشة المونتاج وبدائله"><source src="media/ad.mp4" type="video/mp4"></video><small>إعلان الورشة · انصنع بكلود كود</small></div>
 </div>
 </header>
-<nav class="scroll" aria-label="أقسام الورشة"><a href="#why">ليش كلود كود</a><a href="#compare">المقارنة</a><a href="#skills">المهارات الست</a><a href="#models">الموديلات</a><a href="#setup">التجهيز</a><a href="#prompts">الأوامر</a><a href="#result">النتائج</a><a href="#halai">تصميم 3D مع هلاي</a><a href="#practice">التمرين</a><a href="#mistakes">الأخطاء</a></nav>
+<nav class="scroll" aria-label="أقسام الورشة"><a href="#compare">المونتاج وبديله</a><a href="#steps">من فكرة إلى فيديو</a><a href="#setup">التجهيز</a><a href="#prompts">الأوامر</a><a href="#result">النتائج</a><a href="#halai">تصميم 3D</a><a href="#practice">التمرين</a><a href="#mistakes">الأخطاء</a></nav>
 
 <style>
-.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.fact{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:24px}
-.fact b{display:block;font:700 clamp(28px,3.6vw,40px)/1.1 "Readex Pro",sans-serif;color:var(--brown);margin-bottom:8px}
-.fact span{color:var(--soft)}
+.vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.col{border-radius:26px;padding:26px}
+.col h3{font-size:38px;text-align:center;margin-bottom:16px}
+.col.old{background:var(--card)}.col.new{background:var(--or);color:var(--dark)}
+.row{display:flex;gap:14px;align-items:center;border-radius:16px;padding:14px 18px;margin-top:12px;font:800 21px "Tajawal",sans-serif}
+.old .row{background:#3a2f28}.new .row{background:#d6652f}
+.row b{font-size:26px;flex:none;width:26px;text-align:center}
+.old .row b{color:var(--or)}
+@media(max-width:640px){.vs{grid-template-columns:1fr}}
 </style>
-<section class="band" id="why"><div class="wrap">
-<p class="eyebrow">المحور الأول</p><h2>الشات يجاوبك… كلود كود يشتغل عنك</h2>
-<p class="lead">أغلبنا يستعمل كلود محادثةً: سؤال وجواب ونسخ ولصق. كلود كود يشتغل على ملفات حقيقية في جهازك: يكتبها، ويشغّل أدوات، ويركّب الصوت والصورة، ويسلّمك النتيجة جاهزة.</p>
-<div class="facts">
-<div class="fact"><b>ملفات حقيقية</b><span>سكربت، وصوت، وصور، وفيديو في مجلد واحد، مو كلام في محادثة</span></div>
-<div class="fact"><b>بدون مونتاج</b><span>يقص ويركّب ويكتب النص العربي ويصدّر بالأوامر، بدون ما تفتح أي تطبيق</span></div>
-<div class="fact"><b>يتذكّرك</b><span>بالمهارات يحفظ هويتك وألوانك وطريقتك، وكل فيديو جديد يطلع بنفس القالب</span></div>
+<section class="band" id="compare"><div class="wrap">
+<h2><span class="paper">المونتاج.. وبديله</span></h2>
+<p class="lead">ليش أغلبنا يترك فكرة الفيديو قبل ما تكمل؟ لأن البرامج تاخذ وقتك في الأدوات بدل الفكرة. شوف الفرق:</p>
+<div class="vs">
+<div class="col new"><h3>كلود كود</h3>
+<div class="row"><b>✓</b>تكتب فكرتك بالعربي</div><div class="row"><b>✓</b>يرتّب المشاهد</div><div class="row"><b>✓</b>يضبط الحركة</div><div class="row"><b>✓</b>تعدّل بالكلام</div></div>
+<div class="col old"><h3>البرامج</h3>
+<div class="row"><b>✕</b>طبقات تضيع وسطها</div><div class="row"><b>✕</b>قوايم ما تخلص</div><div class="row"><b>✕</b>ساعات قدّام الشاشة</div><div class="row"><b>✕</b>تعديل يرجّعك للبداية</div></div>
 </div>
 </div></section>
 
 <style>
-.scroll{overflow-x:auto}
-table{width:100%;border-collapse:collapse;background:var(--paper);border-radius:18px;overflow:hidden;font-size:16px}
-th,td{padding:12px 14px;text-align:right;border-bottom:1px solid var(--line);vertical-align:top}
-th{background:var(--brown);color:#F6EFE6;font-family:"Readex Pro",sans-serif;font-weight:600}
-td:first-child{font-weight:700;color:var(--brown);white-space:nowrap}
-@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;font-weight:700;color:var(--brown)}}
+.steps3{display:grid;gap:18px;counter-reset:s}
+.st{display:grid;grid-template-columns:90px minmax(0,1fr);gap:18px;align-items:center;background:var(--paper);color:var(--dark);border-radius:26px;padding:22px 26px}
+.st:nth-child(2){background:var(--or)}
+.st .n{font:400 88px/1 "Lalezar",sans-serif;color:var(--or);text-align:center}
+.st:nth-child(2) .n{color:var(--dark)}
+.st h3{font-size:36px}.st p{margin:4px 0 0;font-size:19px}
+@media(max-width:520px){.st{grid-template-columns:56px minmax(0,1fr)}.st .n{font-size:60px}.st h3{font-size:28px}}
 </style>
-<section class="band" id="compare" style="background:var(--paper)"><div class="wrap">
-<p class="eyebrow">المقارنة</p><h2>تطبيق المونتاج مقابل كلود كود</h2>
-<div class="scroll"><table class="stack">
-<thead><tr><th>البند</th><th>تطبيق مونتاج</th><th>كلود كود</th></tr></thead>
-<tbody>
-<tr><td>طريقة العمل</td><td>تسحب وتقص وتضبط كل لقطة بيدك</td><td>توصف اللي تبيه بالعربي وهو ينفّذ</td></tr>
-<tr><td>الصوت</td><td>تسجّل بنفسك أو تستورد من موقع ثاني</td><td>يولّد تعليقاً صوتياً عربياً من ElevenLabs ويركّبه</td></tr>
-<tr><td>النص العربي</td><td>تكتبه سطر سطر وتضبط توقيته</td><td>ترجمة على الشاشة متزامنة مع الكلام تلقائياً</td></tr>
-<tr><td>التعديل</td><td>ترجع للخط الزمني وتعيد</td><td>«غيّر لون العنوان»، «قصّر المشهد الثالث» بجملة</td></tr>
-<tr><td>المقاسات</td><td>تعيد التصميم لكل مقاس</td><td>عرضي وطولي ومربع من نفس المشروع</td></tr>
-<tr><td>التكرار</td><td>كل فيديو من الصفر</td><td>مهارة «قالب فيديوهاتي» وكل حلقة بأمر واحد</td></tr>
-</tbody>
-</table></div>
-</div></section>
-
-<style>
-.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;counter-reset:s}
-.step{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:24px}
-.step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:var(--brown);color:#F6EFE6;font:700 20px "Readex Pro",sans-serif;margin-bottom:12px}
-.step h3{font-size:20px;margin-bottom:6px}.step p{margin:0;color:var(--soft);font-size:16px}
-.step em{display:block;margin-top:10px;font-style:normal;font-size:14px;color:var(--brown)}
-</style>
-<section class="band" id="skills"><div class="wrap">
-<p class="eyebrow">المحور الثاني</p><h2>ست مهارات تفرق المحترف عن المبتدئ</h2>
-<p class="lead">كل مهارة نطبّقها مباشرة على فيديونا، فتطلع من الورشة بالمهارة وبالفيديو مع بعض.</p>
-<div class="steps">
-<div class="step"><h3>ابدأ بالهدف مو بالأوامر</h3><p>قل له وش النتيجة النهائية اللي تبيها، وخلّه هو يسألك عن التفاصيل. الهدف الواضح أهم من أي «برومبت سحري».</p><em>في فيديونا: «هدفي فيديو دقيقة يشرح…»</em></div>
-<div class="step"><h3>أسلوب الشطيرة</h3><p>لا تعطيه المهمة كلها بلقمة. قسّمها: السكربت، ثم الصوت، ثم المشاهد، ثم النصوص، ثم التجميع.</p><em>في فيديونا: خمس لقمات، كل وحدة أمر</em></div>
-<div class="step"><h3>وضع الخطة</h3><p>قبل أي شغل كبير اضغط <kbd>Shift+Tab</kbd> لين يطلع وضع الخطة. يفكّر ويعرض خطوات، وإنت توافق قبل التنفيذ.</p><em>في فيديونا: خطة التجميع والتصدير</em></div>
-<div class="step"><h3>اختر الموديل والتفكير</h3><p>مثل غيار السيارة: مشوار قريب ما يحتاج أعلى غيار. غيّره بـ <kbd>/model</kbd> حسب المهمة.</p><em>الجدول تحت يوضّح متى تستخدم كل واحد</em></div>
-<div class="step"><h3>أوقفه بـ Esc</h3><p>إذا شفته ماشي بطريق غلط، اضغط <kbd>Esc</kbd> يوقف على طول، وصحّح له المسار بجملة.</p><em>أبسط حركة، وأغلب الناس ما يعرفونها</em></div>
-<div class="step"><h3>اصنع مهارتك</h3><p>بدل ما تشرح هويتك كل مرة، اطلب منه يصنع «مهارة»: ملف يقرأه كل مرة فيه ألوانك وخطك ومقدمتك وخاتمتك.</p><em>في فيديونا: مهارة «قالب فيديوهاتي»</em></div>
+<section class="band" id="steps" style="background:var(--bg2)"><div class="wrap">
+<h2><span class="paper">من فكرة إلى فيديو</span></h2>
+<p class="lead">طوال الورشة نشتغل على مثال واحد: إعلان لمقهى. ثلاث خطوات بس.</p>
+<div class="steps3">
+<div class="st"><div class="n">1</div><div><h3>اكتب فكرتك</h3><p>«سوّ لي إعلان لقهوتي»</p></div></div>
+<div class="st"><div class="n">2</div><div><h3>كلود كود يبنيه</h3><p>يكتب الكود، ويرتّب المشاهد، ويضبط الحركة والتوقيت</p></div></div>
+<div class="st"><div class="n">3</div><div><h3>عدّل بالكلام</h3><p>«غيّر اللون، كبّر العنوان، قصّر المشهد الثاني»</p></div></div>
 </div>
-<p class="rule"><b>والنصيحة السابعة:</b> ارضَ بالفوز الصغير. إذا تعقّد الموضوع بعد ساعة، سكّر اللابتوب وارجع له بكرة بعقل صافي. أغلب الحلول تطلع بعد النوم.</p>
-</div></section>
-
-<section class="band" id="models" style="background:var(--paper)"><div class="wrap">
-<p class="eyebrow">الموديلات</p><h2>أي موديل لأي مهمة؟</h2>
-<div class="scroll"><table class="stack">
-<thead><tr><th>الموديل</th><th>السرعة</th><th>الذكاء</th><th>متى أستخدمه</th></tr></thead>
-<tbody>
-<tr><td>Haiku</td><td>الأسرع</td><td>أساسي</td><td>تعديلات صغيرة: تغيير كلمة، قص ثانيتين</td></tr>
-<tr><td>Sonnet</td><td>متوسط</td><td>عالي</td><td>أغلب الشغل اليومي: السكربت والتجميع</td></tr>
-<tr><td>Opus</td><td>أبطأ</td><td>الأعلى</td><td>المشاريع الكبيرة والتصميم والمشاكل الصعبة</td></tr>
-</tbody>
-</table></div>
-<p class="small">كل ما ارتفع الموديل أو مستوى التفكير، استهلك من حدّ اشتراكك أسرع. الأسماء والأرقام تتحدث باستمرار.</p>
+<div class="pill">ورشة المونتاج وبدائله، مجّانية على اليوتيوب</div>
 </div></section>
 
 <style>
 .howto{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
-.howto div{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
-.howto h3{font-size:18px;margin-bottom:6px}.howto p{margin:0;color:var(--soft);font-size:15px}
+.howto div{background:var(--card);border-radius:20px;padding:20px}
+.howto h3{font-size:24px;color:var(--or);margin-bottom:4px}.howto p{margin:0;color:var(--soft);font-size:16px}
 .howto code,.tree{direction:ltr;unicode-bidi:isolate;font-family:"Courier New",monospace}
-.howto code{display:block;text-align:left;background:var(--code);color:#F3E7D8;border-radius:10px;padding:8px 12px;margin-top:8px;font-size:13px;overflow-wrap:anywhere}
-.tree{display:block;text-align:left;background:var(--code);color:#F3E7D8;border-radius:18px;padding:20px 24px;white-space:pre;font-size:15px;line-height:1.8;margin-top:18px;overflow-x:auto}
+.howto code{display:block;text-align:left;background:#0c0806;color:var(--paper);border-radius:10px;padding:8px 12px;margin-top:8px;font-size:13px;overflow-wrap:anywhere}
+.tree{display:block;text-align:left;background:#0c0806;color:var(--paper);border-radius:20px;padding:20px 24px;white-space:pre;font-size:15px;line-height:1.8;margin-top:18px;overflow-x:auto}
 </style>
 <section class="band" id="setup"><div class="wrap">
-<p class="eyebrow">التجهيز</p><h2>جهّز استوديوك مرة وحدة</h2>
+<h2><span class="paper">جهّز الاستوديو</span></h2>
 <div class="howto">
-<div><h3>1. الحسابات</h3><p>اشتراك Claude لكلود كود، وحساب ElevenLabs فيه رصيد للصوت.</p></div>
-<div><h3>2. اربط ElevenLabs</h3><p>في الطرفية اكتب:</p><code>claude mcp add --transport http elevenlabs https://api.elevenlabs.io/v1/mcp</code></div>
-<div><h3>3. سجّل دخولك</h3><p>داخل كلود كود اكتب <span class="ltr">/mcp</span> واختر elevenlabs، وسجّل دخولك بنفسك في المتصفح.</p></div>
-<div><h3>4. أداة التجميع</h3><p>قل له: «ثبّت ffmpeg إذا ما كان موجود». هذا اللي يقص ويركّب بدل تطبيق المونتاج.</p></div>
+<div><h3>١. الحسابات</h3><p>اشتراك Claude لكلود كود، وحساب ElevenLabs للصوت.</p></div>
+<div><h3>٢. اربط ElevenLabs</h3><p>في الطرفية اكتب:</p><code>claude mcp add --transport http elevenlabs https://api.elevenlabs.io/v1/mcp</code></div>
+<div><h3>٣. سجّل دخولك</h3><p>داخل كلود كود اكتب <span class="ltr">/mcp</span> واختر elevenlabs، وسجّل دخولك بنفسك.</p></div>
+<div><h3>٤. أداة التجميع</h3><p>قل له: «ثبّت ffmpeg إذا ما كان موجود». هذي اللي تقص وتركّب بدل برنامج المونتاج.</p></div>
 </div>
-<h3 style="font-size:20px;margin:28px 0 0">رتّب مجلد المشروع هكذا</h3>
-<span class="tree">my-video/
-├── script.txt   السكربت
-├── logo.png     شعارك
+<span class="tree">coffee-ad/
+├── idea.txt     فكرتك بجملة
+├── logo.png     شعار المقهى
 ├── font.ttf     خط عربي تحبه
-├── images/      صورك أو لقطات الشاشة
-└── output/      هنا يحفظ كلود كود الصوت والفيديو النهائي</span>
+└── output/      هنا ينحفظ الإعلان النهائي</span>
 </div></section>
 
 <style>
-.prompt{position:relative;background:var(--code);color:#F3E7D8;border-radius:18px;padding:22px 22px 22px 90px;margin:0 0 16px;white-space:pre-wrap;font-size:16px;line-height:1.75}
-.copy{position:absolute;top:12px;left:12px;min-height:44px;padding:0 16px;border:0;border-radius:12px;background:var(--gold);color:#2E2018;font:600 14px "Readex Pro",sans-serif;cursor:pointer}
-.copy:focus-visible{outline:3px solid #fff;outline-offset:2px}
-.ptitle{font:600 17px "Readex Pro",sans-serif;color:var(--brown);margin:22px 0 8px}
+.prompt{position:relative;background:#0c0806;border:1px solid #3a2a20;color:var(--paper);border-radius:20px;padding:22px 22px 22px 96px;margin:0 0 14px;white-space:pre-wrap;font-size:17px;line-height:1.8}
+.copy{position:absolute;top:12px;left:12px;min-height:44px;padding:0 16px;border:0;border-radius:12px;background:var(--or);color:var(--dark);font:800 15px "Tajawal",sans-serif;cursor:pointer}
+.copy:focus-visible{outline:3px solid var(--paper);outline-offset:2px}
+.ptitle{font:400 26px "Lalezar",sans-serif;color:var(--or);margin:22px 0 8px}
 </style>
-<section class="band" id="prompts" style="background:var(--paper)"><div class="wrap">
-<p class="eyebrow">الأوامر الجاهزة</p><h2>فيديو كامل في خمس لقمات</h2>
-<p class="lead">انسخ، غيّر التفاصيل، وأرسل لكلود كود. أمر لكل لقمة، ولا تنتقل للي بعدها إلا إذا رضيت.</p>
+<section class="band" id="prompts" style="background:var(--bg2)"><div class="wrap">
+<h2><span class="paper">الأوامر الجاهزة</span></h2>
+<p class="lead">انسخ، غيّر اسم مقهاك، وأرسل لكلود كود. أمر لكل خطوة، ولا تنتقل إلا إذا رضيت.</p>
 <div id="plist"></div>
-<p class="rule"><b>وفّر رصيدك:</b> اطلب دائماً «أرني قبل ما تكمل». جرّب جملة صوت وحدة قبل ما يولّد السكربت كامل.</p>
 </div></section>
 
 <style>
 .results{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;align-items:start}
-.results figure{margin:0}
-.results video{width:100%;border-radius:22px;background:#000;display:block}
-.results figcaption{margin-top:10px;color:var(--soft);font-size:15px}
-.results figcaption b{display:block;color:var(--brown);font-family:"Readex Pro",sans-serif;font-size:17px}
-.results .tall video{aspect-ratio:9/16;max-height:620px;margin:0 auto}
+.results figure{margin:0}.results video{width:100%;border-radius:22px;background:#000;display:block}
+.results figcaption{margin-top:10px;color:var(--soft);font-size:15px}.results figcaption b{display:block;color:var(--or);font-size:18px}
+.results .tall video{aspect-ratio:9/16;max-height:600px;margin:0 auto}
+.posters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+.posters img{width:100%;border-radius:18px;display:block}
+@media(max-width:820px){.results{grid-template-columns:1fr}.posters{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <section class="band" id="result"><div class="wrap">
-<p class="eyebrow">النتائج</p><h2>انصنعت بدون أي تطبيق مونتاج</h2>
-<p class="lead">حلقات بودكاست «جاهزين للمركزي» وشورتاتها: سبورة أسئلة، وشخصيتان، وأصوات ElevenLabs، وترجمة عربية، وعدّاد «دوركم». كلها بأوامر لكلود كود.</p>
+<h2><span class="paper">انصنعت بدون برنامج مونتاج</span></h2>
+<p class="lead">إعلان هالورشة نفسه، وحلقات بودكاست «جاهزين للمركزي» وشورتاتها، والبوسترات تحت. كلها بأوامر لكلود كود.</p>
 <div class="results">
-<figure><video controls preload="none" poster="media/episode.jpg" aria-label="مقطع من حلقة جاهزين للمركزي: أ. سارة وريم تشرحان سؤال رياضيات على السبورة"><source src="media/episode.mp4" type="video/mp4"></video><figcaption><b>حلقة بودكاست · ٣٠ ثانية منها</b>سبورة، وحوار بصوتين، وترجمة متزامنة، وعدّاد. الحلقة كاملة ٧ دقائق.</figcaption></figure>
-<figure class="tall"><video controls preload="none" poster="media/short.jpg" aria-label="شورت طولي: سؤال لغتي مع عداد دوركم وشاشة الجواب في الحلقة"><source src="media/short.mp4" type="video/mp4"></video><figcaption><b>شورت طولي من نفس الحلقة</b>قصّه كلود كود من الحلقة وأعاد ترتيبه للطول، وأضاف العنوان وشاشة النهاية.</figcaption></figure>
+<figure><video controls preload="none" poster="media/episode.jpg" aria-label="مقطع من حلقة جاهزين للمركزي"><source src="media/episode.mp4" type="video/mp4"></video><figcaption><b>حلقة بودكاست · ٣٠ ثانية منها</b>سبورة، وحوار بصوتين، وترجمة متزامنة، وعدّاد.</figcaption></figure>
+<figure class="tall"><video controls preload="none" poster="media/short.jpg" aria-label="شورت طولي من الحلقة"><source src="media/short.mp4" type="video/mp4"></video><figcaption><b>شورت طولي</b>قصّه كلود كود من الحلقة وأعاد ترتيبه للطول.</figcaption></figure>
 </div>
+<div class="posters"><img src="media/p_cover.jpg" alt="بوستر ورشة المونتاج وبدائله"><img src="media/p_compare.jpg" alt="بوستر المقارنة بين البرامج وكلود كود"><img src="media/p_steps.jpg" alt="بوستر من فكرة إلى فيديو في ثلاث خطوات"></div>
 </div></section>
-
 
 <style>
 .ba{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:start}
-.ba figure{margin:0;background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:14px}
-.ba img{width:100%;display:block;border-radius:14px;aspect-ratio:4/5;object-fit:contain;background:#EFE7DC}
+.ba figure{margin:0;background:var(--card);border-radius:22px;padding:14px}
+.ba img{width:100%;display:block;border-radius:14px;aspect-ratio:4/5;object-fit:contain;background:#efe7dc}
 .ba figcaption{margin-top:10px;color:var(--soft);font-size:15px}
-.ba figcaption b{display:inline-block;background:var(--brown);color:#F6EFE6;border-radius:99px;padding:2px 14px;font:600 15px "Readex Pro",sans-serif;margin-inline-end:8px}
-.ba .after figcaption b{background:var(--gold);color:#2E2018}
+.ba figcaption b{display:inline-block;background:var(--or);color:var(--dark);border-radius:999px;padding:0 14px;margin-inline-end:8px}
 @media(max-width:600px){.ba{grid-template-columns:1fr}}
 </style>
-<section class="band" id="halai" style="background:var(--paper)"><div class="wrap">
-<p class="eyebrow">مهارة إضافية</p><h2>قبل وبعد: من صورة عادية إلى تصميم ثلاثي الأبعاد مع هلاي</h2>
-<p class="lead">هلاي (Halai) منصة توليد صور وفيديو بالذكاء الاصطناعي، تنربط بـ Claude مثل ElevenLabs. تعطيه التصميم القديم، وكلود يطلب من هلاي نسخة ثلاثية الأبعاد بنفس الفكرة والألوان، بدون فوتوشوب ولا برامج تصميم.</p>
+<section class="band" id="halai" style="background:var(--bg2)"><div class="wrap">
+<h2><span class="paper">بونص: من صورة عادية إلى 3D</span></h2>
+<p class="lead">هلاي (Halai) منصة توليد صور وفيديو تنربط بـ Claude. تعطيه التصميم القديم، وكلود يطلب نسخة ثلاثية الأبعاد بنفس الفكرة والألوان، بدون فوتوشوب.</p>
 <div class="ba">
-<figure><img src="media/before.jpg" alt="قبل: إعلان مقاولات بصورة واقعية ليد تحمل خوذة ومطرقة ومباني"><figcaption><b>قبل</b>التصميم الأصلي بصورة فوتوغرافية عادية</figcaption></figure>
-<figure class="after"><img src="media/after.jpg" alt="بعد: نفس الفكرة بأسلوب ثلاثي الأبعاد بخوذة برتقالية ورافعات ومباني ملونة"><figcaption><b>بعد</b>نفس العناصر بأسلوب 3D لامع، جاهزة للإعلان والموشن</figcaption></figure>
+<figure><img src="media/before.jpg" alt="قبل: إعلان بصورة واقعية"><figcaption><b>قبل</b>صورة فوتوغرافية عادية</figcaption></figure>
+<figure><img src="media/after.jpg" alt="بعد: نفس الفكرة بأسلوب ثلاثي الأبعاد"><figcaption><b>بعد</b>نفس العناصر بأسلوب 3D لامع</figcaption></figure>
 </div>
-<div class="howto" style="margin-top:26px">
-<div><h3>1. اربط هلاي بـ Claude</h3><p>من Claude: الإعدادات ← الموصلات (Connectors) ← ابحث عن Halai ← اتصال، وسجّل دخولك بنفسك.</p></div>
-<div><h3>2. في كلود كود</h3><p>بنفس حساب Claude، اكتب <span class="ltr">/mcp</span> وتأكد إن Halai ظاهر ومتصل.</p></div>
-<div><h3>3. اسأل عن السعر أولاً</h3><p>كل توليد يستهلك من رصيد هلاي. اطلب من كلود يحسب التكلفة قبل ما يولّد.</p></div>
+<div class="howto" style="margin-top:22px">
+<div><h3>١. اربط هلاي</h3><p>من Claude: الإعدادات ← الموصلات ← Halai ← اتصال.</p></div>
+<div><h3>٢. في كلود كود</h3><p>اكتب <span class="ltr">/mcp</span> وتأكد إن Halai متصل.</p></div>
+<div><h3>٣. اسأل عن السعر</h3><p>كل توليد يستهلك رصيد. خلّ كلود يحسب التكلفة قبل ما يولّد.</p></div>
 </div>
-<p class="ptitle">الأمر</p>
-<div class="prompt"><button class="copy" type="button">نسخ</button>هذي صورة إعلاني القديم في images/before.jpg. باستخدام هلاي، ولّد نسخة ثلاثية الأبعاد بأسلوب كرتوني لامع لنفس الفكرة: يد تحمل صينية عليها خوذة برتقالية ومطرقة ومخططات ورافعات ومباني، بنفس الألوان والخلفية البيج، بدون أي كتابة داخل الصورة. قل لي التكلفة قبل التوليد، وولّد صورة وحدة بس.</div>
-<p class="rule"><b>بعدها:</b> قل لكلود كود «حط الشعار والعنوان والرقم على الصورة بخطي» وتطلع لك نسخة الإعلان كاملة. ولو تبي، «حرّكها فيديو ٥ ثوانٍ» وتصير موشن.</p>
 </div></section>
 
 <style>
-.plan{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.plan div{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:20px}
-.plan .t{display:inline-block;background:var(--gold);color:#2E2018;border-radius:99px;padding:2px 12px;font:600 14px "Readex Pro",sans-serif;white-space:nowrap}
-.plan h3{font-size:19px;margin:10px 0 4px}.plan p{margin:0;color:var(--soft);font-size:15px}
-.check{margin-top:22px;display:grid;gap:10px}
-.check label{display:flex;gap:12px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 16px;min-height:48px;cursor:pointer}
-.check input{width:22px;height:22px;accent-color:#6E4A34;flex:none}
-.prog{margin-top:12px;height:10px;background:var(--line);border-radius:99px;overflow:hidden}.prog i{display:block;height:100%;width:0;background:var(--brown);transition:width .3s}
+.check{display:grid;gap:10px}
+.check label{display:flex;gap:12px;align-items:center;background:var(--card);border-radius:14px;padding:12px 16px;min-height:50px;cursor:pointer;font-weight:700}
+.check input{width:22px;height:22px;accent-color:#e8743a;flex:none}
+.prog{margin-top:12px;height:10px;background:#3a2a20;border-radius:99px;overflow:hidden}.prog i{display:block;height:100%;width:0;background:var(--or);transition:width .3s}
+.small{color:var(--soft);font-size:15px;margin-top:10px}
 </style>
 <section class="band" id="practice"><div class="wrap">
-<p class="eyebrow">التطبيق العملي</p><h2>تمرين الـ١٥ دقيقة: أول فيديو لك</h2>
-<div class="plan">
-<div><span class="t">٣ دقائق</span><h3>الهدف</h3><p>اكتب هدف الفيديو وجاوب أسئلة كلود كود</p></div>
-<div><span class="t">٤ دقائق</span><h3>السكربت والصوت</h3><p>سكربت دقيقة، وتعليق صوتي من ElevenLabs</p></div>
-<div><span class="t">٥ دقائق</span><h3>التجميع</h3><p>وضع الخطة، ثم الصور والنصوص والتصدير</p></div>
-<div><span class="t">٣ دقائق</span><h3>المهارة</h3><p>احفظ كل شيء في مهارة «قالب فيديوهاتي»</p></div>
-</div>
+<h2><span class="paper">تمرين: إعلان مقهاك</span></h2>
 <div class="check" id="check">
-<label><input type="checkbox" id="c1">كتبت الهدف وجاوبت أسئلة كلود كود</label>
-<label><input type="checkbox" id="c2">السكربت جاهز في script.txt</label>
-<label><input type="checkbox" id="c3">ولّدت الصوت من ElevenLabs وسمعته</label>
-<label><input type="checkbox" id="c4">استخدمت وضع الخطة قبل التجميع</label>
-<label><input type="checkbox" id="c5">صدّرت الفيديو بالترجمة العربية والشعار</label>
-<label><input type="checkbox" id="c6">صنعت مهارة «قالب فيديوهاتي»</label>
+<label><input type="checkbox" id="c1">كتبت فكرتي بجملة في idea.txt</label>
+<label><input type="checkbox" id="c2">كلود كود كتب السكربت ورتّب المشاهد</label>
+<label><input type="checkbox" id="c3">ولّدت التعليق الصوتي وسمعته</label>
+<label><input type="checkbox" id="c4">عدّلت بالكلام: لون، عنوان، توقيت</label>
+<label><input type="checkbox" id="c5">صدّرت نسخة عرضية ونسخة طولية</label>
 </div>
 <div class="prog" aria-hidden="true"><i id="bar"></i></div>
-<p class="small" id="done" aria-live="polite">٠ من ٦ خطوات</p>
+<p class="small" id="done" aria-live="polite">٠ من ٥ خطوات</p>
 </div></section>
 
-<section class="band" id="mistakes" style="background:var(--paper)"><div class="wrap">
-<p class="eyebrow">انتبه</p><h2>أخطاء شائعة وحلولها</h2>
+<style>
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:18px;overflow:hidden;font-size:16px}
+th,td{padding:13px 16px;text-align:right;border-bottom:1px solid #3a2f28;vertical-align:top}
+th{background:var(--or);color:var(--dark);font-weight:800}
+td:first-child{font-weight:800;color:var(--paper)}td{color:var(--soft)}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;font-weight:800;color:var(--or)}}
+</style>
+<section class="band" id="mistakes" style="background:var(--bg2)"><div class="wrap">
+<h2><span class="paper">أخطاء شائعة وحلولها</span></h2>
 <div class="scroll"><table class="stack">
 <thead><tr><th>المشكلة</th><th>الحل</th></tr></thead>
 <tbody>
-<tr><td>طلبت كل شيء بأمر واحد</td><td>أسلوب الشطيرة: لقمة لقمة، وراجع كل وحدة</td></tr>
-<tr><td>ينسى هويتك كل مرة</td><td>اصنع مهارة فيها ألوانك وخطك وقالبك</td></tr>
-<tr><td>مشى في طريق غلط</td><td>اضغط Esc وصحّح بجملة، لا تنتظره يكمل</td></tr>
-<tr><td>الحروف العربية مقطّعة في الفيديو</td><td>اطلب منه يستخدم خطك font.ttf ويكتب النص من اليمين لليسار</td></tr>
-<tr><td>رصيد ElevenLabs خلص بسرعة</td><td>جرّب جملة وحدة أولاً، وما يولّد الكل إلا بعد موافقتك</td></tr>
-<tr><td>صار لك ساعتين تعدّل</td><td>ارضَ بالفوز الصغير، سكّر اللابتوب وارجع بكرة</td></tr>
+<tr><td>طلبت كل شيء بأمر واحد</td><td>خطوة خطوة: الفكرة، ثم البناء، ثم التعديل</td></tr>
+<tr><td>الحروف العربية مقطّعة</td><td>اطلب منه يستخدم خطك font.ttf ويكتب من اليمين لليسار</td></tr>
+<tr><td>مشى في طريق غلط</td><td>اضغط Esc وصحّح بجملة</td></tr>
+<tr><td>رصيد الصوت خلص بسرعة</td><td>جرّب جملة وحدة أول، وما يولّد الكل إلا بعد موافقتك</td></tr>
+<tr><td>كل إعلان من الصفر</td><td>اطلب منه يحفظ قالبك كمهارة، وكل إعلان جديد بأمر واحد</td></tr>
 </tbody>
 </table></div>
 </div></section>
 
 <style>
-.end{background:#2E2018;color:#F3E7D8;text-align:center}
-.end h2{color:#F3E7D8}.end p{color:#E6D7C4;max-width:60ch;margin:0 auto 22px}
-.btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
-.btns a{min-height:48px;display:inline-flex;align-items:center;padding:0 24px;border-radius:99px;text-decoration:none;font:600 16px "Readex Pro",sans-serif}
-.btns .y{background:#E62117;color:#fff}.btns .s{background:var(--gold);color:#2E2018}
-@media(max-width:820px){.hero .wrap,.results{grid-template-columns:1fr}.steps,.plan{grid-template-columns:repeat(2,minmax(0,1fr))}.facts{grid-template-columns:1fr}}
-@media(max-width:480px){.steps,.plan{grid-template-columns:1fr}}
+.end{text-align:center}
+.end h2{font-size:clamp(40px,6vw,64px)}
+.btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:24px}
+.btns a{min-height:50px;display:inline-flex;align-items:center;padding:0 26px;border-radius:999px;text-decoration:none;font:800 17px "Tajawal",sans-serif}
+.btns .y{background:var(--or);color:var(--dark)}.btns .s{border:2px solid var(--paper);color:var(--paper)}
 </style>
 <footer class="band end">
-<h2>١٥ دقيقة… وودّعت تطبيق المونتاج</h2>
-<p>تابعوا قناة «مجمع كلود كود» على يوتيوب لشروحات أكثر، والدورات كاملة مسجّلة في المتجر الإلكتروني.</p>
+<h2><span class="tag">ودّع</span> <span class="paper">برامج المونتاج</span></h2>
+<p style="color:var(--soft);margin:20px auto 0;max-width:56ch">تابع قناة «مجمع كلود كود» على يوتيوب. الورشة مجّانية، والدورات كاملة مسجّلة في المتجر.</p>
 <div class="btns"><a class="y" href="https://www.youtube.com/channel/UCHIkM4ydgb6QjUnEPduweRw?sub_confirmation=1" target="_blank" rel="noopener">اشترك في القناة</a><a class="s" href="https://hylhfhd96-lang.github.io/helah" target="_blank" rel="noopener">المتجر وكل الروابط</a></div>
-<p class="small" style="margin-top:22px;color:#B8A48E">المدربة هيلة فهد · مجمع كلود كود</p>
+<p style="color:#8f7c68;font-size:14px;margin-top:22px">المدربة هيله فهد · مجمع كلود كود</p>
 </footer>
 
 <script>
 {
 const P=[
-['١. الهدف','هدفي: فيديو مدته دقيقة واحدة يشرح «٣ نصائح للمذاكرة قبل الاختبار» لطالبات المتوسط، بأسلوب مرح وصوت عربي هادئ. اسألني الأسئلة اللي تحتاجها قبل ما تبدأ، ولا تنفّذ شيء الحين.'],
-['٢. السكربت','اكتب سكربت الفيديو في script.txt: مقدمة ٥ ثوانٍ، و٣ نصائح، وخاتمة فيها «اشتركوا في مجمع كلود كود». كل جملة في سطر لحالها، وجمل قصيرة تنقرأ بسهولة.'],
-['٣. الصوت','من ElevenLabs ولّد تعليقاً صوتياً عربياً للسكربت بصوت نسائي هادئ. جرّب أول جملة وأسمعني قبل ما تكمل الباقي، واحفظ الصوت في output.'],
-['٤. التجميع (بوضع الخطة)','اعمل فيديو ١٦:٩ من الصوت: خلفية بلون بيج، وعنوان كل نصيحة بخط font.ttf، وترجمة عربية متزامنة مع الكلام، وصوري من images، والشعار logo.png في البداية والنهاية. استخدم ffmpeg، وصدّر output/video.mp4.'],
-['٥. الشورت والمهارة','صدّر نسخة طولية ٩:١٦ من نفس الفيديو للشورتس. بعدها اصنع مهارة اسمها «قالب فيديوهاتي» تحفظ فيها الألوان والخط والشعار وطريقة التجميع، عشان أي فيديو جديد يطلع بنفس الشكل بأمر واحد.']
+['١. اكتب فكرتك','سوّ لي إعلان لقهوتي اسمها «قهوة الصباح». مدته ٢٠ ثانية، طولي للريلز والشورتس، بألوان بني وكريمي، وفيه: افتتاحية جذابة، وثلاث مزايا، وخاتمة فيها الموقع والرقم. اسألني اللي تحتاجه قبل ما تبدأ.'],
+['٢. كلود كود يبنيه','ابنِ الإعلان: قسّمه مشاهد، واكتب نص كل مشهد بخط font.ttf، وحط الشعار logo.png، وحرّك العناصر بحركة ناعمة، وولّد تعليق صوتي عربي من ElevenLabs، وركّب كل شيء بـ ffmpeg. أرني أول مشهد قبل ما تكمل.'],
+['٣. عدّل بالكلام','غيّر لون الخلفية لبني أغمق، وكبّر العنوان، وقصّر المشهد الثاني ثانيتين، وخلّ الحركة أسرع شوي. بعدها صدّر نسخة طولية ونسخة عرضية في output.'],
+['٤. احفظه قالب','احفظ كل الإعدادات (الألوان والخط والشعار والحركة وطريقة التجميع) كمهارة اسمها «قالب إعلاناتي»، عشان أي إعلان جديد يطلع بنفس الشكل بأمر واحد.']
 ];
 const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 document.getElementById('plist').innerHTML=P.map(([t,x])=>'<p class="ptitle">'+esc(t)+'</p><div class="prompt"><button class="copy" type="button">نسخ</button>'+esc(x)+'</div>').join('');
-for(const t of document.querySelectorAll('.stack tbody tr')){const hs=t.closest('table').querySelectorAll('th');[...t.cells].forEach((c,i)=>{if(!c.dataset.l&&hs[i])c.dataset.l=hs[i].textContent;});}
+for(const t of document.querySelectorAll('.stack tbody tr')){const hs=t.closest('table').querySelectorAll('th');[...t.cells].forEach((c,i)=>{if(hs[i])c.dataset.l=hs[i].textContent;});}
 for(const b of document.querySelectorAll('.copy')){
   b.addEventListener('click',async()=>{
-    const txt=b.parentElement.textContent.replace(b.textContent,'').trim();
-    const old=b.textContent;
+    const txt=b.parentElement.textContent.replace(b.textContent,'').trim(),old=b.textContent;
     try{await navigator.clipboard.writeText(txt);b.textContent='تم النسخ';}
     catch(e){const r=document.createRange();r.selectNodeContents(b.parentElement);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='حدّد ثم انسخ';}
     setTimeout(()=>{b.textContent=old;},1800);
@@ -294,8 +250,8 @@ for(const b of document.querySelectorAll('.copy')){
 }
 const AR='٠١٢٣٤٥٦٧٨٩',ar=n=>String(n).replace(/\d/g,d=>AR[d]);
 const boxes=[...document.querySelectorAll('#check input')];
-const upd=()=>{const n=boxes.filter(x=>x.checked).length;document.getElementById('bar').style.width=(n/boxes.length*100)+'%';document.getElementById('done').textContent=ar(n)+' من '+ar(boxes.length)+' خطوات'+(n===boxes.length?' · أحسنت!':'');try{localStorage.setItem('cc15-check',JSON.stringify(boxes.map(x=>x.checked)));}catch(e){}};
-try{const s=JSON.parse(localStorage.getItem('cc15-check')||'[]');boxes.forEach((x,i)=>x.checked=!!s[i]);}catch(e){}
+const upd=()=>{const n=boxes.filter(x=>x.checked).length;document.getElementById('bar').style.width=(n/boxes.length*100)+'%';document.getElementById('done').textContent=ar(n)+' من '+ar(boxes.length)+' خطوات'+(n===boxes.length?' · أحسنت!':'');try{localStorage.setItem('montage-check',JSON.stringify(boxes.map(x=>x.checked)));}catch(e){}};
+try{const s=JSON.parse(localStorage.getItem('montage-check')||'[]');boxes.forEach((x,i)=>x.checked=!!s[i]);}catch(e){}
 boxes.forEach(x=>x.addEventListener('change',upd));upd();
 }
 </script>
