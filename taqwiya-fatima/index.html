@@ -60,12 +60,36 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:10px 8px;
 .ppl div{background:var(--teal2);border-radius:16px;padding:12px}.ppl small{display:block;color:var(--mut);font-weight:700}.ppl b{font-size:19px;color:var(--ink)}
 .two{justify-content:center}.two .btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;flex:1 1 200px}
 .foot{text-align:center;color:var(--mut);font-size:14px;margin-top:24px;line-height:1.9}
+.bar2{position:fixed;inset:auto 0 0 0;z-index:5;background:var(--ink);color:#fff;box-shadow:0 -6px 20px rgba(0,0,0,.15)}
+.bar2 .in{max-width:1100px;margin:auto;padding:8px 14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.bar2 img{height:40px;width:auto}
+.bar2 .sch{font-size:13.5px;line-height:1.5;flex:1 1 230px}.bar2 .sch b{font-size:14.5px}
+.bar2 .mot{flex:2 1 240px;text-align:center;font-weight:800;color:var(--gold);transition:opacity .5s;font-size:15px}
+.bar2 .live{font-size:13px;opacity:.9;white-space:nowrap}.bar2 .live i{display:inline-block;width:9px;height:9px;border-radius:50%;background:#3ddc97;margin-left:6px;animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.3}}
+.bar2 .acts{display:flex;gap:8px}.bar2 button{border:0;border-radius:12px;padding:9px 14px;min-height:42px;font-weight:800;background:rgba(255,255,255,.14);color:#fff}
+.bar2 button.g{background:var(--gold);color:var(--ink)}
+body{padding-bottom:150px}
+#rep{display:none}
+@media print{body{background:#fff;padding:0}header,main,.bar2{display:none!important}#rep{display:block;padding:10mm}
+ #rep table{font-size:12px}#rep th{background:#e7f4f0!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+.rh{display:flex;align-items:center;gap:18px;border-bottom:3px solid var(--teal);padding-bottom:12px;margin-bottom:14px}
+.rh img{width:120px;height:auto}.rh h2{margin:0;color:var(--ink)}.rh p{margin:2px 0;color:var(--mut)}
+@media (max-width:640px){.bar2 .sch{display:none}.bar2 img{height:32px}body{padding-bottom:130px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap"><div><h1>تقوية لغتي سادس في ١٠ أيام</h1><small>المعلمة فاطمة الصعب • استعدادًا للاختبارات المركزية</small></div><span class="chip" id="who"></span></div></header>
 <main id="app"></main>
+<div id="rep" aria-hidden="true"></div>
+<footer class="bar2" role="contentinfo"><div class="in">
+ <img src="logo-white.png" alt="شعار وزارة التعليم" width="44" height="40">
+ <div class="sch"><b>الابتدائية الثالثة والسبعون بمكة المكرمة</b><br>قائدة المدرسة: أ. عبير الحربي • معلمة المادة: أ. فاطمة الصعب</div>
+ <div class="mot" id="mot" aria-live="polite"></div>
+ <div class="live"><i></i><span id="clk"></span><br><span id="upd">آخر تحديث: —</span></div>
+ <div class="acts"><button id="bx">⬇️ تصدير التقرير</button><button class="g" id="bp">🖨️ طباعة</button></div>
+</div></footer>
 <script>
 const SB='https://sockgjupsxzmmuijavpk.supabase.co',KEY='sb_publishable_8v14AHAvwWOqF-2D7mfiKg_Fh6psc3R';
 const BANK=[{"src":"el1","t":"mcq","q":"(تاريخ الحجّ العريق)، ضدُّ كلمة «العريق» في العبارة هو:","o":["الحديث","العميق","القديم","العتيق"],"a":0,"skill":"read","id":0},{"src":"el1","t":"mcq","q":"(شاركت جهاتٌ وطنية في معرض الحج)، (الجهة الصحية تعدّ الأبرز في المعرض)، العبارتان تمثّلان على الترتيب:","o":["رأي – رأي","حقيقة – رأي","حقيقة – حقيقة","رأي – حقيقة"],"a":1,"skill":"read","id":1},{"src":"el1","t":"mcq","q":"قال الشاعر في عمر بن الخطاب رضي الله عنه: «فوقَ الثرى تحتَ ظلِّ الدوحِ مشتملًا». المعنى الذي يدل عليه (فوق الثرى) هو:","o":["الفقر","الضعف","الزهد","الكِبْر"],"a":2,"skill":"read","id":2},{"src":"el1","t":"mcq","q":"«فهانَ في عينِهِ ما كانَ يُكبِرُهُ مِنَ الأكاسرِ». الشعور الذي انتاب رسول كسرى تجاه ملوك الفرس:","o":["التباهي بعد التواضع","الإعجاب والتقدير","التعظيم والتهويل","الاستصغار بعد الإكبار"],"a":3,"skill":"read","id":3},{"src":"el1","t":"mcq","q":"«الخدمات الوقائية» هي الخدمات التي:","o":["تمنع المرض قبل حدوثه","تعالج المرضى","تنقل المصابين","تقدّم الطعام"],"a":0,"skill":"read","id":4},{"src":"el1","t":"tf","q":"تُعدّ مكة المكرمة قلبَ العالم الإسلامي.","a":0,"skill":"read","id":5},{"src":"el1","t":"tf","q":"جعلت رؤية ٢٠٣٠ خدمة ضيوف الرحمن محورًا رئيسًا ضمن أهدافها.","a":0,"skill":"read","id":6},{"src":"el2","t":"mcq","q":"الجملة المشتملة على أسلوب مدح:","o":["ما أجملَ الطبيعة!","نِعْمَ الطالبُ المتفوق","صالحٌ صديقٌ وفيّ","الأمانةُ صفةٌ محمودة"],"a":1,"skill":"style","id":7},{"src":"el2","t":"mcq","q":"(يا بُنيَّ، بِئسَ الخُلُقُ الغدرُ)، المخصوص بالذم في الجملة:","o":["بئس","يا بني","الغدر","الخلق"],"a":2,"skill":"style","id":8},{"src":"el2","t":"mcq","q":"(نِعمَ القدوةُ أبي)، نوع الأسلوب:","o":["مدح","ذم","تحذير","إغراء"],"a":0,"skill":"style","id":9},{"src":"el2","t":"mcq","q":"أسلوب التحذير في الجمل الآتية هو:","o":["إيّاك والكذبَ","الصدقَ الصدقَ","الصدقُ منجاة","الكذبُ مذموم"],"a":0,"skill":"style","id":10},{"src":"el2","t":"mcq","q":"(الاجتهادَ الاجتهادَ؛ فإنه طريق النجاح)، نوع الأسلوب:","o":["تحذير","إغراء","مدح","ذم"],"a":1,"skill":"style","id":11},{"src":"el2","t":"mcq","q":"(صارَ المطرُ غزيرًا)، الفعل الناسخ «صار» يفيد:","o":["التمني","التوكيد","التحوّل","الترجي"],"a":2,"skill":"kana","id":12},{"src":"el2","t":"mcq","q":"(صارَ الجوُّ حارًّا)، علامة إعراب اسم صار:","o":["الضمة","الفتحة","الألف","الواو"],"a":0,"skill":"kana","id":13},{"src":"el2","t":"mcq","q":"(الرسامون مبدعون)، الكتابة الصحيحة بعد دخول «كان»:","o":["كان الرسامون مبدعونَ","كان الرسامين مبدعونَ","كان الرسامون مبدعينَ","كان الرسامين مبدعينَ"],"a":2,"skill":"kana","id":14},{"src":"el2","t":"mcq","q":"(كأنَّ المعلمَ شمسٌ تضيءُ عقولَ المتعلمين)، خبر «كأنّ»:","o":["شمس","المتعلمين","المعلم","عقول"],"a":0,"skill":"inna","id":15},{"src":"el2","t":"mcq","q":"(ليتَ الزائرين مدركون قيمةَ القراءة)، خبر «ليت»:","o":["الزائرين","مدركون","قيمة","القراءة"],"a":1,"skill":"inna","id":16},{"src":"el2","t":"mcq","q":"(إنَّ القائدَيْنِ شريكان في صنع القرار)، علامة نصب «القائدين»:","o":["الفتحة","الألف","الكسرة","الياء"],"a":3,"skill":"kana","id":17},{"src":"el2","t":"mcq","q":"(ليسَ المعروفُ ضائعًا جزاؤه)، اسم «ليس»:","o":["المعروف","ضائعًا","جزاؤه","ليس"],"a":0,"skill":"kana","id":18},{"src":"el2","t":"tf","q":"(لعلّ المكتباتِ مزدحمة): تُعرب «المكتبات» اسم لعلّ منصوب وعلامة نصبه الفتحة.","a":1,"skill":"inna","id":19},{"src":"el2","t":"tf","q":"(الطالبُ المجتهدُ محبوبٌ لدى الجميع): اسم المفعول في الجملة كلمة «الجميع».","a":1,"skill":"deriv","id":20},{"src":"el2","t":"tf","q":"(لعلّ الحقَّ منتصرٌ): جملة فيها حرف ناسخ يفيد الترجّي.","a":0,"skill":"inna","id":21},{"src":"el3","t":"mcq","q":"(اشتريتُ من السوق فرّامة)، نوع المشتق «فرّامة»:","o":["اسم فاعل","اسم مفعول","اسم آلة","اسم مكان"],"a":2,"skill":"deriv","id":22},{"src":"el3","t":"mcq","q":"(الحاسوبُ وسيلةٌ رئيسة في التعليم عن بُعد)، اسم الآلة في العبارة:","o":["الحاسوب","وسيلة","رئيسة","التعليم"],"a":0,"skill":"deriv","id":23},{"src":"el3","t":"mcq","q":"(نستخدم المِنجل لقطع الأعشاب)، وزن اسم الآلة «منجل»:","o":["مِفعال","فعّالة","فاعِلة","مِفعَل"],"a":3,"skill":"deriv","id":24},{"src":"el3","t":"mcq","q":"(كافلُ اليتيم موعودٌ بالجنة)، نوع المشتق «موعود»:","o":["اسم فاعل","اسم مفعول","اسم آلة","اسم مكان"],"a":1,"skill":"deriv","id":25},{"src":"el3","t":"mcq","q":"اسم الفاعل واسم المفعول من الفعل «نَصَرَ»:","o":["ناصر – منصور","نصير – منصور","ناصر – نصير","منصور – ناصر"],"a":0,"skill":"deriv","id":26},{"src":"el3","t":"mcq","q":"(...... عباس صحابيٌّ جليل)، (خالدُ ...... الوليد قائدٌ عظيم)، الكلمتان الصحيحتان على الترتيب:","o":["ابن – بن","بن – بن","بن – ابن","ابن – ابن"],"a":0,"skill":"deriv","id":27},{"src":"el3","t":"mcq","q":"(أخبرَ المجتهدُ والديه بالتفوق)، الفعل «أخبر» همزته همزة قطع لأنه:","o":["ثلاثي","رباعي","خماسي","سداسي"],"a":1,"skill":"spell","id":28},{"src":"el3","t":"mcq","q":"رُسمت الهمزة المتوسطة في «يأكل» على الألف؛ لأنّ الهمزة ساكنة وما قبلها:","o":["مضموم","مكسور","مفتوح","ساكن"],"a":2,"skill":"spell","id":29},{"src":"el3","t":"mcq","q":"الكلمة المنتهية بهمزة متطرفة على السطر هي:","o":["اللؤلؤ","الهدوء","قارئ","قرأ"],"a":1,"skill":"spell","id":30},{"src":"el3","t":"mcq","q":"(همّة السعوديين لا تعرف التباطؤ)، كُتبت الهمزة المتطرفة على واو لأن ما قبلها:","o":["ساكن","مكسور","مضموم","مفتوح"],"a":2,"skill":"spell","id":31},{"src":"el3","t":"mcq","q":"(تتطلع المملكة إلى رؤية طموحة)، نوع الهمزة في «رؤية»:","o":["متطرفة","متوسطة","وصل","قطع"],"a":1,"skill":"spell","id":32},{"src":"el3","t":"mcq","q":"المفردة التي رُسمت همزتها رسمًا خاطئًا هي:","o":["أبن","أحمد","أشرف","أسعد"],"a":0,"skill":"spell","id":33},{"src":"el3","t":"tf","q":"الحروف (ب، ت، ث) تُكتب نازلة عن السطر عند رسمها بخط النسخ.","a":1,"skill":"spell","id":34},{"src":"el3","t":"tf","q":"أسماء الآلة: السيف والرمح والقلم، تعدّ أسماء آلة سماعية.","a":0,"skill":"deriv","id":35},{"src":"el3","t":"tf","q":"(تقفُ خلفَ المجتمعِ القويّ امرأةٌ صالحة): كُتبت «امرأة» كتابة إملائية صحيحة.","a":0,"skill":"spell","id":36},{"src":"lb1","t":"mcq","q":"(الإهمالَ والكسلَ فإنهما مهلكان)، نوع الأسلوب اللغوي:","o":["استفهام","تحذير","إغراء","نداء"],"a":1,"skill":"style","id":37},{"src":"lb1","t":"mcq","q":"الجملة التي اشتملت على أسلوب إغراء:","o":["الصدقَ الصدقَ فإنه محمود","إيّاكَ والكذبَ","بِئسَ قرينُ السوء","نِعْمَ القائدُ الشجاعُ"],"a":0,"skill":"style","id":38},{"src":"lb1","t":"mcq","q":"(نِعْمَ الخُلُقُ الأمانةُ)، الفاعل في الجملة:","o":["نِعْمَ","الخُلُق","الأمانة","غير ذلك"],"a":1,"skill":"style","id":39},{"src":"lb1","t":"mcq","q":"الجملة التي اشتملت على أسلوب ذم:","o":["نِعْمَ القائدُ الشجاعُ محمد","بِئسَ قرينُ السوء","الصدقُ منجاة","إيّاكَ والتكبّر"],"a":1,"skill":"style","id":40},{"src":"lb1","t":"tf","q":"(التكبّرَ التكبّرَ؛ حتى لا يكرهك الناس): الأسلوب اللغوي في الجملة ذم.","a":1,"skill":"style","id":41},{"src":"lb1","t":"tf","q":"(الوفاءَ الوفاءَ): أسلوب إغراء.","a":0,"skill":"style","id":42},{"src":"lb2","t":"mcq","q":"اسم الآلة من الفعل (نَشَرَ):","o":["ناشِر","منشور","منشار","النشر"],"a":2,"skill":"deriv","id":43},{"src":"lb2","t":"mcq","q":"كلمة «شاهِد» على وزن:","o":["فاعِل","مفعول","فَعْل","أَفْعَل"],"a":0,"skill":"deriv","id":44},{"src":"lb2","t":"mcq","q":"(الصادقُ يُعرَفُ بصدقه)، اسم المفعول من الفعل الذي تحته خط:","o":["عارِف","معرِفة","معروف","أعرف"],"a":2,"skill":"deriv","id":45},{"src":"lb2","t":"mcq","q":"وزن اسم الآلة «مِطْحَنة»:","o":["مِفْعال","مِفْعَلة","مَفْعُول","فاعِل"],"a":1,"skill":"deriv","id":46},{"src":"lb2","t":"tf","q":"اسم الفاعل من الفعل الثلاثي يُصاغ على وزن «فاعِل».","a":0,"skill":"deriv","id":47},{"src":"lb2","t":"tf","q":"(البطلُ مرفوعُ الرأس): اسم المفعول في الجملة كلمة «الرأس».","a":1,"skill":"deriv","id":48},{"src":"lb3","t":"mcq","q":"ليس المطرُ ......","o":["غزيرٌ","غزيرًا","غزيرٍ","غزيرون"],"a":1,"skill":"kana","id":49},{"src":"lb3","t":"mcq","q":"(صارت الأبنيةُ عاليةً وشامخةً)، اسم صار:","o":["الأبنية","عالية","شامخة","صارت"],"a":0,"skill":"kana","id":50},{"src":"lb3","t":"mcq","q":"«ليس» فعل ناسخ من أخوات كان يفيد:","o":["الإثبات","النفي","التحوّل","التشبيه"],"a":1,"skill":"kana","id":51},{"src":"lb3","t":"mcq","q":"كان الطلابُ ......","o":["مبدعون","مبدعان","مبدعين","مبدعٌ"],"a":2,"skill":"kana","id":52},{"src":"lb3","t":"tf","q":"«كان» تفيد اتصاف المبتدأ بالخبر في الماضي.","a":0,"skill":"kana","id":53},{"src":"lb3","t":"tf","q":"(صار السعوديون مبدعين): «السعوديون» اسم صار مرفوع وعلامة رفعه الضمة.","a":1,"skill":"kana","id":54},{"src":"lb4","t":"mcq","q":"الحرف الناسخ الذي يدل على التشبيه:","o":["إنّ","كأنّ","ليت","لعلّ"],"a":1,"skill":"inna","id":55},{"src":"lb4","t":"mcq","q":"(إنّ أخاك رجلٌ كريم)، إعراب «أخاك»:","o":["اسم إنّ منصوب","اسم إنّ مجرور","خبر إنّ مرفوع","خبر إنّ منصوب"],"a":0,"skill":"inna","id":56},{"src":"lb4","t":"mcq","q":"(لعلّ العاملين مدركون قيمة علمهم)، علامة نصب اسم لعلّ:","o":["الفتحة","الياء","الكسرة","الألف"],"a":1,"skill":"inna","id":57},{"src":"lb4","t":"mcq","q":"ليتَ ...... مدركون قيمة القراءة.","o":["الزائرين","الزائرون","الزائرات","الزائر"],"a":0,"skill":"inna","id":58},{"src":"lb4","t":"tf","q":"«لعلّ» حرف ناسخ يفيد التمنّي.","a":1,"skill":"inna","id":59},{"src":"lb4","t":"tf","q":"(ليتَ المتنزّهَ مهتمٌّ بنظافة الشواطئ): خبر ليت كلمة «مهتمّ».","a":0,"skill":"inna","id":60},{"t":"mcq","skill":"read","q":"الفكرة الرئيسة للنص:","o":["فوائد القراءة اليومية","تاريخ المكتبات","أنواع الكتب","أسعار الكتب"],"a":0,"src":"new","id":61},{"t":"mcq","skill":"read","q":"مرادف كلمة «تُنمّي» في النص:","o":["تُضعف","تزيد","تُخفي","تُنهي"],"a":1,"src":"new","id":62},{"t":"mcq","skill":"read","q":"ضدّ كلمة «الملل»:","o":["التعب","الحماس","الكسل","النوم"],"a":1,"src":"new","id":63},{"t":"mcq","skill":"read","q":"بحسب النص، كم دقيقة يكفي أن يقرأ الطالب يوميًا؟","o":["خمس دقائق","عشرون دقيقة","ساعتان","ثلاث ساعات"],"a":1,"src":"new","id":64},{"t":"mcq","skill":"read","q":"(القراءة أجمل هواية) هذه العبارة تمثل:","o":["حقيقة","رأيًا","سؤالًا","أمرًا"],"a":1,"src":"new","id":65},{"t":"mcq","skill":"read","q":"نستنتج من النص أنّ الكاتب يدعو إلى:","o":["ترك القراءة","القراءة في الإجازة فقط","جعل القراءة عادة يومية","قراءة كتاب واحد في السنة"],"a":2,"src":"new","id":66},{"t":"tf","skill":"read","q":"ذكر النص أن القراءة تُنمّي الخيال.","a":0,"src":"new","id":67},{"t":"tf","skill":"read","q":"يرى الكاتب أن القراءة مضيعة للوقت.","a":1,"src":"new","id":68},{"t":"mcq","skill":"style","q":"(الأمانةَ الأمانةَ)، نوع الأسلوب:","o":["تحذير","إغراء","مدح","ذم"],"a":1,"src":"new","id":69},{"t":"mcq","skill":"style","q":"(إيّاكَ والغيبةَ)، نوع الأسلوب:","o":["إغراء","تحذير","ذم","مدح"],"a":1,"src":"new","id":70},{"t":"mcq","skill":"style","q":"(بِئسَ الصديقُ الخائنُ)، المخصوص بالذم:","o":["بئس","الصديق","الخائن","لا يوجد"],"a":2,"src":"new","id":71},{"t":"mcq","skill":"style","q":"(نِعْمَ الرجلُ الصادقُ)، الفاعل:","o":["نعم","الرجل","الصادق","لا يوجد"],"a":1,"src":"new","id":72},{"t":"tf","skill":"style","q":"(النارَ النارَ) أسلوب إغراء.","a":1,"src":"new","id":73},{"t":"mcq","skill":"kana","q":"(أصبح الجوُّ ......)، الكلمة المناسبة:","o":["جميلٌ","جميلًا","جميلٍ","جميلان"],"a":1,"src":"new","id":74},{"t":"mcq","skill":"kana","q":"خبر كان يكون:","o":["مرفوعًا","منصوبًا","مجرورًا","مجزومًا"],"a":1,"src":"new","id":75},{"t":"mcq","skill":"kana","q":"(كان المهندسون ......)، الكلمة المناسبة:","o":["مبدعون","مبدعين","مبدعان","مبدعٌ"],"a":1,"src":"new","id":76},{"t":"mcq","skill":"kana","q":"(ما زال المطرُ نازلًا)، اسم ما زال:","o":["ما زال","المطر","نازلًا","لا يوجد"],"a":1,"src":"new","id":77},{"t":"tf","skill":"kana","q":"«صار» من أخوات كان وتفيد التحوّل.","a":0,"src":"new","id":78},{"t":"mcq","skill":"inna","q":"(لعلّ ...... قادمٌ)، الكلمة المناسبة:","o":["الفرجُ","الفرجَ","الفرجِ","فرجٌ"],"a":1,"src":"new","id":79},{"t":"mcq","skill":"inna","q":"الحرف الناسخ الذي يفيد التمنّي:","o":["إنّ","لعلّ","ليت","كأنّ"],"a":2,"src":"new","id":80},{"t":"mcq","skill":"inna","q":"(إنّ المسلمين ......)، الكلمة المناسبة:","o":["متحابين","متحابون","متحابان","متحابًا"],"a":1,"src":"new","id":81},{"t":"mcq","skill":"inna","q":"اسم إنّ يكون:","o":["مرفوعًا","منصوبًا","مجرورًا","مجزومًا"],"a":1,"src":"new","id":82},{"t":"tf","skill":"inna","q":"«إنّ» تفيد التوكيد.","a":0,"src":"new","id":83},{"t":"mcq","skill":"deriv","q":"اسم الفاعل من «كتب»:","o":["مكتوب","كاتب","مكتب","كتاب"],"a":1,"src":"new","id":84},{"t":"mcq","skill":"deriv","q":"اسم المفعول من «سمع»:","o":["سامع","سماع","مسموع","سميع"],"a":2,"src":"new","id":85},{"t":"mcq","skill":"deriv","q":"اسم الآلة على وزن مِفعال:","o":["مِبرد","مِفتاح","مِكنسة","مكتوب"],"a":1,"src":"new","id":86},{"t":"mcq","skill":"deriv","q":"(الكتابُ مفيدٌ للقارئ)، اسم الفاعل:","o":["الكتاب","مفيد","القارئ","لا يوجد"],"a":2,"src":"new","id":87},{"t":"tf","skill":"deriv","q":"«مِكنسة» اسم آلة على وزن مِفعَلة.","a":0,"src":"new","id":88},{"t":"mcq","skill":"spell","q":"الكلمة الصحيحة إملائيًّا:","o":["مسؤول","مسئول","مسأول","مسوول"],"a":0,"src":"new","id":89},{"t":"mcq","skill":"spell","q":"الهمزة في «سُئِل» كُتبت على نبرة لأنها:","o":["ساكنة بعد فتح","مكسورة","مفتوحة بعد فتح","مضمومة بعد ضم"],"a":1,"src":"new","id":90},{"t":"mcq","skill":"spell","q":"(محمدُ ...... عبدالله نبيّنا)، الكلمة المناسبة:","o":["ابن","بن","إبن","أبن"],"a":1,"src":"new","id":91},{"t":"mcq","skill":"spell","q":"الهمزة المتطرفة على الياء في كلمة:","o":["شاطئ","بطء","جزء","ملجأ"],"a":0,"src":"new","id":92},{"t":"tf","skill":"spell","q":"همزة «استخرج» همزة وصل.","a":0,"src":"new","id":93},{"t":"tf","skill":"spell","q":"تُكتب الهمزة في «يأمر» على الألف لأنها ساكنة بعد فتح.","a":0,"src":"new","id":94}];
@@ -91,6 +115,32 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 function shuffle(a,seed){a=a.slice();let x=seed||Date.now();for(let i=a.length-1;i>0;i--){x=(x*9301+49297)%233280;const j=Math.floor(x/233280*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function pick(sk,n,seed){return shuffle(BANK.filter(q=>q.skill===sk),seed).slice(0,n)}
 function mixed(n,seed){const per=Math.ceil(n/6);let o=[];Object.keys(SK).forEach((k,i)=>o=o.concat(pick(k,per,seed+i)));return shuffle(o,seed).slice(0,n)}
+const MOT=['كل يوم خطوة… واليوم ١٠ أنتِ جاهزة 🌟','التكرار يصنع الإتقان 💪','غلطة اليوم درس لبكرة ✨','لغتي هويتي، وأنا أتقنها 📚','ثقي بنفسك، أنتِ قدها 🌷','عشرون دقيقة قراءة كل يوم تصنع الفرق 📖','المركزي فرصة تبيّنين فيها تميزك 🏅'];
+let mi=0;function rot(){const m=$('#mot');m.style.opacity=0;setTimeout(()=>{m.textContent=MOT[mi++%MOT.length];m.style.opacity=1},450)}
+const fmtT=d=>d.toLocaleTimeString('ar-SA',{hour:'2-digit',minute:'2-digit'});
+function tick(){const d=new Date();$('#clk').textContent=d.toLocaleDateString('ar-SA',{weekday:'long',day:'numeric',month:'long'})+' • '+fmtT(d)}
+function stamp(){$('#upd').textContent='آخر تحديث: '+fmtT(new Date())}
+let TD=null,TCODE=null,TTIMER=null;
+function reportHTML(){
+  const today=new Date().toLocaleDateString('ar-SA',{year:'numeric',month:'long',day:'numeric'});
+  const head=(t)=>`<div class="rh"><img src="logo-teal.png" alt=""><div><h2>${t}</h2><p>الابتدائية الثالثة والسبعون بمكة المكرمة • لغتي سادس</p><p>معلمة المادة: أ. فاطمة الصعب • قائدة المدرسة: أ. عبير الحربي • ${today}</p></div></div>`;
+  if(location.hash==='#teacher'&&TD){const {L,grp,weak}=TD;
+    return head('تقرير برنامج التقوية (١٠ أيام)')+`<p><b>عدد الطالبات: ${A(L.length)}</b> — 🟢 ${A(L.filter(s=>grp(s)==='🟢').length)} • 🟡 ${A(L.filter(s=>grp(s)==='🟡').length)} • 🔴 ${A(L.filter(s=>grp(s)==='🔴').length)}</p>
+    <table><thead><tr><th>الطالبة</th><th>الفصل</th><th>المجموعة</th><th>الأيام</th>${[...Array(10)].map((_,i)=>`<th>ي${A(i+1)}</th>`).join('')}<th>أضعف مهارة</th></tr></thead><tbody>${L.map(s=>`<tr><td>${esc(s.name)}</td><td>${esc(s.klass)}</td><td>${grp(s)}</td><td>${A(Object.keys(s.days).length)}/١٠</td>${[...Array(10)].map((_,i)=>{const d=s.days[i+1];return `<td>${d?A(d[0])+'/'+A(d[1]):'—'}</td>`}).join('')}<td>${weak(s)}</td></tr>`).join('')}</tbody></table>`}
+  if(st.name){const g=group();
+    return head('تقرير الطالبة: '+esc(st.name)+' — الفصل '+esc(st.klass))+`<p><b>الأيام المنجزة: ${A(Object.keys(st.done||{}).length)} من ١٠</b>${g?' — المستوى: '+g[0]:''}</p>
+    <table><thead><tr><th>اليوم</th><th>الموضوع</th><th>الدرجة</th></tr></thead><tbody>${DAYS.map((d,i)=>{const r=st.done&&st.done[i+1];return `<tr><td>${A(i+1)}</td><td>${d.t}</td><td>${r?A(r.score)+' من '+A(r.total):'لم يُنجز'}</td></tr>`}).join('')}</tbody></table>
+    <h3>مستوى المهارات</h3>${skillBars(st.skills||{})||'<p class="muted">لا توجد نتائج بعد</p>'}`}
+  return null;
+}
+function doPrint(){const h=reportHTML();if(!h){alertBox(location.hash==='#teacher'?'اعرضي النتائج أول':'سجّلي دخولك أول');return}$('#rep').innerHTML=h;setTimeout(()=>print(),150)}
+function doExport(){
+  if(location.hash==='#teacher'){if(!TD){alertBox('اعرضي النتائج أول');return}$('#csv').click();return}
+  const h=reportHTML();if(!h){alertBox('سجّلي دخولك أول');return}
+  const css=[...document.querySelectorAll('style')].map(x=>x.textContent).join('');
+  const doc='<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>تقرير '+esc(st.name)+'</title><link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&display=swap" rel="stylesheet"><base href="'+location.href.split('#')[0]+'"><style>'+css+' #rep{display:block!important;max-width:900px;margin:20px auto;background:#fff;padding:24px;border-radius:16px}body{padding:0}</style></head><body><div id="rep">'+h+'</div></body></html>';
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([doc],{type:'text/html'}));a.download='تقرير-'+st.name+'.html';a.click();
+}
 function render(){
   if(location.hash==='#teacher') return teacher();
   $('#who').textContent=st.name?('👋 '+st.name+' • '+st.klass):'';
@@ -99,7 +149,7 @@ function render(){
 }
 window.onhashchange=render;
 function login(){
-  $('#app').innerHTML=`<div class="card school"><img src="moe-logo.png" alt="وزارة التعليم" width="150" height="137">
+  $('#app').innerHTML=`<div class="card school"><img src="logo-teal.png" alt="وزارة التعليم" width="150" height="137">
   <div class="sname">الابتدائية الثالثة والسبعون بمكة المكرمة</div>
   <div class="ppl"><div><small>معلمة المادة</small><b>أ. فاطمة الصعب</b></div><div><small>قائدة المدرسة</small><b>أ. عبير الحربي</b></div></div>
   <div class="row two"><a class="btn" href="#s" id="gs">👩‍🎓 دخول الطالبة</a><a class="btn ghost" href="#teacher">👩‍🏫 لوحة المعلمة</a></div></div>
@@ -167,7 +217,7 @@ function quiz(qs,day,d){
     st.wrong=[...new Set((st.wrong||[]).filter(id=>!qs.some(q=>q.id===id)||wrong.includes(id)).concat(wrong))];
     st.skills=st.skills||{};Object.keys(sk).forEach(s=>{const o=st.skills[s]||[0,0];st.skills[s]=[o[0]+sk[s][0],o[1]+sk[s][1]]});save();
     fetch(SB+'/rest/v1/tq_attempts',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json',Prefer:'return=minimal'},
-      body:JSON.stringify({student:st.name,klass:st.klass,day,score,total:qs.length,skills:sk})}).catch(()=>{});
+      body:JSON.stringify({student:st.name,klass:st.klass,day,score,total:qs.length,skills:sk})}).then(r=>{if(r.ok)stamp()}).catch(()=>{});
     const p=Math.round(100*score/qs.length);
     box.innerHTML=`<h2 style="margin-top:0">${p>=80?'🌟 رائعة!':p>=50?'👍 زينة، كمّلي!':'💪 لا تستسلمين!'}</h2><p style="font-size:22px;font-weight:800">درجتك: ${A(score)} من ${A(qs.length)}</p>${skillBars(sk)}
     ${day===1?`<p>مجموعتك: <span class="grp ${group()[1]}">${group()[0]}</span></p>`:''}
@@ -177,7 +227,7 @@ function quiz(qs,day,d){
   }
   show();
 }
-const LOGO=new Image();LOGO.src='moe-logo.png';
+const LOGO=new Image();LOGO.src='logo-teal.png';
 function cert(score,total){
   const c=document.createElement('canvas');c.width=1600;c.height=1130;const x=c.getContext('2d');
   x.fillStyle='#fbf8f0';x.fillRect(0,0,1600,1130);x.strokeStyle='#0b3b43';x.lineWidth=18;x.strokeRect(40,40,1520,1050);x.strokeStyle='#e8b43c';x.lineWidth=6;x.strokeRect(75,75,1450,980);
@@ -196,13 +246,16 @@ function cert(score,total){
 }
 async function teacher(){
   $('#who').textContent='لوحة المعلمة';
-  $('#app').innerHTML=`<div class="card school"><img src="moe-logo.png" alt="وزارة التعليم" width="110" height="100"><div class="sname">الابتدائية الثالثة والسبعون بمكة المكرمة</div><p class="muted" style="margin:4px 0 0">المعلمة فاطمة الصعب • القائدة عبير الحربي</p></div><div class="card"><h2 style="margin-top:0">لوحة المتابعة</h2><label for="cd">رمز المعلمة</label><input id="cd" type="password" autocomplete="off"><button class="btn" id="ld" style="margin-top:12px">عرض النتائج</button> <span class="fb" id="er" style="color:var(--red)"></span></div><div id="res"></div><p class="foot"><a href="#" style="color:var(--teal)" onclick="location.hash='';return false">→ صفحة الطالبات</a></p>`;
-  $('#ld').onclick=async()=>{
-    $('#er').textContent='جارٍ التحميل…';
-    try{const r=await fetch(SB+'/rest/v1/rpc/tq_dashboard',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify({p_code:$('#cd').value})});
+  $('#app').innerHTML=`<div class="card school"><img src="logo-teal.png" alt="وزارة التعليم" width="110" height="100"><div class="sname">الابتدائية الثالثة والسبعون بمكة المكرمة</div><p class="muted" style="margin:4px 0 0">المعلمة فاطمة الصعب • القائدة عبير الحربي</p></div><div class="card"><h2 style="margin-top:0">لوحة المتابعة</h2><label for="cd">رمز المعلمة</label><input id="cd" type="password" autocomplete="off"><button class="btn" id="ld" style="margin-top:12px">عرض النتائج</button> <span class="fb" id="er" style="color:var(--red)"></span></div><div id="res"></div><p class="foot"><a href="#" style="color:var(--teal)" onclick="location.hash='';return false">→ صفحة الطالبات</a></p>`;
+  async function load(code,quiet){
+    if(!quiet)$('#er').textContent='جارٍ التحميل…';
+    try{const r=await fetch(SB+'/rest/v1/rpc/tq_dashboard',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify({p_code:code})});
       if(!r.ok){$('#er').textContent='الرمز غير صحيح';return}
-      const rows=await r.json();$('#er').textContent='';dash(rows)}catch(e){$('#er').textContent='تعذّر الاتصال'}
-  };
+      const rows=await r.json();$('#er').textContent='يتحدّث تلقائيًا كل دقيقة 🔄';$('#er').style.color='var(--teal)';TCODE=code;dash(rows);stamp()}catch(e){if(!quiet)$('#er').textContent='تعذّر الاتصال'}
+  }
+  $('#ld').onclick=()=>{$('#er').style.color='var(--red)';load($('#cd').value)};
+  clearInterval(TTIMER);TTIMER=setInterval(()=>{if(location.hash==='#teacher'&&TCODE)load(TCODE,true)},60000);
+  if(TCODE){$('#cd').value=TCODE;load(TCODE)}
 }
 function dash(rows){
   const S={};rows.slice().reverse().forEach(r=>{const k=r.student+'|'+r.klass;const s=S[k]=S[k]||{name:r.student,klass:r.klass,days:{},sk:{}};
@@ -210,6 +263,7 @@ function dash(rows){
   const L=Object.values(S).sort((a,b)=>a.klass.localeCompare(b.klass)||a.name.localeCompare(b.name));
   const grp=s=>{const d=s.days[1];if(!d)return'—';const p=d[0]/d[1];return p>=.8?'🟢':p>=.5?'🟡':'🔴'};
   const weak=s=>{const e=Object.entries(s.sk).map(([k,v])=>[k,v[0]/v[1]]).sort((a,b)=>a[1]-b[1])[0];return e?SK[e[0]]+' ('+A(Math.round(e[1]*100))+'٪)':'—'};
+  TD={L,grp,weak};
   const n=L.length,cnt=g=>L.filter(s=>grp(s)===g).length;
   $('#res').innerHTML=`<div class="card"><div class="row" style="gap:18px"><b>عدد الطالبات: ${A(n)}</b><span class="grp g1">🟢 ${A(cnt('🟢'))}</span><span class="grp g2">🟡 ${A(cnt('🟡'))}</span><span class="grp g3">🔴 ${A(cnt('🔴'))}</span><button class="btn ghost" id="csv">تحميل Excel (CSV)</button></div></div>
   <div class="card scroll"><table><thead><tr><th>الطالبة</th><th>الفصل</th><th>المجموعة</th><th>الأيام</th>${[...Array(10)].map((_,i)=>`<th>ي${A(i+1)}</th>`).join('')}<th>أضعف مهارة</th></tr></thead><tbody>
@@ -219,7 +273,7 @@ function dash(rows){
     const b=new Blob(['\ufeff'+lines.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n')],{type:'text/csv'});
     const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='نتائج-التقوية.csv';a.click()};
 }
-render();
+render();rot();setInterval(rot,6000);tick();setInterval(tick,15000);$('#bp').onclick=doPrint;$('#bx').onclick=doExport;
 </script>
 </body>
 </html>
