@@ -77,7 +77,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:10px 8px;
 .acts button.g{background:var(--gold);color:var(--ink)}
 body{padding-bottom:190px}
 #rep{display:none}
-@media (max-width:640px){.ban{padding:5px 30px;gap:6px}.ban::before,.ban::after{width:24px}.ban .lg{height:42px}.ban .moe{height:26px}.ban .mid{padding:0 6px}.ppl2{gap:6px}.ppl2 b{font-size:14px}.ppl2 small{font-size:10.5px}.mot{font-size:12px;white-space:normal}.live{font-size:11.5px}.acts button{padding:7px 10px;font-size:14px}body{padding-bottom:175px}}
+@media (max-width:640px){.ban{padding:5px 30px;gap:6px}.ban::before,.ban::after{width:24px}.ban .lg{height:42px}.ban .moe{height:26px}.ban .mid{padding:0 6px}.ppl2{gap:6px}.ppl2 b{font-size:14px}.ppl2 small{font-size:10.5px}.mot{font-size:12px;white-space:nowrap}.live{display:none}.tools{justify-content:center;margin-top:4px}.live{font-size:11.5px}.acts button{padding:7px 10px;font-size:14px}body{padding-bottom:175px}}
 /* ===== official report ===== */
 .page.pdf{min-height:277mm;height:277mm;overflow:hidden}.page.flow,.page.pdf.flow{height:auto!important;min-height:0;overflow:visible}.page.flow .pf{position:static;margin-top:4mm}.rt tr{break-inside:avoid}
 .page{width:190mm;min-height:270mm;margin:0 auto;background:#fff;color:#16243d;font-size:10.5pt;position:relative;padding-bottom:12mm;box-sizing:border-box}
@@ -102,6 +102,10 @@ body{padding-bottom:190px}
 @media print{body{background:#fff!important;padding:0!important}header,main,.bar2{display:none!important}#rep{display:block!important}
  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}.page{min-height:auto;height:276mm;padding-bottom:10mm}}
 @media (max-width:640px){.bar2 .sch{display:none}.bar2 img{height:32px}body{padding-bottom:130px}}
+.poem{background:#fbf8f0;border-right:6px solid var(--gold);border-radius:14px;padding:12px 16px;margin-bottom:14px}.poem small{color:var(--mut);font-weight:700}
+.bt{display:grid;grid-template-columns:1fr 1fr;gap:18px;text-align:center;font-weight:800;color:var(--ink);padding:5px 0;font-size:17px}
+@media(max-width:560px){.bt{grid-template-columns:1fr;gap:0;padding:6px 0;border-bottom:1px dashed #e5d9b8}.bt span:last-child{padding-right:30px}}
+.nx{margin-top:14px;width:100%;font-size:18px}
 .mth{background:#fdf6e3;border:2px dashed #f0c96a;border-radius:14px;padding:12px;margin:-6px 0 16px;text-align:center;font-size:24px;font-weight:800;color:var(--ink);unicode-bidi:plaintext}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -144,7 +148,7 @@ const $=s=>document.querySelector(s), A=n=>String(n).replace(/\d/g,d=>'٠١٢٣�
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function shuffle(a,seed){a=a.slice();let x=seed||Date.now();for(let i=a.length-1;i>0;i--){x=(x*9301+49297)%233280;const j=Math.floor(x/233280*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function pick(sk,n,seed){return shuffle(BANK.filter(q=>q.skill===sk),seed).slice(0,n)}
-function mixed(n,seed){const per=Math.ceil(n/6);let o=[];Object.keys(SK).forEach((k,i)=>o=o.concat(pick(k,per,seed+i)));return shuffle(o,seed).slice(0,n)}
+function mixed(n,seed){const per=Math.ceil(n/Object.keys(SK).length);let o=[];Object.keys(SK).forEach((k,i)=>o=o.concat(pick(k,per,seed+i)));return shuffle(o,seed).slice(0,n)}
 const MOT=['كل يوم خطوة… واليوم ١٠ أنتِ جاهزة 🌟','التكرار يصنع الإتقان 💪','غلطة اليوم درس لبكرة ✨','الرياضيات لغة التفكير، وأنتِ تتقنينها 🔢','ثقي بنفسك، أنتِ قدها 🌷','حلّ مسألة كل يوم يصنع الفرق ✏️','المركزي فرصة تبيّنين فيها تميزك 🏅'];
 let mi=0;function rot(){const m=$('#mot');m.style.opacity=0;setTimeout(()=>{m.textContent=MOT[mi++%MOT.length];m.style.opacity=1},450)}
 const fmtT=d=>d.toLocaleTimeString('ar-SA',{hour:'2-digit',minute:'2-digit'});
@@ -268,10 +272,11 @@ function openDay(i){
   else if(d.type==='fix'){const ids=[...new Set(st.wrong||[])];qs=shuffle(BANK.filter(q=>ids.includes(q.id)),seed).slice(0,14);
     const weak=Object.keys(SK).map(k=>[k,st.skills[k]?st.skills[k][0]/st.skills[k][1]:1]).sort((a,b)=>a[1]-b[1])[0][0];
     qs=qs.concat(pick(weak,20-qs.length,seed+5).filter(q=>!qs.includes(q))).slice(0,16)}
+  else if(d.sks) qs=shuffle(d.sks.flatMap((k,i)=>pick(k,5,seed+i)),seed);
   else qs=pick(d.sk,8,seed);
   let html=`<button class="btn ghost" id="back">→ رجوع</button><div class="card" style="margin-top:14px"><span class="muted">اليوم ${A(i+1)}</span><h2 style="margin:4px 0 6px">${d.t}</h2><p class="muted" style="margin:0">${d.s}</p></div>`;
   if(d.vid) html+=`<div class="card"><h3 style="margin-top:0">١) شاهدي الشرح كامل</h3><div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/${d.vid}?start=${d.st}&rel=0" title="${esc(d.t)}" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
-    <h3>٢) احفظي القواعد</h3><ul class="pts">${d.pts.map(p=>`<li>${esc(p)}</li>`).join('')}</ul></div>`;
+    ${d.poem?'<h3>الأبيات</h3>'+poemHTML():''}<h3>٢) احفظي القواعد</h3><ul class="pts">${d.pts.map(p=>`<li>${esc(p)}</li>`).join('')}</ul></div>`;
   if(d.type==='fix') html+=`<div class="card"><p style="margin:0">هنا الأسئلة اللي غلطتي فيها قبل، ومعها أسئلة من أضعف مهارة عندك. خذي وقتك 💪</p></div>`;
   html+=`<div class="card" id="quiz"></div>`;
   $('#app').innerHTML=html;scrollTo(0,0);
@@ -285,14 +290,14 @@ function quiz(qs,day,d){
     const q=qs[k],opts=q.t==='tf'?['صح','خطأ']:q.o;
     box.innerHTML=`<div class="row" style="justify-content:space-between"><b class="muted">${d.vid?'٣) ':''}سؤال ${A(k+1)} من ${A(qs.length)}</b><span class="muted">${SK[q.skill]}</span></div>
     <div class="bar" style="margin:8px 0 14px"><i style="width:${100*k/qs.length}%"></i></div>
-    
+    ${q.ctx==='poem'?poemHTML():''}${q.ctx==='p2'?`<div class="passage" style="margin-bottom:14px">${PASSAGE2}</div>`:''}
     <div class="q">${esc(q.q)}</div>${q.m?`<div class="mth">${q.m.map(esc).join("<br>")}</div>`:""}<div class="opts">${opts.map((o,j)=>`<button class="opt" data-j="${j}"><b>${'أبجد'[j]}</b>${esc(o)}</button>`).join('')}</div><div class="fb" aria-live="polite"></div>`;
     box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
       if(box.dataset.lock==='1')return;box.dataset.lock='1';
       const j=+b.dataset.j,ok=j===q.a;sk[q.skill]=sk[q.skill]||[0,0];sk[q.skill][1]++;
       if(ok){score++;sk[q.skill][0]++;b.classList.add('ok');box.querySelector('.fb').innerHTML='<span style="color:var(--green)">ممتازة! ✓</span>'}
       else{wrong.push(q.id);b.classList.add('no');box.querySelectorAll('.opt')[q.a].classList.add('ok');box.querySelector('.fb').innerHTML='<span style="color:var(--red)">الصح: '+esc(opts[q.a])+'</span>'}
-      setTimeout(()=>{box.dataset.lock='0';k++;show()},ok?900:2200);
+      const nb=document.createElement('button');nb.className='btn nx';nb.textContent=k+1<qs.length?'السؤال التالي ←':'عرض النتيجة 🎯';nb.onclick=()=>{box.dataset.lock='0';k++;show();box.scrollIntoView({behavior:'smooth',block:'start'})};box.appendChild(nb);nb.focus({preventScroll:true});setTimeout(()=>nb.scrollIntoView({behavior:'smooth',block:'center'}),80);
     });
   }
   function finish(){
