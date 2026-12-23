@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تقوية رياضيات ثالث متوسط في ١٠ أيام | المتوسطة ١٦٧</title>
+<meta name="theme-color" content="#0b2a5b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0b2a5b;--teal:#1565c0;--teal2:#e8f0fc;--gold:#f9b233;--org:#f57c00;--red:#d64545;--amber:#f0a23a;--green:#22a06b;--bg:#f4f7f6;--card:#fff;--mut:#5f7273}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font:17px/1.7 "Tajawal",Tahoma,sans-serif;background:var(--bg);color:#12272a}
+button{font:inherit;cursor:pointer}
+.top{background:var(--ink);color:#fff;padding:18px max(4vw,14px) 22px}
+.top .wrap{max-width:980px;margin:auto;display:flex;align-items:center;gap:14px;justify-content:space-between;flex-wrap:wrap}
+.top h1{margin:0;font-size:clamp(22px,3.6vw,30px);font-weight:800;line-height:1.3}
+.top small{display:block;opacity:.85;font-weight:500;font-size:15px}
+.chip:empty{display:none}.chip{background:rgba(255,255,255,.14);border-radius:999px;padding:6px 14px;font-size:15px;white-space:nowrap}
+main{max-width:980px;margin:auto;padding:20px max(4vw,14px) 60px}
+.card{background:var(--card);border-radius:22px;padding:22px;box-shadow:0 6px 24px rgba(11,42,91,.07);margin-bottom:16px}
+.btn{border:0;border-radius:14px;padding:12px 22px;min-height:48px;font-weight:800;background:var(--teal);color:#fff}
+.btn.ghost{background:var(--teal2);color:var(--ink)}
+.btn.gold{background:var(--gold);color:var(--ink)}
+.btn:focus-visible,.opt:focus-visible,.day:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+input,select{font:inherit;width:100%;padding:12px 14px;border:2px solid #c9daf3;border-radius:14px;background:#fff;min-height:50px}
+label{font-weight:700;display:block;margin:12px 0 6px}
+.days{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.day{all:unset;box-sizing:border-box;background:#fff;border-radius:20px;padding:18px;box-shadow:0 4px 16px rgba(11,42,91,.07);cursor:pointer;border:2px solid transparent;display:flex;flex-direction:column;gap:6px}
+.day:hover{border-color:var(--teal)}
+.day .n{font-weight:800;color:var(--teal);font-size:15px}
+.day .t{font-weight:800;font-size:19px;line-height:1.35}
+.day .s{color:var(--mut);font-size:14px}
+.day.done{background:#eefaf4}
+.day.done .n::after{content:" ✓ تم";color:var(--green)}
+.day.lock{opacity:.55}
+.bar{height:12px;background:#e2eaf6;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--teal);border-radius:99px;transition:width .4s}
+.vid{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#000}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.pts{margin:0;padding:0 20px 0 0}.pts li{margin:6px 0}
+.q{font-size:20px;font-weight:800;line-height:1.6;margin:6px 0 16px}
+.opts{display:grid;gap:10px}
+.opt{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:12px;border:2px solid #d3e1f5;border-radius:16px;padding:14px 16px;min-height:54px;cursor:pointer;background:#fff;font-weight:700}
+.opt b{width:34px;height:34px;flex:none;border-radius:50%;background:var(--teal2);display:grid;place-items:center;color:var(--ink)}
+.opt.ok{border-color:var(--green);background:#e9f8f0}.opt.ok b{background:var(--green);color:#fff}
+.opt.no{border-color:var(--red);background:#fdeeee}.opt.no b{background:var(--red);color:#fff}
+.fb{margin-top:12px;font-weight:800;min-height:28px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.sk{display:grid;grid-template-columns:130px 1fr 52px;gap:10px;align-items:center;margin:8px 0;font-weight:700}
+.grp{display:inline-block;padding:4px 14px;border-radius:999px;font-weight:800}
+.g1{background:#e2f6ec;color:#16774d}.g2{background:#fff3df;color:#9a5c00}.g3{background:#fde6e6;color:#a42a2a}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:10px 8px;border-bottom:1px solid #e2eaf6;text-align:right;vertical-align:top}th{background:var(--teal2)}
+.scroll{overflow-x:auto}
+.passage{background:#fbf8f0;border-right:6px solid var(--gold);border-radius:14px;padding:16px 18px;line-height:2}
+.hide{display:none!important}
+.muted{color:var(--mut)}
+.school{text-align:center}.school img{display:block;margin:0 auto 6px;height:auto}
+.sname{font-weight:800;font-size:19px;color:var(--ink)}
+.ppl{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.ppl div{background:var(--teal2);border-radius:16px;padding:12px}.ppl small{display:block;color:var(--mut);font-weight:700}.ppl b{font-size:19px;color:var(--ink)}
+.two{justify-content:center}.two .btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;flex:1 1 200px}
+.foot{text-align:center;color:var(--mut);font-size:14px;margin-top:24px;line-height:1.9}
+.logos{display:flex;justify-content:center;align-items:center;gap:22px;flex-wrap:wrap}.logos img{height:auto;max-width:42%}
+.bar2{position:fixed;inset:auto 0 0 0;z-index:5;padding:0 10px 8px;background:linear-gradient(to top,var(--bg) 70%,transparent)}
+.ban{max-width:1100px;margin:auto;background:#fff;border:3px solid var(--teal);border-radius:999px;display:flex;align-items:center;gap:14px;padding:6px 50px;box-shadow:0 6px 22px rgba(11,42,91,.18),inset 0 0 0 4px #fff,inset 0 0 0 5px #bcd3f3;position:relative;overflow:hidden}
+.ban::before,.ban::after{content:"";position:absolute;top:0;bottom:0;width:38px;background:linear-gradient(135deg,#0d47a1,#42a5f5)}
+.ban::before{right:0;border-radius:0 999px 999px 0;clip-path:ellipse(100% 70% at 100% 50%)}.ban::after{left:0;clip-path:ellipse(100% 70% at 0 50%)}
+.ban .lg{height:64px;width:auto;flex:none;position:relative;z-index:1}.ban .moe{height:46px}
+.ban .mid{flex:1;text-align:center;border-inline:2px solid #1565c0;padding:0 10px;min-width:0}
+.ppl2{display:flex;justify-content:center;align-items:center;gap:18px;color:var(--ink)}.ppl2 i{color:var(--teal);font-style:normal;font-size:12px}
+.ppl2 small{display:block;font-size:12.5px;color:#3d5a8a;font-weight:700;line-height:1.2}.ppl2 b{font-size:19px;line-height:1.3}
+.mot{font-weight:800;color:var(--org);transition:opacity .5s;font-size:14.5px;min-height:22px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tools{max-width:1100px;margin:6px auto 0;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:0 14px}
+.live{font-size:13px;color:var(--ink);font-weight:700}.live i{display:inline-block;width:9px;height:9px;border-radius:50%;background:#22a06b;margin-left:6px;animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.3}}
+.acts{display:flex;gap:8px}.acts button{border:0;border-radius:12px;padding:8px 14px;min-height:42px;font-weight:800;background:var(--ink);color:#fff}
+.acts button.g{background:var(--gold);color:var(--ink)}
+body{padding-bottom:190px}
+#rep{display:none}
+@media (max-width:640px){.ban{padding:5px 30px;gap:6px}.ban::before,.ban::after{width:24px}.ban .lg{height:42px}.ban .moe{height:26px}.ban .mid{padding:0 6px}.ppl2{gap:6px}.ppl2 b{font-size:14px}.ppl2 small{font-size:10.5px}.mot{font-size:12px;white-space:normal}.live{font-size:11.5px}.acts button{padding:7px 10px;font-size:14px}body{padding-bottom:175px}}
+/* ===== official report ===== */
+.page.pdf{min-height:277mm;height:277mm;overflow:hidden}.page.flow,.page.pdf.flow{height:auto!important;min-height:0;overflow:visible}.page.flow .pf{position:static;margin-top:4mm}.rt tr{break-inside:avoid}
+.page{width:190mm;min-height:270mm;margin:0 auto;background:#fff;color:#16243d;font-size:10.5pt;position:relative;padding-bottom:12mm;box-sizing:border-box}
+.page+.page{break-before:page;page-break-before:always}
+.rhd{display:grid;grid-template-columns:30mm 1fr 30mm;align-items:center;border-bottom:3px solid var(--ink);padding-bottom:2mm;margin-bottom:2mm;text-align:center}
+.rhd img{width:26mm;height:auto}.rhd .qr{width:22mm;justify-self:end}.rhd .sl{justify-self:start}
+.rhd small{display:block;color:#4a5d7e;font-size:9.5pt}.rhd h1{margin:1mm 0;font-size:17pt;color:var(--ink)}
+.sec{margin:3mm 0 0}.sec>h3{display:inline-block;margin:0;background:var(--ink);color:#fff;font-size:10.5pt;padding:1.2mm 4mm;border-radius:2mm 2mm 0 0}
+.box{border:1.5px solid var(--ink);border-radius:0 2mm 2mm 2mm;padding:2.5mm 3mm}
+.kv{width:100%;border-collapse:collapse;font-size:10.5pt}.kv td{border:1px solid #c7d3e6;padding:1.5mm 3mm}.kv td.k{background:#fdf3dc;font-weight:800;color:var(--ink);width:18%}
+.box ul{margin:0;padding-right:5mm}.box li{margin:1mm 0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:3mm}.stats div{background:#fdf3dc;border:1px solid #f0d9a6;border-radius:2mm;text-align:center;padding:2mm}
+.stats b{display:block;font-size:17pt;color:var(--ink)}.stats span{font-size:9pt;color:#4a5d7e}
+.hb{display:grid;grid-template-columns:30mm 1fr 14mm;align-items:center;gap:3mm;margin:1.3mm 0;font-size:10pt;font-weight:700}
+.hb .t{height:3.2mm;background:#e6ecf5;border-radius:9mm;overflow:hidden}.hb .t i{display:block;height:100%;border-radius:9mm;background:var(--ink)}
+.rt{width:100%;border-collapse:collapse;font-size:9pt}.rt th,.rt td{border:1px solid #c7d3e6;padding:1.4mm 1.6mm;text-align:center}.rt th{background:var(--ink);color:#fff}.rt tr:nth-child(even) td{background:#f5f8fc}
+.rt td:first-child{text-align:right;font-weight:700}.rt td:nth-child(4){font-weight:700}
+.sig{display:grid;grid-template-columns:1fr 1fr;gap:10mm;margin-top:5mm;text-align:center;font-weight:800;color:var(--ink)}.sig span{display:block;margin-top:7mm;border-top:1px dashed #8aa;padding-top:1mm;font-weight:500;color:#4a5d7e;font-size:9pt}
+.pf{position:absolute;bottom:0;left:0;right:0;display:flex;justify-content:space-between;border-top:1px solid #c7d3e6;padding-top:1.5mm;font-size:8.5pt;color:#6b7a93}
+.note{font-size:8.5pt;color:#6b7a93;margin-top:1.5mm}
+@page{size:A4;margin:10mm}
+@media print{body{background:#fff!important;padding:0!important}header,main,.bar2{display:none!important}#rep{display:block!important}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}.page{min-height:auto;height:276mm;padding-bottom:10mm}}
+@media (max-width:640px){.bar2 .sch{display:none}.bar2 img{height:32px}body{padding-bottom:130px}}
+.mth{background:#fdf6e3;border:2px dashed #f0c96a;border-radius:14px;padding:12px;margin:-6px 0 16px;text-align:center;font-size:24px;font-weight:800;color:var(--ink);unicode-bidi:plaintext}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><div><h1>تقوية الرياضيات في ١٠ أيام</h1><small>المعلمة غادة الشهري • ثالث متوسط • استعدادًا للاختبارات المركزية</small></div><span class="chip" id="who"></span></div></header>
+<main id="app"></main>
+<div id="rep" aria-hidden="true"></div>
+<footer class="bar2" role="contentinfo"><div class="ban">
+ <img class="lg" src="moe-logo.png" alt="شعار المدرسة" width="88" height="80">
+ <div class="mid">
+  <div class="ppl2"><span><small>مديرة المدرسة</small><b>ريم البيشي</b></span><i>◆</i><span><small>معلمة المادة</small><b>غادة الشهري</b></span></div>
+  <div class="mot" id="mot" aria-live="polite"></div>
+ </div>
+ 
+</div>
+<div class="tools"><div class="live"><i></i><span id="clk"></span> • <span id="upd">آخر تحديث: —</span></div>
+ <div class="acts"><button id="bx">⬇️ تصدير التقرير PDF</button><button class="g" id="bp">🖨️ طباعة</button></div></div></footer>
+<script>
+const SB='https://sockgjupsxzmmuijavpk.supabase.co',KEY='sb_publishable_8v14AHAvwWOqF-2D7mfiKg_Fh6psc3R';
+const BANK=[{"t":"mcq","skill":"eq","q":"حل المعادلة:","o":["8","11.5","39.5","43"],"a":3,"src":"1447","id":1,"m":["ص = 7 + (9² − 9) ÷ 2"]},{"t":"mcq","skill":"sys","q":"أي نظام تكون طريقة التعويض في حلّه هي الأنسب؟","o":["5س − 7ص = 8 ، 2س + 6ص = 6","3س + 2ص = 8 ، 4س + 3ص = 5","3س − 3ص = 5 ، −2س + 2ص = −6","س = 4ص + 6 ، 3س − 2ص = 3"],"a":3,"src":"1447","id":2},{"t":"mcq","skill":"eq","q":"مجموعة حل المعادلة:","o":["{ −6 ، 2 }","{ 6 ، −2 }","{ −6 ، −2 }","{ 6 ، 2 }"],"a":0,"src":"1447","id":3,"m":["|ص + 2| = 4"]},{"t":"mcq","skill":"func","q":"إذا كان د(س) = 4س + 6 ، فإن:","o":["17","18","19","20"],"a":2,"src":"1447","id":4,"m":["د(3) + 1 = ؟"]},{"t":"mcq","skill":"line","q":"المقطع السيني للمعادلة الخطية:","o":["2","−2","4","−4"],"a":1,"src":"1447","id":5,"m":["ص = 4 + 2س"]},{"t":"mcq","skill":"eq","q":"مجموعة حل المعادلة:","o":["{ 0 }","{ −7 }","الأعداد الحقيقية","Ø"],"a":3,"src":"1447","id":6,"m":["5س − 7 = 5س + 2"]},{"t":"mcq","skill":"func","q":"الحد العاشر لمتتابعة حسابية حدها النوني:","o":["24","34","44","54"],"a":0,"src":"1447","id":7,"m":["أن = 4ن − 16"]},{"t":"mcq","skill":"eq","q":"ستة أمثال عدد تساوي ٢٦٤ ، العدد هو:","o":["22","44","55","64"],"a":1,"src":"1447","id":8},{"t":"mcq","skill":"func","q":"اشترى عمر أقلامًا بـ ٥٠ ريالًا، والمعادلة م = −٢ق + ٥٠ تمثل المبلغ المتبقي بعد شراء ق قلمًا. صفر الدالة:","o":["10","15","25","30"],"a":2,"src":"1447","id":9},{"t":"mcq","skill":"func","q":"لعب حمد لعبتين في الساعة الأولى، و٤ ألعاب بعد ساعتين، و٦ بعد ثلاث ساعات. الدالة التي تعبّر عن المتتابعة:","o":["ق(ن) = 2ن + 2","ق(ن) = 2ن − 2","ق(ن) = 2ن","ق(ن) = 4ن"],"a":2,"src":"1447","id":10},{"t":"mcq","skill":"line","q":"معادلة المستقيم المار بالنقطة (−٥ ، ٥) ويوازي المستقيم:","o":["ص = 3س + 20","ص = −3س + 20","ص = 3س + 5","ص = 3س − 5"],"a":0,"src":"1447","id":11,"m":["ص = 3س + 5"]},{"t":"mcq","skill":"ineq","q":"المتباينة التي تمثل: «ناتج جمع عدد مع أربعة لا يقل عن ستة»","o":["ن + 4 ≤ 6","ن + 4 ≥ 6","4 ≥ ن + 6","4 ≤ ن + 6"],"a":1,"src":"1447","id":12},{"t":"mcq","skill":"ineq","q":"مجموعة حل المتباينة:","o":["{ م | م ≥ −5 }","{ م | م ≥ 5 }","{ م | م ≥ 0 }","Ø"],"a":0,"src":"1447","id":13,"m":["−20 ≤ 4(2م + 5)"]},{"t":"mcq","skill":"sys","q":"حل النظام بطريقة الحذف:","o":["(4 ، 3)","(−3 ، 4)","(3 ، 4)","(−4 ، −1)"],"a":1,"src":"1447","id":14,"m":["−س + ص = 7  ،  س + ص = 1"]},{"t":"mcq","skill":"sys","q":"عدد الحلول للنظام:","o":["2","3","Ø","عدد ، لا نهائي"],"a":3,"src":"1447","id":15,"m":["س − ص = 1  ،  3س − 3ص = 3"]},{"t":"mcq","skill":"line","q":"معادلة المستقيم المار بالنقطة (٠ ، −٥) وميله ٢ بصيغة الميل ونقطة:","o":["ص = 2س + 5","ص = 2(س + 5)","ص − 5 = س − 2","ص + 5 = 2س"],"a":3,"src":"1447","id":16},{"t":"tf","skill":"eq","q":"المعادلة التي تكون صحيحة لجميع قيم المتغير فيها تسمى متطابقة.","a":0,"src":"1447","id":17},{"t":"tf","skill":"func","q":"الدالة التي يختلف أس متغيرها عن العدد ١ تسمى دالة خطية.","a":1,"src":"1447","id":18},{"t":"tf","skill":"line","q":"الصيغة التي كُتبت بها المعادلة: ص + ٦ = ٢(س − ٤) هي صيغة الميل والمقطع.","a":1,"src":"1447","id":19},{"t":"tf","skill":"ineq","q":"إذا ضُرب طرفا متباينة صحيحة في عدد موجب تكون المتباينة الناتجة صحيحة أيضًا.","a":0,"src":"1447","id":20},{"t":"tf","skill":"ineq","q":"المتباينات التي تحتوي أداة الربط «و» يتكون تمثيلها من اتحاد تمثيل المتباينتين.","a":1,"src":"1447","id":21},{"t":"tf","skill":"sys","q":"يُستعمل التمثيل البياني لحل نظام من معادلتين خطيتين لتقدير الحلول.","a":0,"src":"1447","id":22},{"t":"mcq","skill":"eq","q":"الجملة الرياضية التي تحتوي على عبارات جبرية ورموز تسمى:","o":["الجملة المفتوحة","المعادلة","مجموعة الحل","مجموعة التعويض"],"a":0,"src":"ep5","id":23},{"t":"mcq","skill":"eq","q":"احسب القيمة إذا كانت ن = ١:","o":["−1","0","1","2"],"a":1,"src":"ep5","id":24,"m":["|3ن − 4| − 1"]},{"t":"mcq","skill":"eq","q":"حل المعادلة:","o":["س = 1","س = −1","س = 9","س = −9"],"a":2,"src":"ep5","id":25,"m":["3س − 5 = 2س + 4"]},{"t":"mcq","skill":"eq","q":"باقة جوال رسومها ٣٥ ريالًا، وريالان لكل دقيقة، والفاتورة ٧٠ ريالًا. المعادلة التي تمثل الموقف:","o":["2س + 35 = 70","35س + 2 = 70","2س − 35 = 70","س + 35 = 2"],"a":0,"src":"ep5","id":26},{"t":"mcq","skill":"eq","q":"مجموعة حل المعادلة إذا كانت مجموعة التعويض {١١ ، ١٢ ، ١٣ ، ١٤ ، ١٥}:","o":["{ 11 }","{ 12 }","{ 13 }","{ 15 }"],"a":1,"src":"ep5","id":27,"m":["3س − 7 = 29"]},{"t":"mcq","skill":"eq","q":"حل المعادلة:","o":["س = 4","س = 9","س = 14","س = 21"],"a":3,"src":"ep5","id":28,"m":["⅔ س = 14"]},{"t":"mcq","skill":"eq","q":"حل المعادلة:","o":["م = 6","م = 5","م = 4","م = 3"],"a":2,"src":"ep5","id":29,"m":["2م − 13 = −8م + 27"]},{"t":"mcq","skill":"func","q":"أي المعادلات التالية تمثل معادلة خطية؟","o":["ص = 2س + 3","ص = س² + 1","س ص − 3س = 4","س² − 3ص = 5"],"a":0,"src":"ep5","id":30},{"t":"mcq","skill":"func","q":"الحدود الثلاثة التالية في المتتابعة الحسابية:","o":["19 ، 23 ، 27","18 ، 22 ، 26","17 ، 21 ، 25","20 ، 24 ، 28"],"a":0,"src":"ep5","id":31,"m":["7 ، 11 ، 15 ، ..."]},{"t":"mcq","skill":"func","q":"يزرع فهد شجرة كل أسبوعين على طول السور: الأولى عند بدايته، والثانية بعد ٢ م، والثالثة بعد ٤ م. كم تبعد الشجرة السابعة؟","o":["12 م","14 م","16 م","18 م"],"a":0,"src":"ep5","id":32},{"t":"mcq","skill":"line","q":"ميل المستقيم الرأسي:","o":["موجب","سالب","صفر","غير معرّف"],"a":3,"src":"ep5","id":33},{"t":"mcq","skill":"line","q":"ميل المستقيم المار بالنقطتين:","o":["1","−1","2","−3"],"a":1,"src":"ep5","id":34,"m":["(−4 ، 3) ، (−2 ، 1)"]},{"t":"mcq","skill":"line","q":"معادلة المستقيم الذي ميله ٥ ومقطعه الصادي ٨ (بصيغة الميل والمقطع):","o":["ص = 5س + 8","ص = 8س + 5","ص + 5س = 8","5ص = س − 8"],"a":0,"src":"ep6","id":35},{"t":"mcq","skill":"line","q":"معادلة المستقيم المار بالنقطتين:","o":["ص = 11س + 2","ص = 2س + 11","ص = س + 11","ص = 2س + 2"],"a":1,"src":"ep6","id":36,"m":["(−7 ، −3) ، (−3 ، 5)"]},{"t":"mcq","skill":"line","q":"الصورة القياسية للمعادلة:","o":["5س + ص = 22","س + 5ص = −22","5س + ص = −22","س + 5ص = 22"],"a":2,"src":"ep6","id":37,"m":["ص + 7 = −5(س + 3)"]},{"t":"mcq","skill":"line","q":"معادلة المستقيم المار بالنقطة (٠ ، ٤) والموازي للمستقيم:","o":["ص = 4س + 4","ص = 4س − 4","ص = −4س − 4","ص = −4س + 4"],"a":3,"src":"ep6","id":38,"m":["ص = −4س + 5"]},{"t":"mcq","skill":"line","q":"المستقيمان التاليان هما مستقيمان:","o":["متعامدان","متقاطعان","متوازيان","غير ذلك"],"a":2,"src":"ep6","id":39,"m":["ص = −2س   ،   2س + ص = 3"]},{"t":"mcq","skill":"line","q":"الصورة القياسية لمعادلة المستقيم الذي ميله ٢ ويمر بالنقطة (٣ ، ٤):","o":["2س + ص = 10","2س + ص = 4","2س − ص = −2","2س − ص = 2"],"a":3,"src":"ep6","id":40},{"t":"mcq","skill":"line","q":"طريق ميله ٣، ويريد المهندس طريقًا ثانيًا موازيًا له. ما ميل الطريق الثاني؟","o":["−⅓","⅓","−3","3"],"a":3,"src":"ep6","id":41},{"t":"mcq","skill":"line","q":"معادلة المستقيم الذي ميله −٣ ومقطعه الصادي ٨:","o":["ص = −3س + 8","ص = 3س + 8","ص = 8س − 3","ص = 8س + 4"],"a":0,"src":"ep6","id":42},{"t":"mcq","skill":"line","q":"ثمن وجبة ١٢ ريالًا، ويضاف ٢٫٥ ريال لكل نوع من المقبلات. المعادلة التي تمثل الثمن مع (ت) من المقبلات:","o":["ص = 12ت + 2.5","ص = 14.5","ص = 12 + 2.5ت","ص = 2.5ت − 12"],"a":2,"src":"ep6","id":43},{"t":"mcq","skill":"eq","q":"أي المعادلات التالية لها حل واحد فقط؟","o":["2س + 3 = 2س + 3","3س + 5 = 3س + 7","4س − 2 = 2س + 6","5س − 1 = 5س − 1"],"a":2,"src":"ep6","id":44},{"t":"mcq","skill":"func","q":"علاقة تربط المدخلات بالمخرجات، بحيث يكون لكل مدخلة مخرجة واحدة فقط، تسمى:","o":["دالة","علاقة","مدى","متتابعة"],"a":0,"src":"ep6","id":45},{"t":"mcq","skill":"ineq","q":"المتباينة التي تعبّر عن: «ناتج جمع عدد وخمسة لا يزيد عن تسعة»","o":["س + 5 < 9","س + 5 > 9","س + 5 ≥ 9","س + 5 ≤ 9"],"a":3,"src":"ep7","id":46},{"t":"mcq","skill":"ineq","q":"حل المتباينة:","o":["ج > 1","ج < 1","Ø","ج > 8"],"a":2,"src":"ep7","id":47,"m":["|2ج − 5| < −3"]},{"t":"mcq","skill":"sys","q":"أي الطرائق الآتية ليست طريقة جبرية لحل أنظمة المعادلات الخطية؟","o":["التعويض","الحذف بالجمع","التمثيل البياني","الحذف بالضرب"],"a":2,"src":"ep7","id":48},{"t":"mcq","skill":"ineq","q":"مجموعة حل المتباينة:","o":["{ ت | ت > 6 }","{ ت | ت < 6 }","{ ت | ت > 4 }","{ ت | ت < 4 }"],"a":3,"src":"ep7","id":49,"m":["4ت + 2 < 8ت − (6ت − 10)"]},{"t":"mcq","skill":"ineq","q":"لدى سعد ٣١ كتابًا ولدى خالد ٥٨ كتابًا. كم كتابًا يجب أن يضيف سعد ليصبح لديه أكثر من خالد؟","o":["21 على الأكثر","27","28 على الأقل","أقل من 20"],"a":2,"src":"ep7","id":50},{"t":"mcq","skill":"sys","q":"أفضل طريقة لحل النظام:","o":["التعويض","الحذف بالجمع","الحذف بالطرح","الحذف بالضرب"],"a":3,"src":"ep7","id":51,"m":["3س − 4ص = −10   ،   5س + 8ص = −2"]},{"t":"mcq","skill":"sys","q":"الزوج المرتب الذي يمثل حلًّا للنظام:","o":["(5 ، 6)","(−3 ، −6)","(1 ، 0)","(4 ، −8)"],"a":1,"src":"ep7","id":52,"m":["6س − 4ص = 6   ،   −6س + 3ص = 0"]},{"t":"mcq","skill":"ineq","q":"حل المتباينة:","o":["{ م | −13 < م < 9 }","{ م | −9 < م < 13 }","{ م | م < 9 }","{ م | −14 < م < 9 }"],"a":0,"src":"ep7","id":53,"m":["|م + 2| < 11"]},{"t":"mcq","skill":"sys","q":"إذا لم يكن لنظام المعادلات أي حل فإنه يسمى:","o":["نظام غير متسق","نظام غير مستقل","نظام مستقل","نظام متسق"],"a":0,"src":"ep7","id":54},{"t":"mcq","skill":"sys","q":"إذا كان (س ، ص) حلًّا للنظام، فإن قيمة س =","o":["−1","3","1","−3"],"a":1,"src":"ep7","id":55,"m":["5س + 3ص = 12   ،   س − 3ص = 6"]},{"t":"mcq","skill":"ineq","q":"مع خالد ٧٥ ريالًا، ويريد ألا يقل ما يدخره عن ٢٠ ريالًا. فما المبلغ س الذي يمكن أن يصرفه؟","o":["س ≤ 55","س ≥ 20","س ≥ 55","س ≤ 20"],"a":0,"src":"ep7","id":56},{"t":"mcq","skill":"sys","q":"أي النقاط التالية تمثل حل النظام:","o":["(1 ، 2)","(1 ، 3)","(2 ، 5)","(1 ، 4)"],"a":1,"src":"ep7","id":57,"m":["ص = 2س + 1   ،   ص = −س + 4"]},{"t":"tf","skill":"eq","q":"حل المعادلة |س − ٤| = ٧ هو: س = ١١ أو س = −٣","a":0,"src":"ep5","id":58},{"t":"tf","skill":"func","q":"كلما زاد عدد ساعات العمل زادت الأجرة؛ إذن عدد الساعات متغير مستقل، والأجرة متغير تابع.","a":0,"src":"ep5","id":59},{"t":"tf","skill":"line","q":"معادلة المستقيم الذي ميله ٢ ومقطعه الصادي ٤ هي: ص = ٤س + ٢","a":1,"src":"ep5","id":60},{"t":"tf","skill":"func","q":"إذا قاد محمد سيارته بسرعة أكبر، احتاج وقتًا أطول للوقوف. المتغير المستقل هو: سرعة السيارة.","a":0,"src":"ep6","id":61},{"t":"tf","skill":"func","q":"المتتابعة: −٣ ، ١ ، ٥ ، ٩ ، ... متتابعة حسابية أساسها −٤","a":1,"src":"ep6","id":62},{"t":"tf","skill":"line","q":"معادلة المستقيم المار بالنقطة (٤ ، ٢) وميله ١/٢ هي: ص = ١/٢ س","a":0,"src":"ep6","id":63},{"t":"tf","skill":"ineq","q":"حل المتباينة: ٦ص − ٨ > ٤ص + ٢٦ هو { ص | ص > ١٧ }","a":0,"src":"ep7","id":64},{"t":"tf","skill":"ineq","q":"تُستعمل القسمة لحل المتباينة التي تتضمن عملية الضرب، مثل: ٩ت > ٢٧","a":0,"src":"ep7","id":65},{"t":"tf","skill":"ineq","q":"إذا قسمنا طرفي متباينة على عدد سالب، يبقى رمز المتباينة كما هو.","a":1,"src":"ep7","id":66}];
+const SK={eq:'المعادلات',func:'الدوال والمتتابعات',line:'الميل ومعادلة المستقيم',ineq:'المتباينات',sys:'أنظمة المعادلات'};
+const PASSAGE='';
+const DAYS=[
+ {t:'الاختبار التشخيصي',s:'اعرفي مستواك في كل مهارة',type:'diag'},
+ {t:'المعادلات',s:'حل المعادلات والقيمة المطلقة',sk:'eq',vid:'C2-x7tgPpYw',st:0,pts:['انقلي الحدود: المتغيرات بطرف والأعداد بطرف','ما تفعلينه في طرف افعليه في الطرف الآخر','|س − أ| = ب لها حلّان: س − أ = ب أو س − أ = −ب','إذا اختفى المتغير: عبارة صحيحة ← الأعداد الحقيقية، خاطئة ← Ø']},
+ {t:'الدوال والمتتابعات',s:'الدالة والمتتابعة الحسابية',sk:'func',vid:'pqfcQNO2mZA',st:0,pts:['الدالة: لكل مدخلة مخرجة واحدة فقط','د(س): عوّضي بقيمة س في القاعدة','المتتابعة الحسابية: فرق ثابت (الأساس) بين كل حدّين','الحد النوني: أن = أ١ + (ن − ١) د']},
+ {t:'الميل ومعادلة المستقيم',s:'الميل والمقطع والتوازي',sk:'line',vid:'pqfcQNO2mZA',st:0,pts:['الميل = (ص٢ − ص١) ÷ (س٢ − س١)','صيغة الميل والمقطع: ص = م س + ب','المستقيمان المتوازيان لهما الميل نفسه','الأفقي ميله صفر، والرأسي ميله غير معرّف']},
+ {t:'المتباينات',s:'حل المتباينات والمركّبة',sk:'ineq',vid:'AAJhK0I-ScY',st:0,pts:['تُحل مثل المعادلة تمامًا','عند الضرب أو القسمة على سالب نقلب رمز المتباينة','«لا يزيد عن» ≤ ، «لا يقل عن» ≥','|س| < أ تعني −أ < س < أ']},
+ {t:'أنظمة المعادلات',s:'التعويض والحذف',sk:'sys',vid:'AAJhK0I-ScY',st:0,pts:['التعويض: إذا كان أحد المتغيرين معزولًا','الحذف بالجمع أو الطرح: إذا تساوت المعاملات أو تعاكست','الحذف بالضرب: إذا لم تتساوَ المعاملات','لا حل ← غير متسق، عدد لا نهائي ← متسق وغير مستقل']},
+ {t:'أسئلة اختبار ١٤٤٧',s:'مراجعة شاملة بأسئلة حقيقية',type:'mix',vid:'4mvhEdnKAo8',st:0,pts:['اقرئي السؤال كاملًا قبل الحل','عوّضي بالخيارات إذا احترتِ','انتبهي للإشارات السالبة','راجعي إجابتك بالتعويض']},
+ {t:'اختبار تجريبي ١',s:'٢٠ سؤال من كل المهارات',type:'mock'},
+ {t:'تقوية الأخطاء',s:'نعيد الأسئلة اللي غلطتي فيها',type:'fix'},
+ {t:'الاختبار النهائي',s:'وشهادة الإنجاز',type:'final'}
+];
+
+let st={};try{st=JSON.parse(localStorage.getItem('tq_ghada')||'{}')}catch(e){}
+function save(){try{localStorage.setItem('tq_ghada',JSON.stringify(st))}catch(e){}}
+const $=s=>document.querySelector(s), A=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function shuffle(a,seed){a=a.slice();let x=seed||Date.now();for(let i=a.length-1;i>0;i--){x=(x*9301+49297)%233280;const j=Math.floor(x/233280*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function pick(sk,n,seed){return shuffle(BANK.filter(q=>q.skill===sk),seed).slice(0,n)}
+function mixed(n,seed){const per=Math.ceil(n/6);let o=[];Object.keys(SK).forEach((k,i)=>o=o.concat(pick(k,per,seed+i)));return shuffle(o,seed).slice(0,n)}
+const MOT=['كل يوم خطوة… واليوم ١٠ أنتِ جاهزة 🌟','التكرار يصنع الإتقان 💪','غلطة اليوم درس لبكرة ✨','الرياضيات لغة التفكير، وأنتِ تتقنينها 🔢','ثقي بنفسك، أنتِ قدها 🌷','حلّ مسألة كل يوم يصنع الفرق ✏️','المركزي فرصة تبيّنين فيها تميزك 🏅'];
+let mi=0;function rot(){const m=$('#mot');m.style.opacity=0;setTimeout(()=>{m.textContent=MOT[mi++%MOT.length];m.style.opacity=1},450)}
+const fmtT=d=>d.toLocaleTimeString('ar-SA',{hour:'2-digit',minute:'2-digit'});
+function tick(){const d=new Date();$('#clk').textContent=d.toLocaleDateString('ar-SA',{weekday:'long',day:'numeric',month:'long'})+' • '+fmtT(d)}
+function stamp(){$('#upd').textContent='آخر تحديث: '+fmtT(new Date())}
+let TD=null,TCODE=null,TTIMER=null;
+const URLP='https://hylhfhd96-lang.github.io/taqwiya-ghada/';
+function hdr(title,sub){return `<div class="rhd"><img class="sl" src="moe-logo.png" alt="شعار المدرسة"><div><small>المتوسطة ١٦٧</small><h1>${title}</h1><small>${sub}</small></div><img class="qr" src="qr.png" alt="رمز المنصة"></div>`}
+function pf(n,t){return `<div class="pf"><span>منصة تقوية الرياضيات: ${URLP}</span><span>صفحة ${A(n)} من ${A(t)}</span></div>`}
+const sec=(t,b)=>`<div class="sec"><h3>${t}</h3><div class="box">${b}</div></div>`;
+const hbar=(l,p,v)=>`<div class="hb"><span>${l}</span><div class="t"><i style="width:${p}%"></i></div><span>${v}</span></div>`;
+const kv=rows=>`<table class="kv">${rows.map(r=>`<tr>${r.map((c,i)=>`<td class="${i%2?'':'k'}">${c}</td>`).join('')}</tr>`).join('')}</table>`;
+const pct=(a,b)=>b?Math.round(100*a/b):0;
+function reportHTML(){
+  const d=new Date(),today=d.toLocaleDateString('ar-SA',{year:'numeric',month:'long',day:'numeric'}),stamp=d.toLocaleDateString('ar-SA')+' '+fmtT(d);
+  const goals=`<ul><li>رفع مستوى طالبات الصف الثالث المتوسط في الرياضيات قبل الاختبارات المركزية.</li><li>تشخيص مستوى كل طالبة وتصنيفها: متقنة، تحتاج دعم، تحتاج تقوية.</li><li>معالجة الأخطاء بأسئلة مماثلة لنماذج الاختبارات الحقيقية.</li><li>متابعة المعلمة لتقدّم الطالبات يومًا بيوم.</li></ul>`;
+  const sigs=`<div class="sig"><div>معلمة المادة<br>أ. غادة الشهري<span>التوقيع</span></div><div>قائدة المدرسة<br>أ. ريم البيشي<span>التوقيع</span></div></div>`;
+  if(location.hash==='#teacher'&&TD){const {L,grp,weak}=TD;
+    const n=L.length,c=g=>L.filter(s=>grp(s)===g).length;
+    const full=L.filter(s=>Object.keys(s.days).length>=10).length;
+    let sc=0,tt=0;L.forEach(s=>Object.values(s.days).forEach(x=>{sc+=x[0];tt+=x[1]}));
+    const agg={};L.forEach(s=>Object.entries(s.sk).forEach(([k,v])=>{const o=agg[k]||[0,0];agg[k]=[o[0]+v[0],o[1]+v[1]]}));
+    const ranked=Object.keys(SK).filter(k=>agg[k]).sort((a,b)=>agg[a][0]/agg[a][1]-agg[b][0]/agg[b][1]);
+    const per=[...Array(10)].map((_,i)=>L.filter(s=>s.days[i+1]).length);
+    const p1=hdr('تقرير برنامج «تقوية الرياضيات في ١٠ أيام»','العام الدراسي ١٤٤٨هـ • '+today)
+     +sec('بيانات البرنامج',kv([['المدرسة','المتوسطة ١٦٧','قائدة المدرسة','أ. ريم البيشي'],['معلمة المادة','أ. غادة الشهري','الصف والمادة','الثالث المتوسط • الرياضيات'],['مدة البرنامج','١٠ أيام','مكان التنفيذ','المنصة الإلكترونية'],['الفئة المستهدفة','طالبات الصف الثالث المتوسط','عدد المشاركات',A(n)+' طالبة']]))
+     +sec('الأهداف',goals)
+     +sec('النتائج بالأرقام',`<div class="stats"><div><b>${A(n)}</b><span>إجمالي المشاركات</span></div><div><b>${A(full)}</b><span>أتممن الأيام العشرة</span></div><div><b>${A(pct(sc,tt))}٪</b><span>متوسط الدرجات</span></div><div><b>${A(c('🔴'))}</b><span>تحتاج تقوية</span></div></div>
+       <div style="margin-top:3mm">${hbar('🟢 متقنة',pct(c('🟢'),n),A(c('🟢')))}${hbar('🟡 تحتاج دعم',pct(c('🟡'),n),A(c('🟡')))}${hbar('🔴 تحتاج تقوية',pct(c('🔴'),n),A(c('🔴')))}</div><div class="note">التصنيف حسب الاختبار التشخيصي (اليوم ١) • الأرقام محدّثة حتى: ${stamp}</div>`)
+     +sec('مستوى المهارات (متوسط الطالبات)',Object.keys(SK).map(k=>agg[k]?hbar(SK[k],pct(...agg[k]),A(pct(...agg[k]))+'٪'):'').join('')||'لا توجد نتائج بعد')
+     +`<div class="pf"><span>منصة تقوية الرياضيات: ${URLP}</span><span>${stamp}</span></div>`;
+    const rec=ranked.length?`<ul><li>تكثيف الشرح والتدريب على مهارة «${SK[ranked[0]]}»${ranked[1]?' ثم «'+SK[ranked[1]]+'»':''} لأنها الأقل أداءً.</li><li>متابعة الطالبات في مجموعة «تحتاج تقوية» (${A(c('🔴'))}) بحصص علاجية قصيرة.</li><li>حثّ الطالبات اللاتي لم يُكملن الأيام العشرة على الإكمال قبل موعد الاختبار.</li><li>تكريم الطالبات المتقنات بالشهادة الإلكترونية لتحفيز البقية.</li></ul>`:'—';
+    const p2=hdr('تقرير برنامج «تقوية الرياضيات في ١٠ أيام»','نتائج الطالبات والتوصيات')
+     +sec('الإنجاز اليومي',`<table class="rt"><tr><th>اليوم</th>${per.map((_,i)=>`<th>${A(i+1)}</th>`).join('')}</tr><tr><td>المنجزات</td>${per.map(v=>`<td>${A(v)}</td>`).join('')}</tr></table>`)
+     +sec('نتائج الطالبات',`<table class="rt"><thead><tr><th>الطالبة</th><th>الفصل</th><th>المجموعة</th><th>الأيام</th>${[...Array(10)].map((_,i)=>`<th>ي${A(i+1)}</th>`).join('')}<th>أضعف مهارة</th></tr></thead><tbody>${L.map(s=>`<tr><td>${esc(s.name)}</td><td>${esc(s.klass)}</td><td>${grp(s)}</td><td>${A(Object.keys(s.days).length)}</td>${[...Array(10)].map((_,i)=>{const x=s.days[i+1];return `<td>${x?A(x[0])+'/'+A(x[1]):'—'}</td>`}).join('')}<td>${weak(s)}</td></tr>`).join('')}</tbody></table>`)
+     +sec('التوصيات',rec)+sigs+`<div class="pf"><span>منصة تقوية الرياضيات: ${URLP}</span><span>${stamp}</span></div>`;
+    return `<div class="page">${p1}</div><div class="page flow">${p2}</div>`}
+  if(st.name){const g=group(),done=Object.values(st.done||{});let sc=0,tt=0;done.forEach(x=>{sc+=x.score;tt+=x.total});
+    const ks=Object.keys(SK).filter(k=>st.skills&&st.skills[k]).sort((a,b)=>st.skills[b][0]/st.skills[b][1]-st.skills[a][0]/st.skills[a][1]);
+    const p=hdr('تقرير إنجاز الطالبة في برنامج التقوية','الرياضيات • ثالث متوسط • العام الدراسي ١٤٤٨هـ • '+today)
+     +sec('بيانات الطالبة',kv([['اسم الطالبة',esc(st.name),'الفصل',esc(st.klass)],['معلمة المادة','أ. غادة الشهري','قائدة المدرسة','أ. ريم البيشي']]))
+     +sec('النتائج بالأرقام',`<div class="stats"><div><b>${A(done.length)}/١٠</b><span>الأيام المنجزة</span></div><div><b>${A(pct(sc,tt))}٪</b><span>متوسط الدرجات</span></div><div><b style="font-size:13pt">${g?g[0]:'—'}</b><span>المستوى التشخيصي</span></div><div><b style="font-size:12pt">${ks[0]?SK[ks[0]]:'—'}</b><span>أفضل مهارة</span></div></div><div class="note">محدّث حتى: ${stamp}</div>`)
+     +sec('مستوى المهارات',Object.keys(SK).map(k=>st.skills&&st.skills[k]?hbar(SK[k],pct(...st.skills[k]),A(pct(...st.skills[k]))+'٪'):'').join('')||'لا توجد نتائج بعد')
+     +sec('سجل الأيام',(()=>{const cell=i=>{const r=st.done&&st.done[i+1];return `<td>اليوم ${A(i+1)}</td><td>${DAYS[i].t}</td><td>${r?A(r.score)+' من '+A(r.total):'—'}</td>`};return `<table class="rt"><thead><tr><th>اليوم</th><th>الموضوع</th><th>الدرجة</th><th>اليوم</th><th>الموضوع</th><th>الدرجة</th></tr></thead><tbody>${[0,1,2,3,4].map(i=>`<tr>${cell(i)}${cell(i+5)}</tr>`).join('')}</tbody></table>`})())
+     +(ks.length?sec('التوصية',`ركّزي على مهارة «${SK[ks[ks.length-1]]}»: أعيدي مشاهدة شرحها وحلّ أسئلتها في يوم «تقوية الأخطاء».`):'')
+     +sigs+pf(1,1);
+    return `<div class="page">${p}</div>`}
+  return null;
+}
+function doPrint(){const h=reportHTML();if(!h){alertBox(location.hash==='#teacher'?'اعرضي النتائج أول':'سجّلي دخولك أول');return}$('#rep').innerHTML=h;setTimeout(()=>print(),150)}
+const ld=src=>new Promise((ok,no)=>{const sc=document.createElement('script');sc.src=src;sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)});
+async function loadPdfLib(){if(!window.html2canvas)await ld('html2canvas.min.js');if(!window.jspdf)await ld('jspdf.umd.min.js')}
+async function doExport(){
+  const h=reportHTML();if(!h){alertBox(location.hash==='#teacher'?'اعرضي النتائج أول':'سجّلي دخولك أول');return}
+  alertBox('جارٍ تجهيز ملف PDF…');
+  let w;
+  try{await loadPdfLib();
+    w=document.createElement('div');w.style.cssText='position:absolute;left:0;top:0;width:794px;background:#fff;z-index:-9;padding:0';
+    w.innerHTML=h;document.body.appendChild(w);
+    await document.fonts.ready;
+    await Promise.all([...w.querySelectorAll('img')].map(im=>im.complete?0:new Promise(r=>{im.onload=im.onerror=r})));
+    const pdf=new jspdf.jsPDF({unit:'mm',format:'a4'});let first=true;
+    for(const pg of w.querySelectorAll('.page')){
+      pg.style.width='190mm';
+      const c=await html2canvas(pg,{scale:2,backgroundColor:'#fff',ignoreElements:el=>el.classList&&el.classList.contains('bar2'),scrollX:0,scrollY:-window.scrollY,windowWidth:900});
+      const mmPerPx=190/c.width,pageH=Math.floor(277/mmPerPx);
+      // slice long pages at row boundaries roughly (by fixed height)
+      for(let y=0;y<c.height;y+=pageH){
+        const hh=Math.min(pageH,c.height-y);if(hh<40)break;
+        const sl=document.createElement('canvas');sl.width=c.width;sl.height=hh;sl.getContext('2d').drawImage(c,0,y,c.width,hh,0,0,c.width,hh);
+        if(!first)pdf.addPage();first=false;
+        pdf.addImage(sl.toDataURL('image/jpeg',.93),'JPEG',10,10,190,hh*mmPerPx);
+      }
+    }
+    pdf.save((location.hash==='#teacher'?'تقرير-برنامج-التقوية':'تقرير-'+st.name)+'.pdf');
+  }catch(e){console.error(e);alertBox('تعذّر التصدير، استخدمي الطباعة ← حفظ PDF');doPrint()}
+  finally{w&&w.remove()}
+}
+function render(){
+  if(location.hash==='#teacher') return teacher();
+  $('#who').textContent=st.name?('👋 '+st.name+' • '+st.klass):'';
+  if(!st.name) return login();
+  home();
+}
+window.onhashchange=render;
+function login(){
+  $('#app').innerHTML=`<div class="card school"><div class="logos"><img src="moe-logo.png" alt="شعار المدرسة" width="170" height="154"><img src="moe-logo.png" alt="وزارة التعليم" width="150" height="137"></div>
+  <div class="sname">المتوسطة ١٦٧</div>
+  <div class="ppl"><div><small>معلمة المادة</small><b>أ. غادة الشهري</b></div><div><small>قائدة المدرسة</small><b>أ. ريم البيشي</b></div></div>
+  <div class="row two"><a class="btn" href="#s" id="gs">👩‍🎓 دخول الطالبة</a><a class="btn ghost" href="#teacher">👩‍🏫 لوحة المعلمة</a></div></div>
+  <div class="card" id="sf"><h2 style="margin-top:0">أهلًا بك في برنامج التقوية!</h2>
+  <p class="muted">عشرة أيام، كل يوم مهارة: تشاهدين الحلقة، وتحلين أسئلة من الاختبارات الحقيقية، ونتيجتك توصل للمعلمة.</p>
+  <label for="nm">اسمك (الاسم الأول واسم الأب)</label><input id="nm" maxlength="40" autocomplete="off">
+  <label for="kl">الفصل</label><input id="kl" maxlength="20" placeholder="مثال: ٣/٢">
+  <p class="muted" style="font-size:14px">ما نحتاج أي بيانات ثانية.</p>
+  <button class="btn" id="go">ابدئي</button> <span class="fb" id="er" style="color:var(--red)"></span></div>`;
+  $('#gs').onclick=e=>{e.preventDefault();$('#nm').focus();$('#sf').scrollIntoView({behavior:'smooth'})};
+  $('#go').onclick=()=>{const n=$('#nm').value.trim(),k=$('#kl').value.trim();if(n.length<2||!k){$('#er').textContent='اكتبي اسمك وفصلك';return}
+    st={name:n,klass:k,done:{},wrong:[],skills:{}};save();render()};
+}
+function home(){
+  const done=Object.keys(st.done||{}).length;
+  const g=group();
+  $('#app').innerHTML=`<div class="card"><div class="row" style="justify-content:space-between"><b>تقدّمك: ${A(done)} من ١٠ أيام</b>${g?`<span class="grp ${g[1]}">${g[0]}</span>`:''}</div>
+   <div class="bar" style="margin-top:10px"><i style="width:${done*10}%"></i></div>
+   ${st.skills&&Object.keys(st.skills).length?`<details style="margin-top:12px"><summary style="cursor:pointer;font-weight:800">مستواك في المهارات</summary>${skillBars(st.skills)}</details>`:''}</div>
+   <div class="days">${DAYS.map((d,i)=>{const dn=st.done&&st.done[i+1];const lk=i>0&&!(st.done&&st.done[i]);return `<button class="day ${dn?'done':''} ${lk?'lock':''}" data-i="${i}"><span class="n">اليوم ${A(i+1)}${lk?' 🔒':''}</span><span class="t">${d.t}</span><span class="s">${dn?'درجتك: '+A(dn.score)+' من '+A(dn.total):d.s}</span></button>`}).join('')}</div>
+   <p class="foot">المتوسطة ١٦٧ • معلمة المادة: أ. غادة الشهري • قائدة المدرسة: أ. ريم البيشي<br>قناة الشرح: مجمع كلود كود • <a href="#" id="out" style="color:var(--teal)">تسجيل خروج</a></p>`;
+  document.querySelectorAll('.day').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(i>0&&!(st.done&&st.done[i])){alertBox('خلّصي اليوم '+A(i)+' أول 🌟');return}openDay(i)});
+  $('#out').onclick=e=>{e.preventDefault();if(confirm('تسجيل خروج؟ تقدّمك محفوظ عند المعلمة.')){st={};save();render()}};
+}
+function alertBox(m){const d=document.createElement('div');d.textContent=m;d.style.cssText='position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#0b2a5b;color:#fff;padding:12px 22px;border-radius:14px;font-weight:800;z-index:9';document.body.appendChild(d);setTimeout(()=>d.remove(),2200)}
+function skillBars(s){return Object.keys(SK).filter(k=>s[k]).map(k=>{const p=Math.round(100*s[k][0]/s[k][1]);return `<div class="sk"><span>${SK[k]}</span><div class="bar"><i style="width:${p}%;background:${p>=80?'var(--green)':p>=50?'var(--amber)':'var(--red)'}"></i></div><span>${A(p)}٪</span></div>`}).join('')}
+function group(){const d=st.done&&st.done[1];if(!d)return null;const p=d.score/d.total;return p>=.8?['🟢 متقنة','g1']:p>=.5?['🟡 تحتاج دعم','g2']:['🔴 تحتاج تقوية','g3']}
+function openDay(i){
+  const d=DAYS[i],seed=(i+1)*7919+(st.name||'').length;let qs;
+  if(d.type==='diag') qs=mixed(18,seed);
+  else if(d.type==='mock') qs=mixed(20,seed);
+  else if(d.type==='mix') qs=shuffle(BANK.filter(q=>q.src==='1447'),seed).slice(0,12);
+  else if(d.type==='final') qs=mixed(20,seed+31);
+  else if(d.type==='fix'){const ids=[...new Set(st.wrong||[])];qs=shuffle(BANK.filter(q=>ids.includes(q.id)),seed).slice(0,14);
+    const weak=Object.keys(SK).map(k=>[k,st.skills[k]?st.skills[k][0]/st.skills[k][1]:1]).sort((a,b)=>a[1]-b[1])[0][0];
+    qs=qs.concat(pick(weak,20-qs.length,seed+5).filter(q=>!qs.includes(q))).slice(0,16)}
+  else qs=pick(d.sk,8,seed);
+  let html=`<button class="btn ghost" id="back">→ رجوع</button><div class="card" style="margin-top:14px"><span class="muted">اليوم ${A(i+1)}</span><h2 style="margin:4px 0 6px">${d.t}</h2><p class="muted" style="margin:0">${d.s}</p></div>`;
+  if(d.vid) html+=`<div class="card"><h3 style="margin-top:0">١) شاهدي الشرح كامل</h3><div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/${d.vid}?start=${d.st}&rel=0" title="${esc(d.t)}" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
+    <h3>٢) احفظي القواعد</h3><ul class="pts">${d.pts.map(p=>`<li>${esc(p)}</li>`).join('')}</ul></div>`;
+  if(d.type==='fix') html+=`<div class="card"><p style="margin:0">هنا الأسئلة اللي غلطتي فيها قبل، ومعها أسئلة من أضعف مهارة عندك. خذي وقتك 💪</p></div>`;
+  html+=`<div class="card" id="quiz"></div>`;
+  $('#app').innerHTML=html;scrollTo(0,0);
+  $('#back').onclick=render;
+  quiz(qs,i+1,d);
+}
+function quiz(qs,day,d){
+  let k=0,score=0,sk={},wrong=[];const box=$('#quiz');
+  function show(){
+    if(k>=qs.length) return finish();
+    const q=qs[k],opts=q.t==='tf'?['صح','خطأ']:q.o;
+    box.innerHTML=`<div class="row" style="justify-content:space-between"><b class="muted">${d.vid?'٣) ':''}سؤال ${A(k+1)} من ${A(qs.length)}</b><span class="muted">${SK[q.skill]}</span></div>
+    <div class="bar" style="margin:8px 0 14px"><i style="width:${100*k/qs.length}%"></i></div>
+    
+    <div class="q">${esc(q.q)}</div>${q.m?`<div class="mth">${q.m.map(esc).join("<br>")}</div>`:""}<div class="opts">${opts.map((o,j)=>`<button class="opt" data-j="${j}"><b>${'أبجد'[j]}</b>${esc(o)}</button>`).join('')}</div><div class="fb" aria-live="polite"></div>`;
+    box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+      if(box.dataset.lock==='1')return;box.dataset.lock='1';
+      const j=+b.dataset.j,ok=j===q.a;sk[q.skill]=sk[q.skill]||[0,0];sk[q.skill][1]++;
+      if(ok){score++;sk[q.skill][0]++;b.classList.add('ok');box.querySelector('.fb').innerHTML='<span style="color:var(--green)">ممتازة! ✓</span>'}
+      else{wrong.push(q.id);b.classList.add('no');box.querySelectorAll('.opt')[q.a].classList.add('ok');box.querySelector('.fb').innerHTML='<span style="color:var(--red)">الصح: '+esc(opts[q.a])+'</span>'}
+      setTimeout(()=>{box.dataset.lock='0';k++;show()},ok?900:2200);
+    });
+  }
+  function finish(){
+    st.done=st.done||{};st.done[day]={score,total:qs.length};
+    st.wrong=[...new Set((st.wrong||[]).filter(id=>!qs.some(q=>q.id===id)||wrong.includes(id)).concat(wrong))];
+    st.skills=st.skills||{};Object.keys(sk).forEach(s=>{const o=st.skills[s]||[0,0];st.skills[s]=[o[0]+sk[s][0],o[1]+sk[s][1]]});save();
+    fetch(SB+'/rest/v1/tq_attempts',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json',Prefer:'return=minimal'},
+      body:JSON.stringify({teacher:'ghada',student:st.name,klass:st.klass,day,score,total:qs.length,skills:sk})}).then(r=>{if(r.ok)stamp()}).catch(()=>{});
+    const p=Math.round(100*score/qs.length);
+    box.innerHTML=`<h2 style="margin-top:0">${p>=80?'🌟 رائعة!':p>=50?'👍 زينة، كمّلي!':'💪 لا تستسلمين!'}</h2><p style="font-size:22px;font-weight:800">درجتك: ${A(score)} من ${A(qs.length)}</p>${skillBars(sk)}
+    ${day===1?`<p>مجموعتك: <span class="grp ${group()[1]}">${group()[0]}</span></p>`:''}
+    <div class="row" style="margin-top:14px"><button class="btn" id="h">الرئيسية</button><button class="btn ghost" id="again">أعيدي اليوم</button>${day===10?'<button class="btn gold" id="cert">شهادتي 🏅</button>':''}</div>`;
+    $('#h').onclick=render;$('#again').onclick=()=>openDay(day-1);
+    if(day===10) $('#cert').onclick=()=>cert(score,qs.length);
+  }
+  show();
+}
+const LOGO=new Image();LOGO.src='moe-logo.png';
+function cert(score,total){
+  const c=document.createElement('canvas');c.width=1600;c.height=1130;const x=c.getContext('2d');
+  x.fillStyle='#fbf8f0';x.fillRect(0,0,1600,1130);x.strokeStyle='#0b2a5b';x.lineWidth=18;x.strokeRect(40,40,1520,1050);x.strokeStyle='#f9b233';x.lineWidth=6;x.strokeRect(75,75,1450,980);
+  x.direction='rtl';x.textAlign='center';x.fillStyle='#0b2a5b';
+  x.font='800 92px Tajawal';x.fillText('شهادة إنجاز',800,260);
+  x.font='500 46px Tajawal';x.fillText('تشهد المعلمة غادة الشهري بأنّ الطالبة',800,390);
+  x.fillStyle='#1565c0';x.font='800 84px Tajawal';x.fillText(st.name,800,520);
+  x.fillStyle='#0b2a5b';x.font='500 46px Tajawal';x.fillText('أتمّت برنامج تقوية الرياضيات في ١٠ أيام',800,640);
+  x.fillText('بدرجة '+A(score)+' من '+A(total)+' في الاختبار النهائي',800,720);
+  x.font='700 34px Tajawal';x.fillText('معلمة المادة',1250,860);x.fillText('قائدة المدرسة',350,860);
+  x.font='800 42px Tajawal';x.fillStyle='#1565c0';x.fillText('أ. غادة الشهري',1250,920);x.fillText('أ. ريم البيشي',350,920);
+  x.fillStyle='#f9b233';x.beginPath();x.arc(800,890,70,0,7);x.fill();x.fillStyle='#0b2a5b';x.font='800 56px Tajawal';x.fillText('★',800,910);
+  x.font='500 30px Tajawal';x.fillStyle='#5f7273';x.fillText('المتوسطة ١٦٧',800,1010);
+  if(LOGO.complete&&LOGO.naturalWidth)x.drawImage(LOGO,110,95,150,137);
+  const a=document.createElement('a');a.download='شهادة-'+st.name+'.png';a.href=c.toDataURL('image/png');a.click();
+}
+async function teacher(){
+  $('#who').textContent='لوحة المعلمة';
+  $('#app').innerHTML=`<div class="card school"><div class="logos"><img src="moe-logo.png" alt="شعار المدرسة" width="120" height="108"><img src="moe-logo.png" alt="وزارة التعليم" width="110" height="100"></div><div class="sname">المتوسطة ١٦٧</div><p class="muted" style="margin:4px 0 0">المعلمة غادة الشهري • القائدة ريم البيشي</p></div><div class="card"><h2 style="margin-top:0">لوحة المتابعة</h2><label for="cd">رمز المعلمة</label><input id="cd" type="password" autocomplete="off"><button class="btn" id="ld" style="margin-top:12px">عرض النتائج</button> <span class="fb" id="er" style="color:var(--red)"></span></div><div id="res"></div><p class="foot"><a href="#" style="color:var(--teal)" onclick="location.hash='';return false">→ صفحة الطالبات</a></p>`;
+  async function load(code,quiet){
+    if(!quiet)$('#er').textContent='جارٍ التحميل…';
+    try{const r=await fetch(SB+'/rest/v1/rpc/tq_dashboard',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify({p_code:code})});
+      if(!r.ok){$('#er').textContent='الرمز غير صحيح';return}
+      const rows=await r.json();$('#er').textContent='يتحدّث تلقائيًا كل دقيقة 🔄';$('#er').style.color='var(--teal)';TCODE=code;dash(rows);stamp()}catch(e){if(!quiet)$('#er').textContent='تعذّر الاتصال'}
+  }
+  $('#ld').onclick=()=>{$('#er').style.color='var(--red)';load($('#cd').value)};
+  clearInterval(TTIMER);TTIMER=setInterval(()=>{if(location.hash==='#teacher'&&TCODE)load(TCODE,true)},60000);
+  if(TCODE){$('#cd').value=TCODE;load(TCODE)}
+}
+function dash(rows){
+  const S={};rows.slice().reverse().forEach(r=>{const k=r.student+'|'+r.klass;const s=S[k]=S[k]||{name:r.student,klass:r.klass,days:{},sk:{}};
+    s.days[r.day]=[r.score,r.total];Object.entries(r.skills||{}).forEach(([a,v])=>{const o=s.sk[a]||[0,0];s.sk[a]=[o[0]+v[0],o[1]+v[1]]})});
+  const L=Object.values(S).sort((a,b)=>a.klass.localeCompare(b.klass)||a.name.localeCompare(b.name));
+  const grp=s=>{const d=s.days[1];if(!d)return'—';const p=d[0]/d[1];return p>=.8?'🟢':p>=.5?'🟡':'🔴'};
+  const weak=s=>{const e=Object.entries(s.sk).map(([k,v])=>[k,v[0]/v[1]]).sort((a,b)=>a[1]-b[1])[0];return e?SK[e[0]]+' ('+A(Math.round(e[1]*100))+'٪)':'—'};
+  TD={L,grp,weak};
+  const n=L.length,cnt=g=>L.filter(s=>grp(s)===g).length;
+  $('#res').innerHTML=`<div class="card"><div class="row" style="gap:18px"><b>عدد الطالبات: ${A(n)}</b><span class="grp g1">🟢 ${A(cnt('🟢'))}</span><span class="grp g2">🟡 ${A(cnt('🟡'))}</span><span class="grp g3">🔴 ${A(cnt('🔴'))}</span><button class="btn ghost" id="csv">تحميل Excel (CSV)</button></div></div>
+  <div class="card scroll"><table><thead><tr><th>الطالبة</th><th>الفصل</th><th>المجموعة</th><th>الأيام</th>${[...Array(10)].map((_,i)=>`<th>ي${A(i+1)}</th>`).join('')}<th>أضعف مهارة</th></tr></thead><tbody>
+  ${L.map(s=>`<tr><td>${esc(s.name)}</td><td>${esc(s.klass)}</td><td>${grp(s)}</td><td>${A(Object.keys(s.days).length)}/١٠</td>${[...Array(10)].map((_,i)=>{const d=s.days[i+1];return `<td>${d?A(d[0])+'/'+A(d[1]):'—'}</td>`}).join('')}<td>${weak(s)}</td></tr>`).join('')}</tbody></table></div>`;
+  $('#csv').onclick=()=>{const h=['الطالبة','الفصل','المجموعة',...[...Array(10)].map((_,i)=>'يوم '+(i+1)),'أضعف مهارة'];
+    const lines=[h].concat(L.map(s=>[s.name,s.klass,grp(s),...[...Array(10)].map((_,i)=>s.days[i+1]?s.days[i+1][0]+'/'+s.days[i+1][1]:''),weak(s)]));
+    const b=new Blob(['\ufeff'+lines.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n')],{type:'text/csv'});
+    const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='نتائج-التقوية.csv';a.click()};
+}
+render();rot();setInterval(rot,6000);tick();setInterval(tick,15000);$('#bp').onclick=doPrint;$('#bx').onclick=doExport;
+</script>
+</body>
+</html>

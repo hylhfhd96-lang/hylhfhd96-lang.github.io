@@ -283,7 +283,7 @@ function quiz(qs,day,d){
     const q=qs[k],opts=q.t==='tf'?['صح','خطأ']:q.o;
     box.innerHTML=`<div class="row" style="justify-content:space-between"><b class="muted">${d.vid?'٣) ':''}سؤال ${A(k+1)} من ${A(qs.length)}</b><span class="muted">${SK[q.skill]}</span></div>
     <div class="bar" style="margin:8px 0 14px"><i style="width:${100*k/qs.length}%"></i></div>
-    ${q.skill==='read'&&q.src==='new'&&!/صح|خطأ/.test('')?`<div class="passage" style="margin-bottom:14px">${PASSAGE}</div>`:''}
+    ${q.skill==='read'&&q.src==='new'?`<div class="passage" style="margin-bottom:14px">${PASSAGE}</div>`:''}
     <div class="q">${esc(q.q)}</div><div class="opts">${opts.map((o,j)=>`<button class="opt" data-j="${j}"><b>${'أبجد'[j]}</b>${esc(o)}</button>`).join('')}</div><div class="fb" aria-live="polite"></div>`;
     box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
       if(box.dataset.lock==='1')return;box.dataset.lock='1';
