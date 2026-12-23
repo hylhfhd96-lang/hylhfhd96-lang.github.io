@@ -194,7 +194,7 @@ function reportHTML(){
   return null;
 }
 function doPrint(){const h=reportHTML();if(!h){alertBox(location.hash==='#teacher'?'اعرضي النتائج أول':'سجّلي دخولك أول');return}$('#rep').innerHTML=h;setTimeout(()=>print(),150)}
-function loadPdfLib(){return window.html2pdf?Promise.resolve():new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js';sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)})}
+function loadPdfLib(){return window.html2pdf?Promise.resolve():new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='html2pdf.bundle.min.js';sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)})}
 async function doExport(){
   const h=reportHTML();if(!h){alertBox(location.hash==='#teacher'?'اعرضي النتائج أول':'سجّلي دخولك أول');return}
   alertBox('جارٍ تجهيز ملف PDF…');
