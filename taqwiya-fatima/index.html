@@ -194,17 +194,33 @@ function reportHTML(){
   return null;
 }
 function doPrint(){const h=reportHTML();if(!h){alertBox(location.hash==='#teacher'?'اعرضي النتائج أول':'سجّلي دخولك أول');return}$('#rep').innerHTML=h;setTimeout(()=>print(),150)}
-function loadPdfLib(){return window.html2pdf?Promise.resolve():new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='html2pdf.bundle.min.js';sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)})}
+const ld=src=>new Promise((ok,no)=>{const sc=document.createElement('script');sc.src=src;sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)});
+async function loadPdfLib(){if(!window.html2canvas)await ld('html2canvas.min.js');if(!window.jspdf)await ld('jspdf.umd.min.js')}
 async function doExport(){
   const h=reportHTML();if(!h){alertBox(location.hash==='#teacher'?'اعرضي النتائج أول':'سجّلي دخولك أول');return}
   alertBox('جارٍ تجهيز ملف PDF…');
+  let w;
   try{await loadPdfLib();
-    const w=document.createElement('div');w.style.cssText='position:fixed;left:-10000px;top:0;width:190mm;background:#fff';w.innerHTML=h.replace(/class="page"/g,'class="page pdf"');document.body.appendChild(w);
+    w=document.createElement('div');w.style.cssText='position:absolute;left:0;top:0;width:794px;background:#fff;z-index:-9;padding:0';
+    w.innerHTML=h;document.body.appendChild(w);
+    await document.fonts.ready;
     await Promise.all([...w.querySelectorAll('img')].map(im=>im.complete?0:new Promise(r=>{im.onload=im.onerror=r})));
-    const name=location.hash==='#teacher'?'تقرير-برنامج-التقوية':'تقرير-'+st.name;
-    await html2pdf().set({margin:10,filename:name+'.pdf',image:{type:'jpeg',quality:.95},html2canvas:{scale:2,useCORS:true},jsPDF:{unit:'mm',format:'a4'},pagebreak:{mode:['css','legacy'],avoid:'tr'}}).from(w).save();
-    w.remove();
-  }catch(e){alertBox('تعذّر التصدير، استخدمي الطباعة ← حفظ PDF');doPrint()}
+    const pdf=new jspdf.jsPDF({unit:'mm',format:'a4'});let first=true;
+    for(const pg of w.querySelectorAll('.page')){
+      pg.style.width='190mm';
+      const c=await html2canvas(pg,{scale:2,backgroundColor:'#fff',ignoreElements:el=>el.classList&&el.classList.contains('bar2'),scrollX:0,scrollY:-window.scrollY,windowWidth:900});
+      const mmPerPx=190/c.width,pageH=Math.floor(277/mmPerPx);
+      // slice long pages at row boundaries roughly (by fixed height)
+      for(let y=0;y<c.height;y+=pageH){
+        const hh=Math.min(pageH,c.height-y);if(hh<40)break;
+        const sl=document.createElement('canvas');sl.width=c.width;sl.height=hh;sl.getContext('2d').drawImage(c,0,y,c.width,hh,0,0,c.width,hh);
+        if(!first)pdf.addPage();first=false;
+        pdf.addImage(sl.toDataURL('image/jpeg',.93),'JPEG',10,10,190,hh*mmPerPx);
+      }
+    }
+    pdf.save((location.hash==='#teacher'?'تقرير-برنامج-التقوية':'تقرير-'+st.name)+'.pdf');
+  }catch(e){console.error(e);alertBox('تعذّر التصدير، استخدمي الطباعة ← حفظ PDF');doPrint()}
+  finally{w&&w.remove()}
 }
 function render(){
   if(location.hash==='#teacher') return teacher();
