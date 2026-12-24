@@ -276,7 +276,7 @@ function openDay(i){
   else qs=pick(d.sk,8,seed);
   let html=`<button class="btn ghost" id="back">→ رجوع</button><div class="card" style="margin-top:14px"><span class="muted">اليوم ${A(i+1)}</span><h2 style="margin:4px 0 6px">${d.t}</h2><p class="muted" style="margin:0">${d.s}</p></div>`;
   if(d.vid) html+=`<div class="card"><h3 style="margin-top:0">١) شاهدي الشرح كامل</h3><div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/${d.vid}?start=${d.st}&rel=0" title="${esc(d.t)}" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
-    ${d.poem?'<h3>الأبيات</h3>'+poemHTML():''}<h3>٢) احفظي القواعد</h3><ul class="pts">${d.pts.map(p=>`<li>${esc(p)}</li>`).join('')}</ul></div>`;
+    ${d.poem?'<h3>الأبيات</h3>'+poemHTML():''}<h3>٢) احفظي القواعد</h3><ul class="pts">${d.pts.map(p=>`<li>${esc(p)}</li>`).join('')}</ul><a class="btn ghost" style="display:inline-block;text-decoration:none;margin-top:10px" href="https://sahalat.education/" target="_blank" rel="noopener">📚 شرح إضافي مجاني: منصة سهالات ↗</a></div>`;
   if(d.type==='fix') html+=`<div class="card"><p style="margin:0">هنا الأسئلة اللي غلطتي فيها قبل، ومعها أسئلة من أضعف مهارة عندك. خذي وقتك 💪</p></div>`;
   html+=`<div class="card" id="quiz"></div>`;
   $('#app').innerHTML=html;scrollTo(0,0);
