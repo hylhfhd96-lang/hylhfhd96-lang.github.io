@@ -18,7 +18,7 @@ header{background:#fffdfb;color:var(--ink);position:sticky;top:0;z-index:5;borde
 header .in{max-width:1100px;margin:auto;display:flex;align-items:center;gap:12px;padding:10px 16px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:17px;color:var(--mut)}.brand img{height:46px;width:auto}
 
-nav{margin-inline-start:auto;display:flex;gap:6px;flex-wrap:wrap}
+nav{margin-inline-start:auto;display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;max-width:100%;scrollbar-width:none}nav::-webkit-scrollbar{display:none}nav a{white-space:nowrap;flex:0 0 auto}
 nav a{text-decoration:none;padding:6px 12px;border-radius:10px;font-weight:700;font-size:15px}
 nav a:hover,nav a.on{background:var(--sky);color:var(--blue)}
 main{max-width:1100px;margin:auto;padding:18px 16px 40px}
@@ -66,12 +66,22 @@ footer{background:var(--ink);color:#e9d9c8;text-align:center;padding:22px 16px;f
 footer a{color:#fff;font-weight:700;text-decoration:none;margin:0 6px}
 .hide{display:none!important}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.frm label{display:block;font-weight:800;color:var(--ink);margin:12px 0 4px}
+.frm input,.frm select,.frm textarea{width:100%;font:inherit;border:2px solid var(--line);border-radius:14px;padding:10px 12px;background:#fffdfb;color:var(--ink)}
+.frm input:focus,.frm select:focus,.frm textarea:focus{outline:3px solid var(--gold);outline-offset:1px}
+.chk{display:flex;flex-direction:column;gap:8px}.chk label{display:flex;align-items:center;gap:10px;margin:0;font-weight:700;background:#fffdfb;border:2px solid var(--line);border-radius:14px;padding:10px 12px;cursor:pointer}
+.chk input{width:20px;height:20px;accent-color:var(--blue)}
+.pre{white-space:pre-wrap;background:#fffaf4;border:2px dashed var(--line);border-radius:14px;padding:14px;font-size:15px;color:var(--ink)}
+.rg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.rg a{display:block;text-decoration:none;background:#fff;border:2px solid var(--line);border-radius:16px;padding:12px;font-weight:800;color:var(--ink);text-align:center}
+.rg a.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.note{font-size:13px;color:var(--mut);margin-top:4px}
 </style>
 </head>
 <body>
 <header><div class="in">
  <a class="brand" href="#"><img src="logo.jpg" alt="مجمع كلود كود" width="145" height="46"><span>شروحات المدربة هيله فهد</span></a>
- <nav aria-label="القائمة"><a href="#" data-n="home">الرئيسية</a><a href="#subjects" data-n="subjects">المواد</a><a href="#markazi" data-n="markazi">الاختبارات المركزية</a><a href="#links" data-n="links">حساباتي</a></nav>
+ <nav aria-label="القائمة"><a href="#" data-n="home">الرئيسية</a><a href="#subjects" data-n="subjects">المواد</a><a href="#mn" data-n="mn">نماذج المناطق</a><a href="#markazi" data-n="markazi">منصات المعلمات</a><a href="#order" data-n="order">اطلبي منصتك</a><a href="#links" data-n="links">حساباتي</a></nav>
 </div></header>
 <main id="app"></main>
 <footer>
@@ -128,7 +138,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const A=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 $('#fYt').href=LINKS.youtube.url;$('#fTk').href=LINKS.tiktok.url;$('#fWeb').href=LINKS.web.url;$('#fWa').href=LINKS.whatsapp.url;
 const count=s=>LESSONS.filter(l=>l.s===s&&l.v).length;
-function setNav(n){document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.n===n))}
+function setNav(n){document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.n===n));const a=document.querySelector('nav a.on'),nv=document.querySelector('nav');if(a&&nv)nv.scrollLeft=a.offsetLeft-nv.clientWidth/2+a.clientWidth/2}
 function subCard(){return `<div class="sub"><div style="flex:1;min-width:200px"><b>اشتركي في القناة وفعّلي الجرس 🔔</b><div class="crumb" style="margin:0">عشان يوصلك كل شرح جديد أول بأول</div></div><a class="btn b" href="${LINKS.youtube.url}" target="_blank" rel="noopener">${svg("yt","#fff")} اشتراك</a></div>`}
 function home(){setNav('home');
  $('#app').innerHTML=`<section class="hero"><h1>اتعلّم <span>خطوة بخطوة</span><br>ببلاش</h1>
@@ -168,11 +178,62 @@ function quiz(qs){let k=0,sc=0;const box=$('#qz');
 function socials(){return `<div class="soc">${Object.values(LINKS).map(s=>`<a href="${s.url}" target="_blank" rel="noopener"><i style="background:${s.bg}">${svg(s.ic,"#fff")}</i><span>${esc(s.name)}<small>${esc(s.sub)}</small></span></a>`).join('')}</div>`}
 function links(){setNav('links');$('#app').innerHTML=`<h2 style="margin-top:6px">حساباتي</h2>${socials()}${subCard()}`}
 function markazi(){setNav('markazi');$('#app').innerHTML=`<h2 style="margin-top:6px">منصات وتطبيقات المعلمات</h2><p class="crumb">منصات وتطبيقات تفاعلية باسم المعلمة والمدرسة، مربوطة بشروحات القناة.</p><div class="sub" style="margin:4px 0 16px"><div style="flex:1;min-width:200px"><b>📣 الحجز مفتوح للترم الثاني</b><div class="crumb" style="margin:0">اطلبي الآن قبل بداية الترم</div></div><a class="btn b" href="${LINKS.whatsapp.url}" target="_blank" rel="noopener">${svg("wa","#fff")} اطلبي الآن</a></div>
- <div class="grid">${MARKAZI.map(m=>`<div class="card" style="cursor:default"><b>${m.t}</b><small>${m.d}</small><span class="btn" style="margin-top:8px;cursor:default">${m.p}</span><a class="btn b" style="margin-top:8px" href="${LINKS.whatsapp.url}" target="_blank" rel="noopener">${svg("wa","#fff")} اطلبي الآن</a></div>`).join('')}</div>
- <div class="box"><b>للطلب للترم الثاني:</b> راسليني على الواتساب: <a href="${LINKS.whatsapp.url}" target="_blank" rel="noopener">اضغطي هنا</a></div>${socials()}`}
+ <div class="grid">${MARKAZI.map(m=>`<div class="card" style="cursor:default"><b>${m.t}</b><small>${m.d}</small><span class="btn" style="margin-top:8px;cursor:default">${m.p}</span><a class="btn b" style="margin-top:8px" href="#order">${svg("wa","#fff")} اطلبي الآن</a></div>`).join('')}</div>
+ <div class="box"><b>للطلب للترم الثاني:</b> عبّي <a href="#order">نموذج الطلب</a> أو راسليني على الواتساب: <a href="${LINKS.whatsapp.url}" target="_blank" rel="noopener">اضغطي هنا</a></div>${socials()}`}
 function bind(){document.querySelectorAll('[data-sub]').forEach(b=>b.onclick=()=>location.hash='#s/'+b.dataset.sub);document.querySelectorAll('[data-les]').forEach(b=>b.onclick=()=>location.hash='#l/'+b.dataset.les)}
+
+/* ======== نماذج المناطق ======== */
+const REGIONS=[['q','القصيم'],['r','الرياض'],['m','مكة المكرمة'],['j','جدة'],['md','المدينة المنورة'],['sh','الشرقية'],['hs','الأحساء'],['as','عسير'],['jz','جازان'],['t','الطائف'],['tb','تبوك'],['ha','حائل'],['nj','نجران'],['b','الباحة'],['jf','الجوف'],['hd','الحدود الشمالية']];
+const MN_GRADES=[2,3,4,5,6,7,8];
+/* EXAMS['q-8-math']=[{q:'',o:['','','',''],a:0,l:'m3-3'}] — l = id الدرس في LESSONS للشرح */
+const EXAMS={};
+const RN=id=>(REGIONS.find(r=>r[0]===id)||[])[1];
+function mn(rid,g){setNav('mn');rid=rid||'q';if(!RN(rid))rid='q';if(g==null||!MN_GRADES.includes(g))g=8;
+ const subs=SUBJ.filter(x=>x.id!=='en');
+ $('#app').innerHTML=`<h2 style="margin-top:6px">نماذج الاختبارات المركزية حسب المنطقة</h2>
+ <p class="crumb">تدريب تفاعلي على نماذج اختبارات كل منطقة، ومع كل سؤال شرح من القناة.<br><span class="note">منصة تدريبية من المدربة هيله فهد – غير تابعة لإدارات التعليم.</span></p>
+ <div class="rg">${REGIONS.map(r=>`<a href="#mn/${r[0]}/${g}" class="${r[0]===rid?'on':''}">${r[1]}</a>`).join('')}</div>
+ <h2>منطقة ${RN(rid)}</h2>
+ <div class="tabs" role="tablist">${MN_GRADES.map(i=>`<button class="tab ${i===g?'on':''}" data-g="${i}" role="tab" aria-selected="${i===g}">${GRADES[i]}</button>`).join('')}</div>
+ <div class="grid">${subs.map(sj=>{const k=rid+'-'+g+'-'+sj.id,ex=EXAMS[k],ls=LESSONS.filter(l=>l.s===sj.id&&l.g===g&&l.v);
+  return `<div class="card" style="cursor:default"><span class="ic" style="background:${sj.bg}">${svg(sj.ic,"#fff")}</span><b>${sj.name}</b>
+  ${ex?`<a class="btn b" href="#ex/${k}">ابدئي النموذج (${A(ex.length)} سؤال)</a>`:`<small>النموذج التفاعلي قريبًا إن شاء الله</small>`}
+  ${ls.length?`<a class="btn w" style="border:2px solid var(--line)" href="#s/${sj.id}/${g}">شروحات القناة (${A(ls.length)})</a>`:`<small>الشرح في القناة قريبًا</small>`}</div>`}).join('')}</div>
+ <div class="box"><b>معلمة؟</b> تقدرين تطلبين منصة خاصة باسمك واسم مدرستك وفيها لوحة متابعة لطالباتك.<div style="margin-top:10px"><a class="btn b" href="#order">اطلبي منصتك</a></div></div>${subCard()}`;
+ document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{location.hash='#mn/'+rid+'/'+b.dataset.g})}
+function exam(k){const qs=EXAMS[k];if(!qs)return mn();const [rid,g,sid]=k.split('-');const sj=SUBJ.find(x=>x.id===sid);setNav('mn');
+ let i=0,sc=0;
+ const draw=()=>{if(i>=qs.length){$('#ex').innerHTML=`<div class="box" style="text-align:center"><h3>النتيجة: ${A(sc)} من ${A(qs.length)}</h3><a class="btn b" href="#ex/${k}" onclick="setTimeout(route,0)">أعيدي النموذج</a> <a class="btn w" style="border:2px solid var(--line)" href="#mn/${rid}/${g}">رجوع</a></div>`;return}
+  const q=qs[i];$('#ex').innerHTML=`<div class="box"><div class="crumb">سؤال ${A(i+1)} من ${A(qs.length)}</div><h3>${esc(q.q)}</h3><div class="opts">${q.o.map((o,j)=>`<button class="opt" data-j="${j}">${esc(o)}</button>`).join('')}</div><div id="fb"></div></div>`;
+  document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const j=+b.dataset.j;document.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(+x.dataset.j===q.a)x.classList.add('ok')});if(j===q.a)sc++;else b.classList.add('no');
+   const L=q.l&&LESSONS.find(x=>x.id===q.l&&x.v);
+   $('#fb').innerHTML=`<div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">${L?`<a class="btn w" style="border:2px solid var(--line)" href="#l/${L.id}">شوفي الشرح في القناة</a>`:''}<button class="btn b" id="nx">السؤال التالي</button></div>`;
+   $('#nx').onclick=()=>{i++;draw();scrollTo(0,0)}})};
+ $('#app').innerHTML=`<div class="crumb"><a href="#mn/${rid}/${g}">نماذج ${RN(rid)}</a> › ${GRADES[+g]} • ${sj.name}</div><h2 style="margin-top:0">نموذج ${sj.name} – ${RN(rid)}</h2><div id="ex"></div>`;draw()}
+/* ======== طلب منصة للمعلمة ======== */
+function order(){setNav('order');
+ $('#app').innerHTML=`<h2 style="margin-top:6px">اطلبي منصتك الخاصة</h2><p class="crumb">منصة باسمك واسم مدرستك، مع لوحة متابعة لطالباتك. عبّي البيانات وتوصلني رسالتك على الواتساب.</p>
+ <form class="box frm" id="of" novalidate>
+ <label for="o1">اسم المعلمة</label><input id="o1" required autocomplete="name">
+ <label for="o2">اسم المدرسة</label><input id="o2" required>
+ <label for="o3">المنطقة / إدارة التعليم</label><select id="o3">${REGIONS.map(r=>`<option ${r[0]==='q'?'selected':''}>${r[1]}</option>`).join('')}</select>
+ <label for="o4">الصف</label><select id="o4">${MN_GRADES.map(i=>`<option ${i===8?'selected':''}>${GRADES[i]}</option>`).join('')}</select>
+ <label for="o5">المادة</label><select id="o5"><option>الرياضيات</option><option>العلوم</option><option>لغتي</option><option>English</option><option>أخرى</option></select>
+ <label>المنتج المطلوب</label><div class="chk">${MARKAZI.map((m,j)=>`<label><input type="checkbox" name="p" value="${j}" ${j===0?'checked':''}> ${m.t} – ${m.p}</label>`).join('')}</div>
+ <label for="o6">عدد الطالبات (تقريبًا)</label><input id="o6" inputmode="numeric">
+ <label for="o7">ملاحظات</label><textarea id="o7" rows="3"></textarea>
+ <div class="note">ما ينحفظ أي شي في الموقع؛ البيانات تروح في رسالة الواتساب فقط.</div>
+ <div id="oe" role="alert" style="color:var(--red);font-weight:800;margin-top:8px"></div>
+ <button class="btn b" style="margin-top:12px;width:100%">${svg("wa","#fff")} أرسلي الطلب على الواتساب</button></form><div id="od"></div>`;
+ $('#of').onsubmit=e=>{e.preventDefault();const v=x=>$(x).value.trim();
+  const ps=[...document.querySelectorAll('[name=p]:checked')].map(x=>MARKAZI[+x.value]);
+  if(!v('#o1')||!v('#o2')){$('#oe').textContent='اكتبي اسمك واسم المدرسة.';return}if(!ps.length){$('#oe').textContent='اختاري منتجًا واحدًا على الأقل.';return}$('#oe').textContent='';
+  const txt=`السلام عليكم، أبغى أطلب للترم الثاني:\n${ps.map(p=>'• '+p.t+' ('+p.p+')').join('\n')}\n\nالمعلمة: ${v('#o1')}\nالمدرسة: ${v('#o2')}\nالمنطقة: ${v('#o3')}\nالصف: ${v('#o4')}\nالمادة: ${v('#o5')}${v('#o6')?'\nعدد الطالبات: '+v('#o6'):''}${v('#o7')?'\nملاحظات: '+v('#o7'):''}`;
+  try{navigator.clipboard.writeText(txt).catch(()=>{})}catch(_){}
+  $('#od').innerHTML=`<div class="box"><b>تم نسخ طلبك ✅</b><p class="crumb" style="margin:6px 0">انفتح الواتساب؛ الصقي الرسالة وأرسليها. إذا ما انفتح اضغطي الزر.</p><div class="pre">${esc(txt)}</div><a class="btn b" style="margin-top:10px" href="${LINKS.whatsapp.url}" target="_blank" rel="noopener">${svg("wa","#fff")} افتحي الواتساب</a></div>`;
+  $('#od').scrollIntoView({behavior:'smooth'});window.open(LINKS.whatsapp.url,'_blank','noopener')}}
 function route(){const h=location.hash.slice(1).split('/');
- if(h[0]==='s')subject(h[1],h[2]!=null&&h[2]!==''?+h[2]:null);else if(h[0]==='l')lesson(h[1]);else if(h[0]==='subjects')subjects();else if(h[0]==='links')links();else if(h[0]==='markazi')markazi();else home();
+ if(h[0]==='s')subject(h[1],h[2]!=null&&h[2]!==''?+h[2]:null);else if(h[0]==='l')lesson(h[1]);else if(h[0]==='subjects')subjects();else if(h[0]==='links')links();else if(h[0]==='markazi')markazi();else if(h[0]==='mn')mn(h[1],h[2]!=null&&h[2]!==''?+h[2]:null);else if(h[0]==='ex')exam(h[1]);else if(h[0]==='order')order();else home();
  if(h[0]!=='l')scrollTo(0,0)}
 window.onhashchange=route;route();
 </script>
