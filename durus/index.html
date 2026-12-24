@@ -118,7 +118,9 @@ const LESSONS=[
 ];
 const MARKAZI=[
  {t:'منصة الاختبارات المركزية',d:'نماذج اختبارات تفاعلية مربوطة بحلقات القناة، باسم المعلمة والمدرسة',p:'٧٥ ريال'},
- {t:'منصة التقوية في ١٠ أيام',d:'تشخيص، ومهارة كل يوم، ولوحة متابعة للمعلمة، وتقرير PDF وشهادة',p:'٦٥ ريال'}
+ {t:'منصة التقوية في ١٠ أيام',d:'تشخيص، ومهارة كل يوم، ولوحة متابعة للمعلمة، وتقرير PDF وشهادة',p:'٦٥ ريال'},
+ {t:'تطبيق المادة الشامل',d:'عروض تفاعلية، وأوراق عمل، وقصص، ولعبة ثلاثية الأبعاد، في تطبيق واحد للمادة',p:'١٩٩ ريال'},
+ {t:'تطبيق نافس',d:'تدريب تفاعلي على الاختبارات الوطنية (نافس) باختبارات ونتائج وشهادات',p:'١٩٩ ريال'}
 ];
 /* ================================================ */
 const $=s=>document.querySelector(s);
@@ -165,9 +167,9 @@ function quiz(qs){let k=0,sc=0;const box=$('#qz');
    $('#nx').onclick=()=>{box.dataset.l='0';k++;show()}})};show()}
 function socials(){return `<div class="soc">${Object.values(LINKS).map(s=>`<a href="${s.url}" target="_blank" rel="noopener"><i style="background:${s.bg}">${svg(s.ic,"#fff")}</i><span>${esc(s.name)}<small>${esc(s.sub)}</small></span></a>`).join('')}</div>`}
 function links(){setNav('links');$('#app').innerHTML=`<h2 style="margin-top:6px">حساباتي</h2>${socials()}${subCard()}`}
-function markazi(){setNav('markazi');$('#app').innerHTML=`<h2 style="margin-top:6px">منصات الاختبارات المركزية للمعلمات</h2><p class="crumb">منصات تفاعلية باسم المعلمة والمدرسة، مربوطة بشروحات القناة.</p>
+function markazi(){setNav('markazi');$('#app').innerHTML=`<h2 style="margin-top:6px">منصات وتطبيقات المعلمات</h2><p class="crumb">منصات وتطبيقات تفاعلية باسم المعلمة والمدرسة، مربوطة بشروحات القناة.</p><div class="sub" style="margin:4px 0 16px"><div style="flex:1;min-width:200px"><b>📣 الحجز مفتوح للترم الثاني</b><div class="crumb" style="margin:0">اطلبي الآن قبل بداية الترم</div></div><a class="btn b" href="${LINKS.whatsapp.url}" target="_blank" rel="noopener">${svg("wa","#fff")} اطلبي الآن</a></div>
  <div class="grid">${MARKAZI.map(m=>`<div class="card" style="cursor:default"><b>${m.t}</b><small>${m.d}</small><span class="btn" style="margin-top:8px;cursor:default">${m.p}</span><a class="btn b" style="margin-top:8px" href="${LINKS.whatsapp.url}" target="_blank" rel="noopener">${svg("wa","#fff")} اطلبي الآن</a></div>`).join('')}</div>
- <div class="box"><b>للطلب:</b> راسليني على الواتساب: <a href="${LINKS.whatsapp.url}" target="_blank" rel="noopener">اضغطي هنا</a></div>${socials()}`}
+ <div class="box"><b>للطلب للترم الثاني:</b> راسليني على الواتساب: <a href="${LINKS.whatsapp.url}" target="_blank" rel="noopener">اضغطي هنا</a></div>${socials()}`}
 function bind(){document.querySelectorAll('[data-sub]').forEach(b=>b.onclick=()=>location.hash='#s/'+b.dataset.sub);document.querySelectorAll('[data-les]').forEach(b=>b.onclick=()=>location.hash='#l/'+b.dataset.les)}
 function route(){const h=location.hash.slice(1).split('/');
  if(h[0]==='s')subject(h[1],h[2]!=null&&h[2]!==''?+h[2]:null);else if(h[0]==='l')lesson(h[1]);else if(h[0]==='subjects')subjects();else if(h[0]==='links')links();else if(h[0]==='markazi')markazi();else home();
