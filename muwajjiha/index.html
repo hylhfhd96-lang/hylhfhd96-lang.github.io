@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>منصة الموجهة الطلابية</title>
 <meta name="claude:search" content="منصة متابعة للموجهة الطلابية في المدرسة. تسجل فيها الاختبارات المركزية ونافس، وتؤشر خطوات كل معلمة، وتدخل النتائج، وتتابع الطالبات والمهام، وترسل تذكيرًا جاهزًا وتستخرج تقريرًا. واجهة عربية بألوان الكحلي المخضر والأخضر والتركواز. لوحة متابعة، سجل متابعة المعلمات.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0b2430);--soft:light-dark(#e9f6f3,#123543);--ink:light-dark(#12333f,#eaf5f3);--mut:light-dark(#4a6670,#a5c1c6);--line:light-dark(#cfe3e1,#24505f);
 --deep:#15445a;--teal:#0da9a6;--ok:light-dark(#067a4d,#4fd69b);--act:light-dark(#0b7a78,#5fd6d2);--gold:#e0c98a;--bad:light-dark(#b3261e,#ffa79f);--badbg:light-dark(#fdeceb,#4a2326)}
@@ -44,7 +44,7 @@ button,input,select,textarea{font:inherit;color:inherit}button,a,select{touch-ac
 .next .n{flex:none;text-align:center;line-height:1.1;color:var(--gold)}.next .n b{display:block;font-size:52px;font-weight:700}
 .next span{font-size:14px;color:#dff1ef}
 .inner .hmain,.inner>i{display:none}
-nav{position:fixed;inset:auto 0 0;z-index:20;background:var(--bg);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+nav{position:fixed;inset:auto 0 0;z-index:20;background:var(--bg);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
 nav button{border:0;background:none;min-height:64px;font-size:13px;color:var(--mut);cursor:pointer;display:grid;place-items:center;align-content:center;gap:2px}
 nav button[aria-current=page]{color:var(--act);font-weight:700}
 nav svg,.gear svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -126,9 +126,11 @@ fieldset{border:0;padding:0;margin:0}.pick{display:flex!important;align-items:ce
 <div id="toast" role="status" hidden></div>
 <input type="file" id="restore" accept=".json,application/json" hidden>
 
+<script src="haq.js?v=1"></script>
+<script src="haqpdf.js?v=1"></script>
 <script>
 {
-const BUILD='20261228-3';
+const BUILD='20261229-1';
 const $=s=>document.querySelector(s),app=$('#app'),dlg=$('#dlg'),frm=$('#frm');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const n=x=>Number(x).toLocaleString('ar-SA',{maximumFractionDigits:1}),pc=x=>n(Math.round(x))+'٪';
@@ -183,7 +185,8 @@ async function boot(){
 }
 
 /* ---------- حسابات ---------- */
-const info=()=>S.meta.get('info')||{};
+const DEF={...HAQ.SCHOOL,logo:''};
+const info=()=>{const i=S.meta.get('info')||{};return{...i,...Object.fromEntries(Object.keys(DEF).map(k=>[k,i[k]||DEF[k]]))}};
 const list=c=>[...S[c]].map(([id,v])=>({id,...v}));
 const exams=()=>list('exams').sort((a,b)=>String(a.date).localeCompare(String(b.date)));
 const teachers=()=>list('teachers').sort((a,b)=>String(a.name).localeCompare(String(b.name),'ar'));
@@ -198,7 +201,7 @@ const lateTasks=()=>list('tasks').filter(t=>!t.done&&t.due&&left(t.due)<0);
 const tname=id=>S.teachers.get(id)?.name||'';
 
 /* ---------- العرض ---------- */
-const VIEWS={home:['المتابعة','<path d="M4 12l5 5L20 6"/>'],students:['الطالبات','<circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/>'],tasks:['المهام','<rect x="4" y="4" width="16" height="17" rx="3"/><path d="M8 3v3M16 3v3M8 12h8M8 16h5"/>'],teachers:['المعلمات','<circle cx="9" cy="8" r="3.5"/><path d="M2.500 20c.6-4 3-6 6.500-6s6 2 6.500 6M16 5a3.500 3.500 0 010 6.500M18 14c2 .8 3.200 2.800 3.500 6"/>'],report:['التقارير','<path d="M5 20V11M12 20V4M19 20v-6"/>']};
+const VIEWS={home:['المتابعة','<path d="M4 12l5 5L20 6"/>'],students:['الطالبات','<circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/>'],tasks:['المهام','<rect x="4" y="4" width="16" height="17" rx="3"/><path d="M8 3v3M16 3v3M8 12h8M8 16h5"/>'],teachers:['المعلمات','<circle cx="9" cy="8" r="3.5"/><path d="M2.500 20c.6-4 3-6 6.500-6s6 2 6.500 6M16 5a3.500 3.500 0 010 6.500M18 14c2 .8 3.200 2.800 3.500 6"/>'],haq:['الحقوق','<path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>'],report:['التقارير','<path d="M5 20V11M12 20V4M19 20v-6"/>']};
 let view='home',sel='',only=false,fs={q:'',st:''},rep='';
 $('#nav').innerHTML=Object.entries(VIEWS).map(([k,[t,p]])=>`<button id="nav-${k}" data-go="${k}"><svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>${t}</button>`).join('');
 const empty=(h,p,b)=>`<div class="empty"><h3>${h}</h3><p>${p}</p><div class="row" style="justify-content:center">${b}</div></div>`;
@@ -259,13 +262,34 @@ function report(){
   ${c.length?`<section style="margin-bottom:24px"><h3>نسبة الإتقان في كل اختبار</h3>${c.map(([e,m])=>`<div class="cmp"><span>${esc(e.title)}</span><div class="bar"><i style="width:${m}%"></i></div><b>${pc(m)}</b></div>`).join('')}</section>`:''}
   ${r.length?`<table class="stack"><thead><tr>${['المعلمة','الاختبار','الخطوات','الحاضرات','الإتقان','المتوسط','الحالة'].map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${r.map(x=>`<tr>${[['المعلمة','<b>'+esc(x.t.name)+'</b>'],['الاختبار',esc(x.e.title)],['الخطوات',n(x.c)+' من '+n(6)],['الحاضرات',x.k.present!=null?n(x.k.present)+(x.k.total?' من '+n(x.k.total):''):'لم تُدخل'],['الإتقان',x.m!=null?pc(x.m):'لم يُدخل'],['المتوسط',x.k.avg!=null?n(x.k.avg):'لم يُدخل'],['الحالة',x.st]].map(([l,v])=>`<td data-l="${l}">${v}</td>`).join('')}</tr>`).join('')}</tbody></table>`:empty('لا توجد بيانات للتقرير','يظهر التقرير بعد إضافة اختبار وربط معلماته.','<button class="btn" data-f="exam">إضافة اختبار</button>')}`;
 }
+/* ---------- ملف حقوق المتعلمات ---------- */
+const hq=()=>S.meta.get('haq')||{};
+const score=d=>{if(!d||!d.n)return null;const v=HAQ.R.map((_,i)=>((d.y?.[i]||0)*2+(d.s?.[i]||0))/(d.n*2)*100);return{n:d.n,v,all:v.reduce((a,b)=>a+b,0)/v.length}};
+function haqV(){
+  const d=hq().done||{},k=Object.keys(d).filter(x=>d[x]).length,P=score(hq().pre),Q=score(hq().post);
+  return `<style>.hh{background:linear-gradient(120deg,#d8f3f0,#fdf0d9);color:#12333f;border-radius:24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:10px;align-items:end;padding:20px 20px 0;margin-bottom:24px}.hh h2{font:700 clamp(32px,6vw,46px)/1.2 "Baloo Bhaijaan 2",Tahoma;color:#0b6f6d}.hh>div:first-child{padding-bottom:20px}.hh svg{display:block;width:100%;height:auto}.hc svg{display:block;width:100%;height:auto;border-radius:14px}.hc h3{font:700 21px/1.35 "Baloo Bhaijaan 2",Tahoma}@media(max-width:640px){.hh{grid-template-columns:minmax(0,1fr)}.hh>div:first-child{padding-bottom:0}}.iv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-block:14px}.iv div{background:var(--soft);border-radius:16px;padding:12px;font-size:14px}.iv b{display:block;font-size:30px;line-height:1.2;color:var(--act)}.im{padding-block:9px}.im .bar{height:14px;margin-top:5px}.im .o i{background:#dd9a2c}</style>
+  <section class="hh"><div><h2>ملف حقوق المتعلمات</h2><p style="margin-block:4px 14px">نُفّذ ${n(k)} من ${n(11)} حقًا</p><div class="row"><button class="btn" data-pdf="all">الملف الكامل PDF</button><a class="btn" style="background:#fff;color:#12333f" href="${HAQ.url(0)}" target="_blank" rel="noopener">صفحة الطالبات</a></div></div><div aria-hidden="true">${HAQ.cover()}</div></section>
+  <div class="row sp" style="margin-bottom:14px"><h2>الحقوق والنشرات</h2><button class="btn b" data-pdf="fly">كل النشرات PDF</button></div>
+  <div class="cards">${HAQ.R.map((r,i)=>`<article class="card hc">${HAQ.art(i)}<div><h3>${r.t}</h3><p class="mut">${r.a}${d[i+1]?' · نُفّذ '+fd(d[i+1]):''}</p></div><div class="row foot"><a class="btn" href="${HAQ.url(i+1)}" target="_blank" rel="noopener">العرض</a><button class="btn b" data-pdf="${i}">النشرة</button><button class="btn b" data-f="code" data-id="${i+1}">الباركود</button><button class="btn b" id="hd-${i+1}" data-hd="${i+1}" aria-pressed="${!!d[i+1]}">${d[i+1]?'✓ نُفّذ':'تأشير التنفيذ'}</button></div></article>`).join('')}</div>
+  <section class="sec"><div class="row sp"><h2>قياس الأثر</h2><button class="btn b" data-pdf="form">الاستبيان للطباعة</button></div><p class="mut" style="margin-top:6px">اطبعي الاستبيان وطبّقيه قبل البرنامج وبعده، ثم أدخلي أعداد الإجابات.</p>
+  <div class="iv"><div><b>${P?pc(P.all):'—'}</b>قبلي</div><div><b>${Q?pc(Q.all):'—'}</b>بعدي</div><div><b>${P&&Q?(Q.all>=P.all?'+':'-')+n(Math.round(Math.abs(Q.all-P.all))):'—'}</b>الفرق بالنقاط</div></div>
+  <div class="row"><button class="btn" data-f="sv" data-id="pre">إدخال القبلي</button><button class="btn" data-f="sv" data-id="post">إدخال البعدي</button></div>
+  ${P||Q?`<div style="margin-top:14px">${HAQ.R.map((r,i)=>`<div class="im"><p>${r.s}</p>${[[P,'o','قبلي'],[Q,'','بعدي']].filter(x=>x[0]).map(([v,c,t])=>`<div class="row" style="flex-wrap:nowrap"><span class="mut" style="width:38px">${t}</span><div class="bar ${c}"><i style="width:${v.v[i]}%"></i></div><b style="width:48px">${pc(v.v[i])}</b></div>`).join('')}</div>`).join('')}</div>`:''}</section>`;
+}
+async function haqPdf(w){
+  const d=hq().done||{},nm={all:'ملف-حقوق-المتعلمات',fly:'نشرات-الحقوق',form:'استبيان-أعرف-حقوقي'}[w]||'نشرة-'+HAQ.R[w].t.replace(/ /g,'-');
+  toast(w==='all'||w==='fly'?'جارٍ تجهيز الملف، ثوانٍ قليلة…':'جارٍ تجهيز الملف…');
+  const short=s=>day(s).toLocaleDateString('ar-SA-u-ca-gregory-nu-arab',{day:'numeric',month:'long'});
+  const L=w==='all'?HAQPDF.all(Object.fromEntries(Object.entries(d).filter(x=>x[1]).map(([a,b])=>[a,short(b)])),{pre:score(hq().pre),post:score(hq().post)}):w==='fly'?HAQPDF.flyers():w==='form'?HAQPDF.form():[HAQPDF.flyer(+w)];
+  await give(await HAQPDF.make(info(),L),nm+'.pdf');
+}
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const io=new IntersectionObserver(es=>es.filter(e=>e.isIntersecting).forEach((e,i)=>{io.unobserve(e.target);e.target.style.animationDelay=Math.min(i,6)*80+'ms';e.target.classList.replace('wait','go');e.target.addEventListener('animationend',()=>e.target.classList.remove('go'),{once:true})}),{threshold:.05});
 function render(fresh){
   if(!ready)return;
   const i=info();
   $('#school').textContent=i.school||'اسم المدرسة';$('#couns').textContent=[i.name?'الموجهة الطلابية: '+i.name:'الموجهة الطلابية',i.stage].filter(Boolean).join(' · ');
-  const lg=$('#logo');if(/^data:image\/(png|jpeg|webp);base64,/.test(i.logo||'')){if(lg.dataset.v!==i.logo.length+''){const m=new Image;m.src=i.logo;m.alt='الشعار';lg.replaceChildren(m);lg.dataset.v=i.logo.length}}else{lg.textContent='ضعي الشعار';lg.dataset.v=''}
+  const lg=$('#logo');if(/^data:image\/(png|jpeg|webp);base64,/.test(i.logo||'')){if(lg.dataset.v!==i.logo.length+''){const m=new Image;m.src=i.logo;m.alt='الشعار';lg.replaceChildren(m);lg.dataset.v=i.logo.length}}else{if(lg.dataset.v!=='def'){const m=new Image;m.src='logo.png';m.alt='شعار المدرسة';lg.replaceChildren(m);lg.dataset.v='def'}}
   $('#today').textContent=new Date().toLocaleDateString('ar-SA-u-ca-islamic-umalqura-nu-arab',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
   const nx=exams().find(e=>left(e.date)>=0),l=nx&&left(nx.date);
   $('#next').innerHTML=nx?`<div class="n">${l?`<b data-n="${l}">${n(l)}</b>${l>2&&l<11?'أيام':'يوم'}`:'<b style="font-size:34px">اليوم</b>'}</div><div><span>أقرب اختبار</span><h3>${esc(nx.title)}</h3><span>${fd(nx.date)}</span></div>`:'<div><h3>لا يوجد اختبار قادم</h3><span>سجّلي موعد الاختبار ليظهر العد التنازلي هنا.</span></div>';
@@ -274,7 +298,7 @@ function render(fresh){
   const nt=$('#note');nt.hidden=view!=='home'||mode!=='local';
   nt.firstElementChild.innerHTML=(mode==='local'?'<span>الحفظ على هذا الجهاز فقط. خذي نسخة احتياطية من الإعدادات.</span>':'');
   const f=document.activeElement,id=app.contains(f)?f.id:'',pos=f?.selectionStart,cx=app.querySelector('.chips')?.scrollLeft;
-  app.innerHTML={home,students,tasks,teachers:teachersV,report}[view]();
+  app.innerHTML={home,students,tasks,teachers:teachersV,haq:haqV,report}[view]();
   {const c=app.querySelector('.chips');if(c){if(cx!=null&&!fresh)c.scrollLeft=cx;else{const a=c.querySelector('[aria-pressed=true]');if(a)c.scrollLeft+=a.getBoundingClientRect().right-c.getBoundingClientRect().right}}}
   if(id){const x=document.getElementById(id);if(x){x.focus({preventScroll:true});if(x.type==='search')x.setSelectionRange(pos,pos)}}
   app.classList.toggle('enter',!!fresh&&!reduce);
@@ -308,10 +332,14 @@ const FORMS={
  task(id){const t=S.tasks.get(id)||{due:plus(3)};return{t:id?'تعديل المهمة':'إضافة مهمة',h:inp('f1','المهمة',t.title)+pick('f2','النوع',KINDS,t.kind)+pick('f3','المعلمة',T(),t.teacher,'بدون')+inp('f4','الموعد',t.due,'type="date"')+area('f5','ملاحظات',t.note,2),del:id&&(()=>del('tasks',id)),save(){if(!V('f1'))return'اكتبي المهمة';put('tasks',id||uid(),{done:false,...t,title:V('f1'),kind:V('f2'),teacher:V('f3'),due:V('f4'),note:V('f5')})}}},
  remind(id){const e=S.exams.get(sel)||{},t=S.teachers.get(id)||{},k=tk(sel,id),i=info();const m=`السلام عليكم أ. ${String(t.name).replace(/^(أ\.|أ\/|الأستاذة|المعلمة)\s*/,'')}\nتذكير بمتابعة «${e.title}»، وموعده ${fd(e.date)}.\nالخطوات المتبقية:\n${STEPS.filter((_,j)=>!k.steps?.['s'+j]).map(s=>'- '+s).join('\n')}\nشاكرة تعاونك.\n${i.name?i.name+'، ':''}الموجهة الطلابية`;
   return{t:'تذكير '+t.name,h:area('f1','الرسالة',m,9)+(t.phone?'<a class="btn" id="wa" target="_blank" rel="noopener">فتح في واتساب</a>':'<p class="mut">أضيفي جوال المعلمة ليظهر زر واتساب.</p>'),ok:'نسخ الرسالة',save(){copy(V('f1'));return true},after(){const a=$('#wa');if(!a)return;let p=t.phone.replace(/\D/g,'').replace(/^00/,'');if(/^05\d{8}$/.test(p))p='966'+p.slice(1);else if(/^5\d{8}$/.test(p))p='966'+p;const u=()=>a.href=`https://wa.me/${p}?text=`+encodeURIComponent($('#f1').value);u();$('#f1').oninput=u}}},
- settings(){const i=info();let logo=i.logo;return{t:'إعدادات المنصة',h:inp('f1','اسم المدرسة',i.school)+inp('f2','اسم الموجهة الطلابية',i.name)+inp('f3','المرحلة',i.stage,'placeholder="مثال: المرحلة المتوسطة"')+F('f4','شعار الوزارة أو المدرسة (ملف صورة)','<input id="f4" type="file" accept="image/*">')+(logo?'<button type="button" class="btn b" id="nolg">إزالة الشعار</button>':'')+'<div class="row"><button type="button" class="btn b" id="bk">تنزيل نسخة احتياطية</button><button type="button" class="btn b" id="rs">استعادة نسخة</button></div>',
+ code(id){return{t:HAQ.R[id-1].t,h:`<div style="max-width:300px;margin:auto">${HAQ.qr(id).replace('width="600" height="600"','width="100%" height="auto"')}</div><p class="mut" style="text-align:center">تمسحه الطالبة فيفتح العرض مباشرة.</p>`,ok:'نسخ الرابط',save(){copy(HAQ.url(id));return true}}},
+ sv(id){const v=hq()[id]||{};return{t:id==='pre'?'نتائج الاستبيان القبلي':'نتائج الاستبيان البعدي',h:inp('f0','عدد الطالبات المشاركات',v.n,'inputmode="numeric"')+'<p class="mut">اكتبي عدد من أجبن «نعم» و«أحيانًا» لكل عبارة، والباقي يُحسب «لا».</p>'+HAQ.R.map((r,i)=>`<fieldset><legend>${n(i+1)}. ${r.s}</legend><div class="two">${inp('y'+i,'نعم',v.y?.[i],'inputmode="numeric"')}${inp('s'+i,'أحيانًا',v.s?.[i],'inputmode="numeric"')}</div></fieldset>`).join(''),
+  del:hq()[id]&&(()=>{const h={...hq()};delete h[id];put('meta','haq',h)}),
+  save(){const t=num('f0');if(!t)return'اكتبي عدد الطالبات';const y=[],s=[];for(let i=0;i<11;i++){const a=num('y'+i)??0,b=num('s'+i)??0;if(Number.isNaN(a)||Number.isNaN(b))return'اكتبي أرقامًا فقط في العبارة '+n(i+1);if(a+b>t)return'مجموع العبارة '+n(i+1)+' أكبر من عدد الطالبات';y.push(a);s.push(b)}put('meta','haq',{...hq(),[id]:{n:t,y,s}})}}},
+ settings(){const i=info();let logo=i.logo;return{t:'إعدادات المنصة',h:inp('f1','اسم المدرسة',i.school)+inp('f2','اسم الموجهة الطلابية',i.name)+inp('f5','اسم مديرة المدرسة',i.principal)+inp('f3','المرحلة',i.stage,'placeholder="مثال: المرحلة المتوسطة"')+F('f4','شعار الوزارة أو المدرسة (يظهر شعار المدرسة إذا تُرك فارغًا)','<input id="f4" type="file" accept="image/*">')+(logo?'<button type="button" class="btn b" id="nolg">إزالة الشعار</button>':'')+'<div class="row"><button type="button" class="btn b" id="bk">تنزيل نسخة احتياطية</button><button type="button" class="btn b" id="rs">استعادة نسخة</button></div>',
   after(){$('#nolg')?.addEventListener('click',e=>{logo='';e.target.textContent='سيُزال عند الحفظ'});$('#bk').onclick=()=>{const o={};COLS.forEach(c=>o[c]=Object.fromEntries(S[c]));file('نسخة-منصة-الموجهة.json',JSON.stringify(o),'application/json')};$('#rs').onclick=()=>$('#restore').click();
    $('#f4').onchange=async e=>{try{const b=await createImageBitmap(e.target.files[0]),r=Math.min(1,240/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=b.width*r;c.height=b.height*r;c.getContext('2d').drawImage(b,0,0,c.width,c.height);logo=c.toDataURL('image/png');$('#err').textContent=''}catch(_){$('#err').textContent='تعذّر فتح الصورة. اختاري ملف PNG أو JPG'}}},
-  save(){put('meta','info',{school:V('f1'),name:V('f2'),stage:V('f3'),logo:logo||''})}}}
+  save(){put('meta','info',{school:V('f1'),name:V('f2'),principal:V('f5'),stage:V('f3'),logo:logo||''})}}}
 };
 function open(kind,id,vals){
   const f=FORMS[kind](id);cur={kind,id,f};
@@ -334,7 +362,7 @@ async function pdf(){
   page();
   const g=x.createLinearGradient(W,0,0,0);g.addColorStop(0,'#15445a');g.addColorStop(.6,'#0b7a78');g.addColorStop(1,'#07875a');x.fillStyle=g;x.fillRect(0,0,W,210);
   let tx=R;
-  if(/^data:image\/(png|jpeg|webp);base64,/.test(i.logo||'')){const m=new Image;m.src=i.logo;try{await m.decode();box(R-130,40,130,130,20,'#fff');const z=Math.min(106/m.width,106/m.height);x.drawImage(m,R-65-m.width*z/2,105-m.height*z/2,m.width*z,m.height*z);tx=R-155}catch(_){}}
+  {const m=new Image;m.src=i.logo||'logo.png';try{await m.decode();box(R-130,40,130,130,20,'#fff');const z=Math.min(106/m.width,106/m.height);x.drawImage(m,R-65-m.width*z/2,105-m.height*z/2,m.width*z,m.height*z);tx=R-155}catch(_){}}
   txt('تقرير متابعة الاختبارات',tx,95,42,700,'#fff');txt([i.school,i.stage].filter(Boolean).join(' · ')||'منصة الموجهة الطلابية',tx,143,24,400,'#e2f3f1');
   txt(fd(iso(now))+' '+n(now.getFullYear()).replace(/[٬,]/g,''),M,95,22,400,'#fff','left');txt(now.toLocaleTimeString('ar-SA',{hour:'numeric',minute:'2-digit'}),M,130,22,400,'#e2f3f1','left');
   y=250;txt(rep?S.exams.get(rep).title:'كل الاختبارات',R,y+10,28,700);y+=40;
@@ -352,7 +380,7 @@ async function pdf(){
       let X=R-14;L.forEach((l,j)=>{l.forEach((t,k)=>txt(t,X,y+33+k*28,20,j&&j<6?400:600,j===6?(a.st==='متأخرة'?'#b3261e':a.c===6?'#067a4d':'#12333f'):'#12333f'));X-=C[j][1]});
       nt.forEach((t,k)=>txt(t,R-14,y+h-14-(nt.length-1-k)*25,18,400,'#4a6670'));y+=h;x.fillStyle='#cfe3e1';x.fillRect(M,y-1,R-M,1)})
   }else{box(M,y,R-M,150,20,'#e9f6f3');txt('لا توجد بيانات بعد',W/2,y+68,28,700,'#12333f','center');txt('يمتلئ التقرير تلقائيًا بعد إضافة الاختبارات ومعلماتها',W/2,y+108,21,400,'#4a6670','center');y+=150}
-  if(y>H-250)page();y+=80;txt('الموجهة الطلابية',R,y,22,600);txt(i.name||'........................................',R,y+42,22);txt('مديرة المدرسة',M+330,y,22,600);txt('........................................',M+330,y+42,22);
+  if(y>H-250)page();y+=80;txt('الموجهة الطلابية',R,y,22,600);txt(i.name||'........................................',R,y+42,22);txt('مديرة المدرسة',M+330,y,22,600);txt(i.principal||'........................................',M+330,y+42,22);
   pages.forEach((p,j)=>{x=p.getContext('2d');x.fillStyle='#cfe3e1';x.fillRect(M,H-70,R-M,1);txt('منصة الموجهة الطلابية',R,H-35,18,400,'#4a6670');txt(`صفحة ${n(j+1)} من ${n(pages.length)}`,M,H-35,18,400,'#4a6670','left')});
   /* تجميع الصفحات في ملف PDF */
   const enc=new TextEncoder,out=[],off=[];let len=0;const add=d=>{const b=typeof d==='string'?enc.encode(d):d;out.push(b);len+=b.length},obj=(k,d)=>{off[k]=len;add(k+' 0 obj\n'+d)};
@@ -362,6 +390,9 @@ async function pdf(){
     obj(a+2,`<</Type/XObject/Subtype/Image/Width ${p.width}/Height ${p.height}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${b.length}>>stream\n`);add(b);add('\nendstream\nendobj\n')}
   const xr=len,N=off.length;add(`xref\n0 ${N}\n0000000000 65535 f \n`+off.slice(1).map(o=>String(o).padStart(10,'0')+' 00000 n \n').join('')+`trailer<</Size ${N}/Root 1 0 R>>\nstartxref\n${xr}\n%%EOF`);
   const blob=new Blob(out,{type:'application/pdf'}),name='تقرير-المتابعة-'+iso(now)+'.pdf';
+  await give(blob,name);
+}
+async function give(blob,name){
   if(!window.claude?.use&&matchMedia('(pointer:coarse)').matches){const f=new File([blob],name,{type:'application/pdf'});if(navigator.canShare?.({files:[f]}))try{return await navigator.share({files:[f]})}catch(e){if(e.name==='AbortError')return}}
   await file(name,blob,'application/pdf');
 }
@@ -388,7 +419,9 @@ document.addEventListener('click',e=>{
   else if(b=q('[data-step]')){const id=b.dataset.t,k=tk(sel,id),i='s'+b.dataset.step;put('tracks',sel+'_'+id,{...k,steps:{...k.steps,[i]:!k.steps?.[i]}})}
   else if(b=q('[data-done]')){const t=S.tasks.get(b.dataset.done);put('tasks',b.dataset.done,{...t,done:!t.done})}
   else if(b=q('[data-close-s]')){put('students',b.dataset.closeS,{...S.students.get(b.dataset.closeS),status:'مغلقة'});toast('أُغلقت المتابعة')}
-  else if(q('#copyR'))copy(repText());else if(q('#csv'))csv();else if(b=q('#pdf')){b.disabled=true;pdf().catch(()=>toast('تعذّر تجهيز الملف. حاولي مرة أخرى')).finally(()=>b.disabled=false)}
+  else if(q('#copyR'))copy(repText());else if(q('#csv'))csv();else if(b=q('[data-pdf]')){b.disabled=true;haqPdf(b.dataset.pdf).catch(()=>toast('تعذّر تجهيز الملف. حاولي مرة أخرى')).finally(()=>b.disabled=false)}
+  else if(b=q('[data-hd]')){const i=b.dataset.hd,h=hq();put('meta','haq',{...h,done:{...h.done,[i]:h.done?.[i]?'':iso(new Date())}})}
+  else if(b=q('#pdf')){b.disabled=true;pdf().catch(()=>toast('تعذّر تجهيز الملف. حاولي مرة أخرى')).finally(()=>b.disabled=false)}
 });
 app.addEventListener('input',e=>{if(e.target.id==='fq'){fs.q=e.target.value;render()}});
 app.addEventListener('change',e=>{if(e.target.id==='fst'){fs.st=e.target.value;render()}if(e.target.id==='rep'){rep=e.target.value;render()}});
