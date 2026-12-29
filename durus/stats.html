@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>إحصائيات المنصة</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@500;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;box-sizing:border-box}body{font-family:Tajawal,sans-serif;background:#f5f3ff;color:#1e293b;padding:20px}
+.w{max-width:900px;margin:auto}h1{font-size:28px;color:#5b21b6;margin-bottom:4px}.m{color:#64748b;font-size:15px}
+.card{background:#fff;border-radius:20px;padding:18px;margin-top:16px;box-shadow:0 6px 20px rgba(76,29,149,.08)}
+.k{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:16px}
+.k div{background:#fff;border-radius:18px;padding:16px;text-align:center;box-shadow:0 6px 20px rgba(76,29,149,.08)}
+.k b{display:block;font-size:34px;color:#7c3aed}.k span{font-size:15px;color:#475569}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:8px;border-bottom:1px solid #eee;text-align:right}th{color:#5b21b6}
+input{font:inherit;padding:12px;border:2px solid #ddd6fe;border-radius:12px;width:100%;margin-top:10px}
+button{font:inherit;font-weight:800;background:#7c3aed;color:#fff;border:0;border-radius:12px;padding:12px 22px;margin-top:10px;cursor:pointer}
+.bar{height:10px;background:#a78bfa;border-radius:6px;display:inline-block;vertical-align:middle}
+#er{color:#dc2626;margin-top:8px}
+</style></head><body><div class="w">
+<h1>📊 إحصائيات منصة الشروحات</h1><div class="m">زيارات وحلول الطالبات — بدون أسماء أو بيانات شخصية</div>
+<div id="login" class="card"><b>رمز الدخول</b><input id="cd" type="password" autocomplete="off"><button id="go">عرض الإحصائيات</button><div id="er"></div></div>
+<div id="out"></div></div>
+<script>
+const SB='https://sockgjupsxzmmuijavpk.supabase.co',K='sb_publishable_8v14AHAvwWOqF-2D7mfiKg_Fh6psc3R';
+const A=n=>String(n??0).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const NC=s=>(s||'').replace(/[\u200e\u200f\s]/g,'').replace(/[\u0660-\u0669]/g,d=>d.charCodeAt(0)-1632).replace(/[\u06f0-\u06f9]/g,d=>d.charCodeAt(0)-1776).replace(/[\u2010-\u2015\u2212\u0640_]/g,'-').toLowerCase();
+const PG=p=>{if(!p||p==='home')return 'الرئيسية';const[a,b]=p.split('/');return({s:'مادة',l:'درس',subjects:'المواد',links:'الروابط',markazi:'منصات المعلمات',mn:'نماذج المناطق',ex:'نموذج',order:'نموذج الطلب'}[a]||a)+(b?' ('+b+')':'')};
+async function load(code){
+ const r=await fetch(SB+'/rest/v1/rpc/durus_stats',{method:'POST',headers:{apikey:K,Authorization:'Bearer '+K,'Content-Type':'application/json'},body:JSON.stringify({p_code:code})});
+ if(!r.ok){document.getElementById('er').textContent='الرمز غير صحيح';return}
+ try{localStorage.setItem('durus_code',code)}catch(e){}
+ const d=await r.json();document.getElementById('login').style.display='none';
+ const mx=Math.max(1,...d.daily.map(x=>x.v));
+ document.getElementById('out').innerHTML=`<div class="k">
+ <div><b>${A(d.visitors)}</b><span>زائرة (جهاز)</span></div>
+ <div><b>${A(d.visitors_today)}</b><span>زائرة اليوم</span></div>
+ <div><b>${A(d.exams)}</b><span>نموذج محلول</span></div>
+ <div><b>${A(d.quizzes)}</b><span>اختبار درس</span></div>
+ <div><b>${d.avg==null?'—':A(d.avg)+'٪'}</b><span>متوسط الدرجات</span></div></div>
+ <div class="card"><b>آخر ١٤ يوم</b><table><tr><th>اليوم</th><th>زائرات</th><th>حلول</th></tr>${d.daily.slice().reverse().map(x=>`<tr><td>${A(x.d)}</td><td><span class="bar" style="width:${Math.round(x.v/mx*120)}px"></span> ${A(x.v)}</td><td>${A(x.e)}</td></tr>`).join('')||'<tr><td colspan=3>لا يوجد بعد</td></tr>'}</table></div>
+ <div class="card"><b>أكثر النماذج والاختبارات حلًا</b><table><tr><th>النموذج</th><th>مرات الحل</th><th>المتوسط</th></tr>${d.top_exams.map(x=>`<tr><td>${esc(x.l)}</td><td>${A(x.n)}</td><td>${x.a==null?'—':A(x.a)+'٪'}</td></tr>`).join('')||'<tr><td colspan=3>لا يوجد بعد</td></tr>'}</table></div>
+ <div class="card"><b>أكثر الصفحات زيارة</b><table><tr><th>الصفحة</th><th>الزيارات</th></tr>${d.top_pages.map(x=>`<tr><td>${esc(PG(x.p))}</td><td>${A(x.n)}</td></tr>`).join('')||'<tr><td colspan=2>لا يوجد بعد</td></tr>'}</table></div>
+ <div class="m" style="margin-top:12px">يتحدّث تلقائيًا كل دقيقة 🔄</div>`;
+}
+document.getElementById('go').onclick=()=>load(NC(document.getElementById('cd').value));
+let c0=null;try{c0=localStorage.getItem('durus_code')}catch(e){}
+if(c0){load(c0)}
+setInterval(()=>{let c=null;try{c=localStorage.getItem('durus_code')}catch(e){}if(c)load(c)},60000);
+</script></body></html>

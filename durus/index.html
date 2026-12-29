@@ -90,6 +90,10 @@ footer a{color:#fff;font-weight:700;text-decoration:none;margin:0 6px}
  <div style="margin-top:8px"><a id="fYt" target="_blank" rel="noopener">يوتيوب</a>•<a id="fTk" target="_blank" rel="noopener">تيك توك</a>•<a id="fWeb" target="_blank" rel="noopener">الموقع</a>•<a id="fWa" target="_blank" rel="noopener">واتساب</a></div>
 </footer>
 <script>
+const TRK_SB='https://sockgjupsxzmmuijavpk.supabase.co',TRK_K='sb_publishable_8v14AHAvwWOqF-2D7mfiKg_Fh6psc3R';
+const TRK_V=(()=>{try{let v=localStorage.getItem('durus_v');if(!v){v=Math.random().toString(36).slice(2,12)+Date.now().toString(36);localStorage.setItem('durus_v',v)}return v}catch(e){return 'x'+Math.random().toString(36).slice(2,10)}})();
+function trk(type,o){try{fetch(TRK_SB+'/rest/v1/durus_events',{method:'POST',keepalive:true,headers:{apikey:TRK_K,Authorization:'Bearer '+TRK_K,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(Object.assign({type,vid:TRK_V},o||{}))}).catch(()=>{})}catch(e){}}
+try{if(!sessionStorage.getItem('durus_s')){sessionStorage.setItem('durus_s','1');trk('visit',{page:(location.hash.slice(1)||'home').slice(0,120)})}}catch(e){trk('visit',{})}
 const ICO={math:'<path d="M5 12h14M12 5v14"/><circle cx="12" cy="12" r="9"/>',sci:'<path d="M9 3h6M10 3v6L4.5 18.5A1.6 1.6 0 0 0 6 21h12a1.6 1.6 0 0 0 1.5-2.5L14 9V3"/><path d="M7 15h10"/>',ar:'<path d="M4 5h6a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H4zM20 5h-6a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h7z"/>',en:'<path d="M4 20 10 4h1l6 16M6.5 14h8"/><path d="M18 8h3M19.5 6.5v3"/>',yt:'<rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="m10 9 5 3-5 3z"/>',tk:'<path d="M14 3v10.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.5 2.5 2.3 4 5 4"/>',web:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/>',link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',play:'<path d="m8 5 11 7-11 7z"/>',wa:'<path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/><path d="M9.5 9.5c0 2.5 2.5 5 5 5l1-1.2-1.8-.9-.7.7c-1-.4-1.9-1.3-2.3-2.3l.7-.7-.9-1.8z"/>'};const svg=(k,c)=>`<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="${c||"currentColor"}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICO[k]}</svg>`;
 /* ======== الإعدادات: الحسابات والروابط ======== */
 const LINKS={
@@ -169,9 +173,9 @@ function lesson(id){const l=LESSONS.find(x=>x.id===id);if(!l||!l.v)return home()
  <div class="box"><h3>عن الدرس</h3><div>${esc(l.d)}</div><a class="btn g" style="margin-top:10px" href="https://youtu.be/${l.v}" target="_blank" rel="noopener">افتحي الحلقة في يوتيوب ↗</a></div>
  ${qs.length?`<div class="box" id="qz"></div>`:''}
  <h2>دروس أخرى</h2><div class="les">${LESSONS.filter(x=>x.s===l.s&&x.g===l.g&&x.id!==id).map(li).join('')||'<div class="empty">قريبًا</div>'}</div>`;
- bind();if(qs.length)quiz(qs);scrollTo(0,0)}
-function quiz(qs){let k=0,sc=0;const box=$('#qz');
- const show=()=>{if(k>=qs.length){box.innerHTML=`<h3>نتيجتك: ${A(sc)} من ${A(qs.length)} ${sc===qs.length?'🌟':sc>=qs.length/2?'👍':'💪'}</h3><p>${sc===qs.length?'ممتازة! أتقنتي الدرس.':'أعيدي مشاهدة الشرح وحاولي مرة ثانية.'}</p><button class="btn b" id="rq">أعيدي الاختبار</button>`;$('#rq').onclick=()=>{k=0;sc=0;show()};return}
+ bind();if(qs.length)quiz(qs,l);scrollTo(0,0)}
+function quiz(qs,L){let k=0,sc=0;const box=$('#qz');
+ const show=()=>{if(k>=qs.length){if(L)trk('quiz_done',{page:'l/'+L.id,label:('درس: '+L.t).slice(0,200),score:sc,total:qs.length});box.innerHTML=`<h3>نتيجتك: ${A(sc)} من ${A(qs.length)} ${sc===qs.length?'🌟':sc>=qs.length/2?'👍':'💪'}</h3><p>${sc===qs.length?'ممتازة! أتقنتي الدرس.':'أعيدي مشاهدة الشرح وحاولي مرة ثانية.'}</p><button class="btn b" id="rq">أعيدي الاختبار</button>`;$('#rq').onclick=()=>{k=0;sc=0;show()};return}
   const q=qs[k];box.innerHTML=`<h3>اختبري نفسك • سؤال ${A(k+1)} من ${A(qs.length)}</h3><div class="q">${esc(q.q)}</div><div class="opts">${q.o.map((o,j)=>`<button class="opt" data-j="${j}"><b>${'أبجد'[j]}</b>${esc(o)}</button>`).join('')}</div><div id="fb" aria-live="polite" style="margin-top:10px;font-weight:800"></div>`;
   box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(box.dataset.l==='1')return;box.dataset.l='1';const j=+b.dataset.j,ok=j===q.a;if(ok)sc++;b.classList.add(ok?'ok':'no');box.querySelectorAll('.opt')[q.a].classList.add('ok');
    $('#fb').innerHTML=(ok?'<span style="color:var(--green)">صح! ✓</span>':'<span style="color:var(--red)">الصح: '+esc(q.o[q.a])+'</span>')+` <button class="btn b" id="nx" style="margin-inline-start:10px">${k+1<qs.length?'التالي ←':'النتيجة'}</button>`;
@@ -207,7 +211,7 @@ function mn(rid,g){setNav('mn');rid=rid||'q';if(!MNR.some(r=>r[0]===rid))rid='q'
 function shufQ(q){if(q.o.length<3||q.o.some(x=>/^(صح|خطأ|True|False|نعم|لا)$/.test(x)))return q;const idx=q.o.map((_,j)=>j);for(let j=idx.length-1;j>0;j--){const r=Math.floor(Math.random()*(j+1));[idx[j],idx[r]]=[idx[r],idx[j]]}return Object.assign({},q,{o:idx.map(j=>q.o[j]),a:idx.indexOf(q.a)})}
 function exam(k){const raw=EXAMS[k];if(!raw)return mn();const qs=raw.map(shufQ);const [rid,g,sid]=k.split('-');const sj=SUBJ.find(x=>x.id===sid);setNav('mn');
  let i=0,sc=0,pOpen=null;
- const draw=()=>{if(i>=qs.length){$('#ex').innerHTML=`<div class="box" style="text-align:center"><h3>النتيجة: ${A(sc)} من ${A(qs.length)} ${sc/qs.length>=.9?'🌟 ممتاز':sc/qs.length>=.7?'👏 جيد جدًا':'💪 راجعي الشرح وجربي مرة ثانية'}</h3><a class="btn b" href="#ex/${k}" onclick="setTimeout(route,0)">أعيدي النموذج</a> <a class="btn w" style="border:2px solid var(--line)" href="#mn/${rid}/${g}">رجوع</a></div>`;return}
+ const draw=()=>{if(i>=qs.length){{const rn=(REGIONS.find(x=>x[0]===rid)||[,rid])[1];trk('exam_done',{page:'ex/'+k,label:(rn+' • '+(GRADES[+g]||g)+' • '+(sj?sj.name:sid)).slice(0,200),score:sc,total:qs.length})}$('#ex').innerHTML=`<div class="box" style="text-align:center"><h3>النتيجة: ${A(sc)} من ${A(qs.length)} ${sc/qs.length>=.9?'🌟 ممتاز':sc/qs.length>=.7?'👏 جيد جدًا':'💪 راجعي الشرح وجربي مرة ثانية'}</h3><a class="btn b" href="#ex/${k}" onclick="setTimeout(route,0)">أعيدي النموذج</a> <a class="btn w" style="border:2px solid var(--line)" href="#mn/${rid}/${g}">رجوع</a></div>`;return}
   const q=qs[i],ps=q.c&&PASS[k+'|'+q.c];$('#ex').innerHTML=`${ps?`<details class="box psg" ${pOpen!==q.c?'open':''}><summary>${q.c==='poem'?'📜 النص الشعري':'📖 النص القرائي'} (اضغطي للإظهار/الإخفاء)</summary><div class="pt" dir="auto">${esc(ps).replace(/\n/g,'<br>')}</div></details>`:''}<div class="box"><div class="crumb">سؤال ${A(i+1)} من ${A(qs.length)} • النتيجة ${A(sc)}</div><h3 dir="auto">${esc(q.q)}</h3><div class="opts" dir="auto">${q.o.map((o,j)=>`<button class="opt" dir="auto" data-j="${j}">${esc(o)}</button>`).join('')}</div><div id="fb"></div></div>`;pOpen=q.c||null;
   document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const j=+b.dataset.j;document.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(+x.dataset.j===q.a)x.classList.add('ok')});if(j===q.a)sc++;else b.classList.add('no');
    const L=q.l&&LESSONS.find(x=>x.id===q.l&&x.v);
@@ -236,7 +240,7 @@ function order(){setNav('order');
   try{navigator.clipboard.writeText(txt).catch(()=>{})}catch(_){}
   $('#od').innerHTML=`<div class="box"><b>تم نسخ طلبك ✅</b><p class="crumb" style="margin:6px 0">انفتح الواتساب؛ الصقي الرسالة وأرسليها. إذا ما انفتح اضغطي الزر.</p><div class="pre">${esc(txt)}</div><a class="btn b" style="margin-top:10px" href="${LINKS.whatsapp.url}" target="_blank" rel="noopener">${svg("wa","#fff")} افتحي الواتساب</a></div>`;
   $('#od').scrollIntoView({behavior:'smooth'});window.open(LINKS.whatsapp.url,'_blank','noopener')}}
-function route(){const h=location.hash.slice(1).split('/');
+function route(){const h=location.hash.slice(1).split('/');trk('page',{page:(h.slice(0,2).join('/')||'home').slice(0,120)});
  if(h[0]==='s')subject(h[1],h[2]!=null&&h[2]!==''?+h[2]:null);else if(h[0]==='l')lesson(h[1]);else if(h[0]==='subjects')subjects();else if(h[0]==='links')links();else if(h[0]==='markazi')markazi();else if(h[0]==='mn')mn(h[1],h[2]!=null&&h[2]!==''?+h[2]:null);else if(h[0]==='ex')exam(h[1]);else if(h[0]==='order')order();else home();
  if(h[0]!=='l')scrollTo(0,0)}
 window.onhashchange=route;route();
