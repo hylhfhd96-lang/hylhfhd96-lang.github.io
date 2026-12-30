@@ -90,7 +90,7 @@ footer a{color:#fff;font-weight:700;text-decoration:none;margin:0 6px}
  <div style="margin-top:8px"><a id="fYt" target="_blank" rel="noopener">يوتيوب</a>•<a id="fTk" target="_blank" rel="noopener">تيك توك</a>•<a id="fWeb" target="_blank" rel="noopener">الموقع</a>•<a id="fWa" target="_blank" rel="noopener">واتساب</a></div>
 </footer>
 <script>
-const TRK_SB='https://sockgjupsxzmmuijavpk.supabase.co',TRK_K='sb_publishable_8v14AHAvwWOqF-2D7mfiKg_Fh6psc3R';
+const TRK_SB='https://jlbkiuympvelvpvctpgg.supabase.co',TRK_K='sb_publishable_Pg3FyWcAHSRACtCh0xCMEw_CrJoDTuL';
 const TRK_V=(()=>{try{let v=localStorage.getItem('durus_v');if(!v){v=Math.random().toString(36).slice(2,12)+Date.now().toString(36);localStorage.setItem('durus_v',v)}return v}catch(e){return 'x'+Math.random().toString(36).slice(2,10)}})();
 function trk(type,o){try{fetch(TRK_SB+'/rest/v1/durus_events',{method:'POST',keepalive:true,headers:{apikey:TRK_K,Authorization:'Bearer '+TRK_K,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(Object.assign({type,vid:TRK_V},o||{}))}).catch(()=>{})}catch(e){}}
 try{if(!sessionStorage.getItem('durus_s')){sessionStorage.setItem('durus_s','1');trk('visit',{page:(location.hash.slice(1)||'home').slice(0,120)})}}catch(e){trk('visit',{})}
